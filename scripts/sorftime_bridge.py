@@ -1318,9 +1318,7 @@ _FALLBACK_CORE_TOOLS = [
                     "default": -9999
                 }
             },
-            "required": [
-                "keyword_category"
-            ]
+            "required": []
         },
     },
     {
@@ -3677,7 +3675,10 @@ _FALLBACK_CORE_TOOLS = [
                     "type": "integer",
                     "default": 1
                 }
-            }
+            },
+            "required": [
+                "node_id"
+            ]
         },
     },
     {

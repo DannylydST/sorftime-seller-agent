@@ -27,7 +27,7 @@
 ### 产品（4）
 | 工具 | 必填 | 说明 |
 |------|------|------|
-| `temu_product_search` | —（全可选） | 多维产品筛选：`node_id`/`brand`/`seller_name`/累计销量/月销/销售额/环比/价格/`manage_type`/评论数/星级/上架时间(`sale_time_min·max`)/`page`，外加 `site` |
+| `temu_product_search` | `node_id`,`site` | 多维产品筛选：`brand`/`seller_name`/累计销量/月销/销售额/环比/价格/`manage_type`/评论数/星级/上架时间(`sale_time_min·max`)/`page` 全可选；`node_id` 必填（缺则调用报错），`site` 行为必传（取值 `US`/`EU`，缺则报「Please specify the site」；2026-11-30 活 schema+活调用实测） |
 | `temu_product_search_from_name` | `name` | 按产品名搜索，可选 `site`/`page` |
 | `temu_product_request` | `product_id` | 产品详情 |
 | `temu_product_trend` | `product_id` | 历史趋势，`query_start`/`query_end` 定区间 |

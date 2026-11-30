@@ -1,5 +1,13 @@
 # Changelog
 
+## [2026-11-30] — v5.2.11（必填放宽 + 站点参数行为必传）
+
+- **三工具必填集变化（活 schema 2026-11-30）**：`category_products` 三必填放宽为 `node_id`（`query_start`/`query_date` 转可选，合并历史 Top100 用——须成对传、跨度 3–40 天、最长回溯近 2 年、最新到 T-2，IN/AU/SA 不支持）；`keyword_list` 的 `keyword_category` 转可选（取值 1=核心词 2=场景词 3=目标人群词 4=品牌词 5=属性词 6=痛点词 7=对比词 8=测评词 9=其他，逗号分隔 OR 逻辑，schema 现内嵌取值说明）；`temu_product_search` 必填收敛为 `node_id`。
+- **站点参数行为必传（活调用实测）**：`category_products` 需 `amz_site`、`keyword_list` 需 `keyword_support_site`、`temu_product_search` 需 `site`——缺则服务端报「Please specify the site」；带站点参数实测可调通（前两者返回真数据、temu 过校验）。amazon.md / temu.md 已按行为面记载。
+- **桥接静态表同步**：`keyword_list` 必填放开（不再强制 `keyword_category`）、`temu_product_search` 补必填 `node_id`，与线上 schema 对齐。
+- 工具数不变（root 124 / amazon 51），tool-matrix 已从服务端再生。
+- 来源：每日保健参数级 drift 巡检自动触发，无广场需求单。
+
 ## [2026-11-21] — v5.2.10（类目实时产品列表）
 
 - **Amazon 新增 `category_products_extended`**（类目实时产品列表：`node_id` 必填/`page`/`amz_site`，分析类目大盘与长尾市场；`category_products_extended_report` 的实时姊妹件）。2026-11-21 活 schema 验证；实测返回 "No data available"，数据回填中如实标注。

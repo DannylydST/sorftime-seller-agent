@@ -28,6 +28,14 @@
 
 ---
 
+## 🆕 What's New (November 30, 2026) — v5.2.11: Loosened Required Params & Marketplace-Site Requirement
+
+- **🔓 Required params loosened**: `category_products` now needs only `node_id` (`query_start`/`query_date` optional — for combining historical Top 100); `keyword_list`'s `keyword_category` filter is now optional (values 1-9, comma-separated, OR logic); `temu_product_search` requires `node_id` only.
+- **🌐 Marketplace site param required at call time**: pass `amz_site` (US/GB/DE/FR/IN/CA/JP/ES/IT/MX/AE/AU/BR/SA) to `category_products`, `keyword_support_site` to `keyword_list`, `site` (`US`/`EU`) to `temu_product_search` — the server rejects calls without it. Live-verified with real data.
+- Tool count unchanged (root 124 / amazon 51). **[Full changelog →](CHANGELOG.md)**
+
+---
+
 ## 🆕 What's New (November 21, 2026) — v5.2.10: Category Realtime Product List
 
 - **📊 `category_products_extended`** (Amazon): realtime product list of a category — for analyzing both the overall market and the long tail. Live schema-verified; data backfilling (returns "No data available" for now — reported honestly).
