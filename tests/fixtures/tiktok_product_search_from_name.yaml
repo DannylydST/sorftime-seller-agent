@@ -1,0 +1,4 @@
+tool: tiktok_product_search_from_name
+name: tiktok_product_search_from_name — Search related products on Tik
+arguments:
+  site: US

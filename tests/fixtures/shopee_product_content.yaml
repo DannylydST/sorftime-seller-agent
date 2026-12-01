@@ -1,0 +1,5 @@
+tool: shopee_product_content
+name: shopee_product_content — Query single Shopee product co
+arguments:
+  product_id: '3536399570'
+  site: MY

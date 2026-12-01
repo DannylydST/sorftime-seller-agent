@@ -1,8 +1,8 @@
 ---
 name: sorftime-seller-agent
-description: "Sorftime 卖家助手 —— 跨境电商数据分析与选品智能体（全平台版）。MCP 已按平台拆分为 8 个独立端点：Amazon / Walmart / Shopee / TikTok Shop / TEMU / 1688 / Mercado Libre / 海外社媒(Reddit·Quora)，本技能走兼容根端点（全平台合一）。覆盖选品、竞品分析、关键词优化、利润测算、ASIN 深度拆解、蓝海发现、隐赚指数、低价商城类目分析、卖家搜索、listing 内容拆解、配额查询。将任意接入 MCP 的 AI agent（Claude Code、Cursor、WorkBuddy、OpenClaw 等）变成 Sorftime 市场情报专家。 / Sorftime Seller Agent (all-platform edition) — cross-border e-commerce data analysis & product sourcing intelligence across 8 marketplace endpoints. Turns any MCP-enabled AI agent into a Sorftime marketplace intelligence expert."
+description: "Sorftime 卖家助手 —— 跨境电商数据分析与选品智能体（全平台版）。MCP 已按平台拆分为 8 个独立端点：Amazon / Walmart / Shopee / TikTok Shop / TEMU / 1688 / Mercado Libre / 海外社媒(Reddit·Quora)，本技能走兼容根端点（全平台合一）。覆盖选品、竞品分析、关键词优化、利润测算、ASIN 深度拆解、蓝海发现、隐赚指数、低价商城类目分析、卖家搜索、listing 内容拆解、配额查询。将任意接入 MCP 的 AI agent（Claude Code、Cursor、WorkBuddy、OpenClaw、Antigravity 等）变成 Sorftime 市场情报专家。 / Sorftime Seller Agent (all-platform edition) — cross-border e-commerce data analysis & product sourcing intelligence across 8 marketplace endpoints. Turns any MCP-enabled AI agent into a Sorftime marketplace intelligence expert."
 trigger: "sorftime/seller agent/product sourcing/competitor analysis/keyword research/profit calculation/market intelligence/ASIN 拆解/blue ocean/隐赚指数/review mining/listing audit/go-no-go/选品/找产品/找爆款/产品调研/产品发现/市场机会/市场分析/市场全景/类目分析/值不值得做/竞品/竞品分析/分析这个ASIN/反查关键词/流量词/关键词研究/长尾词/算利润/利润测算/盈亏平衡/FBA费用/看这个产品值不值得做/差评/买家痛点/蓝海/蓝海类目/市场缺口/选品工作流/跨境电商/亚马逊选品/低价商城/卖家分析/查卖家/配额/余额/quota/credits/选品/找产品/跨境卖家/MCP 接入 sorftime"
-version: 5.2.11
+version: 5.2.12
 user-invocable: true
 metadata:
   openclaw:
@@ -109,6 +109,17 @@ Shopee / TEMU / TikTok / 1688 / 社媒平台的单点查询直接走 MCP 工具�
 | `SORFTIME_OUTPUT_DIR` | 闭环工作流输出目录 | `~/Documents/sorftime` |
 
 安装：`python3 scripts/install.py`（Windows 命令行用 `python`；自动 venv + 依赖 + 连接测试）；跨设备迁移、自动检测的 agent 环境说明见 `references/onboarding.md`。
+
+### Antigravity 接入（Google Antigravity）
+
+| 项 | 说明 |
+|---|---|
+| 配置文件 | `~/.gemini/config/mcp_config.json`（Windows：`%USERPROFILE%\.gemini\config\mcp_config.json`） |
+| 远程 MCP 字段 | 只写 `"url": "https://mcp.sorftime.com?key=<Account-SK>"`（平台端点 `https://mcp.sorftime.com/<platform>?key=<Account-SK>`）；**禁用** `httpUrl` / `baseUrl` / 旧版 `/sse`——写成这些会被 `agy mcp list` 判成 stdio，运行期零工具加载并超时 |
+| 端点选择 | 全平台根端点（124 工具）与 8 个平台端点均可直连，同一把 Account-SK 通用 |
+| 一键写入 | `python scripts/install.py --target antigravity --key <Account-SK>`：写前备份 `mcp_config.json.bak-<时间戳>`，保留 `hiveterm` 等已有 MCP 服务，只合并 `sorftime` 一项 |
+| 快捷命令 | `agy mcp add sorftime "https://mcp.sorftime.com?key=<Account-SK>"` |
+| 与 CLI 同用 | 用 `sorftime` CLI（`sorftime-data-cli` 技能）前须关闭终端沙箱：`~/.gemini/config/config.json` 中 `enableTerminalSandbox: false`，否则 CLI 以 `0xC0000142` 无输出退出 |
 
 ## Security & Quality
 

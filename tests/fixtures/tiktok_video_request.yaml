@@ -1,0 +1,5 @@
+tool: tiktok_video_request
+name: tiktok_video_request — Query details of a TikTok vide
+arguments:
+  video_id: test
+  site: US

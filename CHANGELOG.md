@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-12-01] — v5.2.12（Antigravity 适配 + Schema 同步）
+
+- **Antigravity（Google）接入**：`platform_utils` 新增 `get_antigravity_config_dir()` / `get_antigravity_mcp_config_path()` / `detect_all_agent_envs()`；`detect_agent_env()` / `get_agent_config_dir()` 支持 `~/.gemini/config`、`~/.gemini/antigravity` 与 `ANTIGRAVITY_*` / `AGY_*` 环境。多环境并存时安装器按环境逐一输出（不再只报 `multiple`）。
+- **安装器安全写入 Antigravity MCP 配置**：`install.py --target antigravity` 合并写入 `~/.gemini/config/mcp_config.json`——写前备份 `mcp_config.json.bak-<时间戳>`、保留已有 MCP 服务、只写 `"url"`（禁 `httpUrl`/`baseUrl`/旧版 `/sse`）、Key 回显掩码，并打印 `agy mcp add` 快捷命令；`--antigravity-platform` 可选分平台端点与 `--antigravity-server-name` 自定义服务名。
+- **Windows 依赖安装健壮化**：改用 venv 解释器 `python -m pip` 安装依赖（部分环境 `Scripts/pip.exe` 启动器静默失败）。
+- **Schema 同步**：`sync_manager.py full` 对齐服务端 124 工具（4 新增 + 6 参数变更），bridge 静态表 / tool-matrix / fixtures 已再生。
+- 文档：`SKILL.md`、`references/onboarding.md` 增补 Antigravity 配置位、字段禁忌与终端沙箱提示。
+- 新增 `tests/test_antigravity.py`（临时目录仿真，不触碰真实配置）。
+
 ## [2026-11-30] — v5.2.11（必填放宽 + 站点参数行为必传）
 
 - **三工具必填集变化（活 schema 2026-11-30）**：`category_products` 三必填放宽为 `node_id`（`query_start`/`query_date` 转可选，合并历史 Top100 用——须成对传、跨度 3–40 天、最长回溯近 2 年、最新到 T-2，IN/AU/SA 不支持）；`keyword_list` 的 `keyword_category` 转可选（取值 1=核心词 2=场景词 3=目标人群词 4=品牌词 5=属性词 6=痛点词 7=对比词 8=测评词 9=其他，逗号分隔 OR 逻辑，schema 现内嵌取值说明）；`temu_product_search` 必填收敛为 `node_id`。

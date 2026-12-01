@@ -1,0 +1,4 @@
+tool: walmart_product_content
+name: walmart_product_content — Query single Walmart product c
+arguments:
+  product_id: '15689567602'

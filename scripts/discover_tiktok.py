@@ -204,7 +204,7 @@ def get_report(name_or_id):
         print(f"No category found for '{name_or_id}'")
         sys.exit(1)
 
-    result = _call("tiktok_category_report", {"node_id": node_id, "site": "US"})
+    result = _call("tiktok_category_request", {"node_id": node_id, "site": "US"})
     data = result.get("data", result)
     print(json.dumps(data, indent=2, ensure_ascii=False))
 

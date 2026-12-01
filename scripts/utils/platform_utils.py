@@ -4,7 +4,7 @@
 设计原则：
 - 所有路径计算都基于当前文件位置动态推导，不硬编码任何绝对路径
 - 支持 macOS、Linux、Windows 三大平台
-- 支持 Claude Code、OpenClaw、Cowork、Claude.ai Web 等 Agent 环境
+- 支持 Claude Code、OpenClaw、Cowork、Claude.ai Web、Antigravity 等 Agent 环境
 - 所有配置项均可通过环境变量覆盖
 """
 
@@ -104,6 +104,65 @@ def detect_shell_rc() -> Path | None:
 # Agent 环境检测
 # ---------------------------------------------------------------------------
 
+_ANTIGRAVITY_ENV_PREFIXES = ("ANTIGRAVITY_", "AGY_")
+
+
+def _has_antigravity_env() -> bool:
+    """进程环境里是否带 Antigravity 痕迹（ANTIGRAVITY_* / AGY_*）。"""
+    return any(k.upper().startswith(_ANTIGRAVITY_ENV_PREFIXES) for k in os.environ)
+
+
+def get_antigravity_config_dir() -> Path | None:
+    """
+    返回 Antigravity 配置目录（标准位 ~/.gemini/config，Windows 为 %USERPROFILE%\\.gemini\\config）。
+    优先级：
+      1. ANTIGRAVITY_CONFIG_DIR / AGY_CONFIG_DIR 环境变量（显式覆盖，便于自定义安装位与测试）
+      2. ~/.gemini/config 存在
+      3. ~/.gemini/antigravity 存在（数据目录在，配置目录按标准位返回）
+      4. 进程环境带 ANTIGRAVITY_* / AGY_*（运行在 Antigravity 会话里，配置目录尚未建也返回标准位）
+    都未命中返回 None。
+    """
+    for var in ("ANTIGRAVITY_CONFIG_DIR", "AGY_CONFIG_DIR"):
+        override = os.getenv(var, "").strip()
+        if override:
+            return Path(override).expanduser()
+
+    home = Path.home()
+    if (home / ".gemini" / "config").exists():
+        return home / ".gemini" / "config"
+    if (home / ".gemini" / "antigravity").exists() or _has_antigravity_env():
+        return home / ".gemini" / "config"
+    return None
+
+
+def get_antigravity_mcp_config_path() -> Path | None:
+    """返回 Antigravity 的 MCP 配置文件路径（~/.gemini/config/mcp_config.json）。"""
+    config_dir = get_antigravity_config_dir()
+    return config_dir / "mcp_config.json" if config_dir else None
+
+
+def detect_all_agent_envs() -> list[str]:
+    """
+    返回本机命中的全部 Agent 环境（按优先级排序、去重）。
+    与 detect_agent_env() 不同：多环境并存时不做 "multiple" 归并，
+    供安装器按环境逐一输出配置片段（例如 .claude 与 Antigravity 并存）。
+    """
+    home = Path.home()
+    envs: list[str] = []
+
+    def add(name: str, hit: bool) -> None:
+        if hit and name not in envs:
+            envs.append(name)
+
+    add("claude-code", bool(os.environ.get("CLAUDE_CODE")) or (home / ".claude").exists())
+    add("openclaw", bool(os.environ.get("OPENCLAW_AGENT_ID")) or (home / ".openclaw").exists())
+    add("cowork", bool(os.environ.get("COWORK_AGENT_ID")) or (home / ".cowork").exists())
+    add("claude-web", bool(os.environ.get("CLAUDE_WEB_SESSION")))
+    add("antigravity", get_antigravity_config_dir() is not None)
+    add("generic-mcp", bool(os.environ.get("MCP_SERVER_NAME")))
+    return envs
+
+
 def detect_agent_env() -> str:
     """
     检测当前运行的 Agent 环境。支持：
@@ -111,6 +170,7 @@ def detect_agent_env() -> str:
     - OpenClaw (OPENCLAW_AGENT_ID env)
     - Cowork (COWORK_AGENT_ID env)
     - Claude.ai Web (CLAUDE_WEB_SESSION env)
+    - Antigravity (ANTIGRAVITY_* / AGY_* env，或 ~/.gemini/config、~/.gemini/antigravity 目录)
     - 通用 MCP (MCP_SERVER_NAME env)
     - 通过目录推断
     """
@@ -123,6 +183,8 @@ def detect_agent_env() -> str:
         return "cowork"
     if os.environ.get("CLAUDE_WEB_SESSION"):
         return "claude-web"
+    if _has_antigravity_env():
+        return "antigravity"
     if os.environ.get("MCP_SERVER_NAME"):
         return "generic-mcp"
 
@@ -135,6 +197,8 @@ def detect_agent_env() -> str:
         found.append("openclaw")
     if (home / ".cowork").exists():
         found.append("cowork")
+    if (home / ".gemini" / "config").exists() or (home / ".gemini" / "antigravity").exists():
+        found.append("antigravity")
 
     if len(found) == 1:
         return found[0]
@@ -157,12 +221,14 @@ def get_agent_config_dir() -> Path | None:
         return home / ".openclaw"
     if env == "cowork":
         return home / ".cowork"
+    if env == "antigravity":
+        return get_antigravity_config_dir()
 
     # 通用 fallback：按优先级返回第一个存在的
     for candidate in [home / ".claude", home / ".openclaw", home / ".cowork"]:
         if candidate.exists():
             return candidate
-    return None
+    return get_antigravity_config_dir()
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +280,9 @@ if __name__ == "__main__":
     print(f"venv_pip:      {get_venv_pip()}")
     print(f"cache_dir:     {get_cache_dir()}")
     print(f"agent_env:     {detect_agent_env()}")
+    print(f"all_agent_env: {', '.join(detect_all_agent_envs()) or 'unknown'}")
     print(f"agent_cfg_dir: {get_agent_config_dir()}")
+    print(f"antigravity:   {get_antigravity_config_dir()}")
     print(f"shell_rc:      {detect_shell_rc()}")
     print(f"platform:      {platform.system()} {platform.release()}")
     print(f"python_cmd:    {get_python_cmd()}")

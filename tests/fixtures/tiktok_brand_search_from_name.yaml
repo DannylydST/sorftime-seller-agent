@@ -1,0 +1,4 @@
+tool: tiktok_brand_search_from_name
+name: tiktok_brand_search_from_name — Query brands on TikTok in thre
+arguments:
+  site: US

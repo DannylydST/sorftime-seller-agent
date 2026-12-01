@@ -1,0 +1,4 @@
+tool: tiktok_video_search_from_name
+name: 'tiktok_video_search_from_name — Search TikTok promo videos in '
+arguments:
+  site: US

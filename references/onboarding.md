@@ -75,7 +75,7 @@ python3 scripts/install.py --unattended --key <用户提供的Key>
 python3 scripts/install.py
 ```
 
-自动完成：venv 创建、依赖安装、CC/OpenClaw 环境检测、连接测试、配置落盘（key 存 `~/.sorftime/env` 用户级目录，技能目录可安全分发）。
+自动完成：venv 创建、依赖安装、CC/OpenClaw/Antigravity 环境检测、连接测试、配置落盘（key 存 `~/.sorftime/env` 用户级目录，技能目录可安全分发）。
 
 **装完必做**：onboarding 由数据请求触发时，**必须自动回放用户原始请求**并返回结果，不让用户重复一遍。
 
@@ -88,6 +88,8 @@ python3 scripts/install.py
 | Windows 提示 `python3` 不是内部或外部命令 | Windows 命令行用 `python scripts/install.py`（python3 仅类 Unix 系统存在） |
 | bridge 启动报 "MCP 2.x is not yet supported" / AttributeError | `python3 scripts/install.py --upgrade` 降级到 MCP 1.x（版本锁见 references/gotchas.md） |
 | "Schema is X days old" | 工具清单随包发布；跑 `python3 scripts/sync_manager.py` 同步，或更新技能包 |
+| `agy mcp list` 显示 sorftime `TYPE=stdio`、工具数为 0 | 配置里用了 `httpUrl`/`baseUrl` 或 `/sse`；改成 `"url": "https://mcp.sorftime.com?key=<Account-SK>"` |
+| Antigravity 终端里 `sorftime` 无输出、退出码 `0xC0000142` | 关闭终端沙箱：`~/.gemini/config/config.json` 设 `enableTerminalSandbox: false` |
 
 ## FAQ
 
@@ -100,4 +102,17 @@ python3 scripts/install.py
 
 ## 自动检测的 Agent 环境
 
-Claude Code、OpenClaw、Cowork、Claude.ai Web 等主流环境自动检测，无需手动配置。
+Claude Code、OpenClaw、Cowork、Claude.ai Web、Antigravity 等主流环境自动检测，无需手动配置；多环境并存时安装器按环境逐一输出配置片段。
+
+## Antigravity 接入（Google Antigravity）
+
+| 项 | 说明 |
+|---|---|
+| 配置文件 | `~/.gemini/config/mcp_config.json`（Windows：`%USERPROFILE%\.gemini\config\mcp_config.json`） |
+| 远程 MCP 字段 | 只用 `"url"`（`"serverUrl"` 同义）：`"url": "https://mcp.sorftime.com?key=<Account-SK>"`；平台端点写 `https://mcp.sorftime.com/<platform>?key=<Account-SK>`。**禁写** `httpUrl` / `baseUrl` / 旧版 `/sse`——会被 `agy mcp list` 判成 `TYPE=stdio`、`COMMAND/URL` 为空，运行期零工具加载并 `DEADLINE_EXCEEDED` |
+| 端点选择 | 根端点（124 工具）与 8 个平台端点均可直连，同一把 Account-SK 通用、配额共享 |
+| 一键写入 | `python scripts/install.py --target antigravity --key <Account-SK>`：写前备份 `mcp_config.json.bak-<时间戳>`，只合并 `sorftime` 服务、保留 `hiveterm` / `nowledge-mem` 等已有项 |
+| 指定平台/服务名 | `--antigravity-platform amazon`（默认 `root`）、`--antigravity-server-name sorftime-amazon`（默认 `sorftime` 或 `sorftime-<platform>`） |
+| 快捷命令 | `agy mcp add sorftime "https://mcp.sorftime.com?key=<Account-SK>"` |
+| 与 CLI 同用 | 用 `sorftime` CLI（`sorftime-data-cli` 技能）前须关闭终端沙箱：`~/.gemini/config/config.json` 中 `enableTerminalSandbox: false`，否则 `sorftime` 以 `0xC0000142` 无输出退出 |
+| 验证 | `agy mcp list` 看到 `sorftime  http  enabled  https://mcp.sorftime.com?key=…`；在本技能内调一次 `common_usage_query` 确认连通 |

@@ -1,0 +1,4 @@
+tool: quora_question_request
+name: 'quora_question_request — Query the complete content of '
+arguments:
+  quora_id: test

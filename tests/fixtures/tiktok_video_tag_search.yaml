@@ -1,0 +1,5 @@
+tool: tiktok_video_tag_search
+name: tiktok_video_tag_search — Query TikTok video tag statist
+arguments:
+  tag_name: test
+  site: US

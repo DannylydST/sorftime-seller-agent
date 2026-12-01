@@ -1,0 +1,5 @@
+tool: mercado_product_search_from_keyword
+name: mercado_product_search_from_keyword — Search products on MercadoLibr
+arguments:
+  keyword: yoga mat
+  site: US

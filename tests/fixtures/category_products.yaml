@@ -1,0 +1,5 @@
+tool: category_products
+name: category_products — Query Amazon category BestSell
+arguments:
+  node_id: '166350011'
+  amz_site: US

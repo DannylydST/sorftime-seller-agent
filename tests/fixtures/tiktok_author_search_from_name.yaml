@@ -1,0 +1,4 @@
+tool: tiktok_author_search_from_name
+name: tiktok_author_search_from_name — Query TikTok affiliate creator
+arguments:
+  site: US

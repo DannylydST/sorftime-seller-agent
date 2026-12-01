@@ -1,0 +1,4 @@
+tool: category_low_price_search
+name: category_low_price_search — Query statistical data of Amaz
+arguments:
+  amz_site: US

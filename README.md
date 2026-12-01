@@ -28,6 +28,13 @@
 
 ---
 
+## 🆕 What's New (December 1, 2026) — v5.2.12: Google Antigravity Support
+
+- **🔌 Antigravity auto-detected & configured**: the installer recognizes Google Antigravity (`~/.gemini/config`) alongside Claude Code / OpenClaw / Cowork, and `install.py --target antigravity` safely merges the `sorftime` server into `~/.gemini/config/mcp_config.json` — timestamped backup first, existing MCP servers preserved, `url` field only (no `httpUrl`/`baseUrl`/`/sse`).
+- **🧩 Schema re-synced** against the live server (124 tools). **[Full changelog →](CHANGELOG.md)**
+
+---
+
 ## 🆕 What's New (November 30, 2026) — v5.2.11: Loosened Required Params & Marketplace-Site Requirement
 
 - **🔓 Required params loosened**: `category_products` now needs only `node_id` (`query_start`/`query_date` optional — for combining historical Top 100); `keyword_list`'s `keyword_category` filter is now optional (values 1-9, comma-separated, OR logic); `temu_product_search` requires `node_id` only.

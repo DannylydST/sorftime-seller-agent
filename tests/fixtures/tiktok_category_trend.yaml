@@ -1,0 +1,5 @@
+tool: tiktok_category_trend
+name: 'tiktok_category_trend — Query the historical trend of '
+arguments:
+  node_id: '700650'
+  site: US

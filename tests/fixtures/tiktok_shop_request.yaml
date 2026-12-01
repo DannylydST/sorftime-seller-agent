@@ -1,0 +1,5 @@
+tool: tiktok_shop_request
+name: tiktok_shop_request — Query details of a TikTok sell
+arguments:
+  shop_id: '123456789'
+  site: US

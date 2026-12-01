@@ -1,0 +1,4 @@
+tool: tiktok_shop_search_from_name
+name: 'tiktok_shop_search_from_name — Query TikTok sellers in three '
+arguments:
+  site: US

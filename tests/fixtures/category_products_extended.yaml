@@ -1,0 +1,5 @@
+tool: category_products_extended
+name: category_products_extended — Amazon category products. This
+arguments:
+  node_id: '166350011'
+  amz_site: US

@@ -1,0 +1,4 @@
+tool: quora_answer_request
+name: 'quora_answer_request — Query the answer list under a '
+arguments:
+  quora_id: test

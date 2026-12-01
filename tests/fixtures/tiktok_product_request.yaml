@@ -1,0 +1,5 @@
+tool: tiktok_product_request
+name: 'tiktok_product_request — Query detailed information of '
+arguments:
+  product_id: '1731637081990992476'
+  site: US

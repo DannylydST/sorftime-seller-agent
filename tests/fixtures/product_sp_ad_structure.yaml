@@ -1,0 +1,5 @@
+tool: product_sp_ad_structure
+name: product_sp_ad_structure — Query the SP (Sponsored Produc
+arguments:
+  asin: B07H9PZDQW
+  site: US

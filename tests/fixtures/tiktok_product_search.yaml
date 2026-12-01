@@ -1,0 +1,4 @@
+tool: tiktok_product_search
+name: tiktok_product_search — Search product data on the Tik
+arguments:
+  site: US

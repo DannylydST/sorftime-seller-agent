@@ -1,0 +1,5 @@
+tool: tiktok_author_request
+name: tiktok_author_request — Query TikTok platform author d
+arguments:
+  author_id: xmw_us
+  site: US

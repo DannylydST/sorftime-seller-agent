@@ -1,0 +1,5 @@
+tool: product_content
+name: product_content — Query Amazon product asset fie
+arguments:
+  asin: B07H9PZDQW
+  amz_site: US

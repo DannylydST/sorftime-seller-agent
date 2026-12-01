@@ -1,0 +1,4 @@
+tool: tiktok_category_search
+name: tiktok_category_search — Search category data on the Ti
+arguments:
+  site: US

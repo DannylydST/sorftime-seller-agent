@@ -1,0 +1,5 @@
+tool: patent_search_from_image
+name: patent_search_from_image — Search design patents by produ
+arguments:
+  image: test
+  query_mode: 1

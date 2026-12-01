@@ -1,0 +1,5 @@
+tool: category_products_extended_report
+name: category_products_extended_report — Amazon category market overvie
+arguments:
+  node_id: '166350011'
+  amz_site: US

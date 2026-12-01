@@ -1,0 +1,4 @@
+tool: patent_request
+name: patent_request — Get full patent details by pat
+arguments:
+  publication_no: test

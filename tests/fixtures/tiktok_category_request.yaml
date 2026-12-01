@@ -1,0 +1,5 @@
+tool: tiktok_category_request
+name: tiktok_category_request — Query Best Seller products und
+arguments:
+  node_id: '700650'
+  site: US

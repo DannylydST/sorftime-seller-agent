@@ -1,0 +1,4 @@
+tool: patent_search_from_keyword
+name: patent_search_from_keyword — Search patents by keyword. Ret
+arguments:
+  keyword: yoga mat

@@ -1,0 +1,4 @@
+tool: quora_question_search
+name: quora_question_search — Search Quora for questions rel
+arguments:
+  search_name: kitchen storage
