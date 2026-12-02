@@ -1,6 +1,6 @@
 # Amazon Platform Guide
 
-> Endpoint: `https://mcp.sorftime.com/amazon` · 51 tools（2026-11-21 实测）· Quora 三件套 2026-10-27 曾迁 social、2026-11-06 重新挂回本端点
+> Endpoint: `https://mcp.sorftime.com/amazon` · 54 tools（2026-12-02 实测）· Quora 三件套 2026-10-27 曾迁 social、2026-11-06 重新挂回本端点
 > Site param: `amz_site` — 14 sites: `US GB DE FR IN CA JP ES IT MX AE AU BR SA`（无 SG）
 
 ## Parameter Traps（调错第一原因，先看这张表）
@@ -10,7 +10,7 @@
 | 概念 | 实际分布（2026-10-10 活 schema） |
 |------|------|
 | 搜索词 | `product_search` 用 **`keyword`**（旧名 `search_name` 已废弃，自动纠正）；`product_search_from_name` 用 `name`；类目搜索用 `category_name` / `product_name` |
-| 站点 | 大多数产品/类目工具用 `amz_site`；`keyword_extends`/`keyword_search_results`/`keyword_list`/`keyword_trend`/收藏夹 5 件套用 `keyword_support_site`；**`keyword_detail` 已统一为 `amz_site`**；**`product_customers_say` 全 Amazon 独一份用 `site`** |
+| 站点 | 大多数产品/类目工具用 `amz_site`；`keyword_extends`/`keyword_search_results`/`keyword_list`/`keyword_trend`/收藏夹 5 件套用 `keyword_support_site`；**`keyword_detail` 已统一为 `amz_site`**；**`product_customers_say` 与 `product_financial_analysis_skill` 用 `site`** |
 | 类目 ID | `node_id`（`category_search_from_top_node` 用 `top_node`） |
 | 产品 ID | `asin`；`similar_product_feature` 例外用 `product_name` |
 | 日期 | `yyyy-MM-dd`；`category_report` 历史区间上限 40 天 |
@@ -62,6 +62,10 @@
 
 ### 广告（1）⭐新（2026-11-20 上线，实测有真数据）
 `product_sp_ad_structure`(`asin` 必填,`page`,`site`) — 竞品 SP（Sponsored Products）广告结构：返回该 ASIN 及其变体投放的关键词/广告组/campaign 及首次记录时间，可重建竞品广告打法（doc 字段：asin/keyword/ad_group_id/campaign_id/first_record_time…）。
+
+### 分析技能指令（3）⭐新（2026-12-02 上线，实测有真数据）
+指令+数据配对型工具：返回的 Markdown 是分析技能说明书，配合数据工具跑分析。
+`category_voc_skill`（`amz_site` 行为必传——缺则报「Please specify the site」）+ `category_voc_basedata`（`node_id`,`amz_site` 必传）— VOC 买家声音分析对：先取指令再取类目月销 Top200 数据，按指令产出主题级 VOC JSON（痛点/满意驱动/使用场景/跨品类对比；产品数 <10 的分类忽略、只分析最大的前 5 个分类） · `product_financial_analysis_skill`（`product_name` 必填,`site` 行为必传——缺则报「Please specify the site」）— 产品财务测算指令（自带产品/站点任务上下文），配合 `category_search_from_product_name`/`product_search_from_name`/`product_customers_say`/`category_report` 使用
 
 ### 通用
 `get_time`（服务器时间）· `common_usage_query`（**配额查询**，全端点通用，无参数，返回 `credit_left`——用户问余额/剩余次数就调它）

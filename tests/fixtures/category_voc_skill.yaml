@@ -1,0 +1,4 @@
+tool: category_voc_skill
+name: category_voc_skill — Return the sorftime-voc analys
+arguments:
+  amz_site: US

@@ -4,13 +4,13 @@
 用法:
   python3 scripts/probe_endpoints.py            # 人读输出（全部 9 个端点 + 配额）
   python3 scripts/probe_endpoints.py --json     # JSON 输出（agent 用）
-  python3 scripts/probe_endpoints.py --matrix   # 再生 references/tool-matrix.md（按端点分组）
+  python3 scripts/probe_endpoints.py --matrix   # 再生 references/tool-matrix.md（按端点分组；Marker 格式下跳过重写，再生走 `python scripts/sync_manager.py full`）
 
 行为:
   - 对 ROOT + 8 个平台端点各做一次完整 MCP 握手 (initialize → tools/list)
   - 根端点另调 get_time / amazon 端点另调 usage_query (credit_left)
   - Key 失效时服务端会返回伪工具 (NotAuthorization 系)——按名检出并明确提示
-  - --matrix 时把全部端点的工具表 (名称/必填/参数) 写入 references/tool-matrix.md
+  - --matrix 时把全部端点的工具表 (名称/必填/参数) 写入 references/tool-matrix.md；canonical 格式=sync_manager Marker 格式（含 "| Marker | Meaning |" 时跳过重写）
 """
 
 import argparse
@@ -218,6 +218,11 @@ def main():
 
 def write_matrix(results):
     matrix = _SKILL_ROOT / "references" / "tool-matrix.md"
+    # 格式守卫：tool-matrix.md 的 canonical 写者是 sync_manager（Marker 格式）。
+    # 本脚本的旧两列格式与之冲突（双写者打架=每日假漂移），Marker 格式下跳过重写。
+    if matrix.exists() and "| Marker | Meaning |" in matrix.read_text(encoding="utf-8"):
+        print(f"⏭️ tool-matrix.md 为 sync_manager Marker 格式，跳过重写（再生走 `python scripts/sync_manager.py full`）")
+        return
     lines = [
         "# Sorftime MCP Tool Matrix（按平台端点分组）",
         "",

@@ -1182,6 +1182,75 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "category_voc_basedata",
+        "description": """Fetch the base data for a category-level VOC analysis on Amazon. Returns the node's top 200 products by monthly sales, in the input contract of the sorftime-voc analysis. Use it together with the `category_voc_skill` tool: call `category_voc_skill` for the VOC analysis instructions, then run the VOC analysis on this data. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId. Example:7073960011",
+                    "type": "string"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. ",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "node_id"
+            ]
+        },
+    },
+    {
+        "name": "category_voc_skill",
+        "description": """Return the sorftime-voc analysis instructions as plain text. Use it together with the `category_voc_basedata` tool: call `category_voc_basedata` to fetch the category's VOC base data, then apply the returned instructions to produce the VOC analysis JSON. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "amz_site": {
+                    "description": "Amazon marketplace site. ",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "Unknow"
+                }
+            }
+        },
+    },
+    {
         "name": "change_favorite_keyword",
         "description": """Move a favorited keyword in my Amazon platform keyword library to a specified folder; if the folder does not exist, it will be created. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
@@ -2133,6 +2202,44 @@ _FALLBACK_CORE_TOOLS = [
             },
             "required": [
                 "asin"
+            ]
+        },
+    },
+    {
+        "name": "product_financial_analysis_skill",
+        "description": """Return the sorftime product financial-analysis instructions as plain text for a given product and Amazon site. The returned Markdown is the content of the sorftime-financial-analysis skill, prefixed with the product/site task context; use it with the Sorftime product-data tools (category_search_from_product_name / product_search_from_name / product_customers_say / category_report) to run the analysis. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_name": {
+                    "description": "Product name or title to analyze. Example:portable power bank",
+                    "type": "string"
+                },
+                "site": {
+                    "description": "Amazon marketplace site.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "product_name"
             ]
         },
     },

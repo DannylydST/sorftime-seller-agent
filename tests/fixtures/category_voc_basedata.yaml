@@ -1,0 +1,5 @@
+tool: category_voc_basedata
+name: category_voc_basedata — Fetch the base data for a cate
+arguments:
+  node_id: '166350011'
+  amz_site: US

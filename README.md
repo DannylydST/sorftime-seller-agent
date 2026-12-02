@@ -18,13 +18,21 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
-[![MCP](https://img.shields.io/badge/MCP-124%20tools%20%C2%B7%208%20endpoints-orange)]()
+[![MCP](https://img.shields.io/badge/MCP-127%20tools%20%C2%B7%208%20endpoints-orange)]()
 [![Free Trial](https://img.shields.io/badge/Trial-Free-brightgreen)]()
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20OpenClaw-purple)]()
 
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
 </p>
+
+---
+
+## 🆕 What's New (December 2, 2026) — v5.2.13: Category VOC Analysis & Product Financial-Analysis Skills
+
+- **🗣️ `category_voc_skill` + `category_voc_basedata`** (Amazon): voice-of-customer analysis pair — fetch the VOC analysis instructions, then the category's top-200 products by monthly sales, and produce the structured VOC JSON (pain points, satisfaction drivers, usage scenarios, cross-category comparison).
+- **💰 `product_financial_analysis_skill`** (Amazon): product financial-analysis instructions for a product name + site, to run with the product-data tools.
+- Pass the marketplace site (`amz_site` / `site`) — the server rejects calls without it. Root endpoint: 124 → **127 tools**; amazon: 51 → **54**. **[Full changelog →](CHANGELOG.md)**
 
 ---
 

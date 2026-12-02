@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-02] — v5.2.13（VOC 买家声音分析对 + 产品财务测算指令）
+
+- **Amazon 新增分析技能指令三件（活 schema 2026-12-02，root+amazon 双端点）**：`category_voc_skill` + `category_voc_basedata`（VOC 买家声音分析对：先取指令再取类目月销 Top200 数据，按指令产出主题级 VOC JSON——痛点/满意驱动/使用场景/跨品类对比，产品数 <10 的分类忽略、只分析最大的前 5 个分类）；`product_financial_analysis_skill`（产品财务测算指令，`product_name` 必填，配合 category_search_from_product_name/product_search_from_name/product_customers_say/category_report 使用）。三件均实测有真数据（指令 Markdown/数据 doc 返回）。
+- **站点参数行为必传同款陷阱**：`category_voc_skill`/`category_voc_basedata` 需 `amz_site`、`product_financial_analysis_skill` 需 `site`——缺则服务端报「Please specify the site」；amazon.md 已按行为面记载（`product_customers_say` 独一份用 `site` 的表述同步修正为两件共用）。
+- **工具计数**：根端点 124→**127**、amazon 51→**54**，其余端点不变；tool-matrix/bridge 静态表/fixtures 经 sync_manager 再生（Marker 格式）；`probe_endpoints.py --matrix` 增加格式守卫（Marker 格式跳过重写，根治双写者打架）。
+- 来源：每日保健工具级 drift 巡检自动触发（root 124→127），无广场需求单。
+
 ## [2026-12-01] — v5.2.12（Antigravity 适配 + Schema 同步）
 
 - **Antigravity（Google）接入**：`platform_utils` 新增 `get_antigravity_config_dir()` / `get_antigravity_mcp_config_path()` / `detect_all_agent_envs()`；`detect_agent_env()` / `get_agent_config_dir()` 支持 `~/.gemini/config`、`~/.gemini/antigravity` 与 `ANTIGRAVITY_*` / `AGY_*` 环境。多环境并存时安装器按环境逐一输出（不再只报 `multiple`）。
