@@ -68,7 +68,7 @@ def analyze_competitor(platform: str, site: str, asin: str):
     detail = fetch("product_detail", {"amz_site": amz_site, "asin": asin})
     # reviews / traffic / competitor-keywords are optional: high-volume ASINs can make
     # product_traffic_terms exceed the HTTP timeout (large response) — degrade instead of crash
-    reviews = fetch("product_reviews", {"amz_site": amz_site, "asin": asin}, optional=True)
+    reviews = fetch("product_reviews", {"amz_site": amz_site, "asin": asin, "page": 1}, optional=True)
     traffic = fetch("product_traffic_terms", {"amz_site": amz_site, "asin": asin}, optional=True)
     keywords = fetch("competitor_product_keywords", {"amz_site": amz_site, "asin": asin}, optional=True)
 

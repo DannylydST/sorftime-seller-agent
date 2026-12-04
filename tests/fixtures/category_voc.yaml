@@ -1,0 +1,4 @@
+tool: category_voc
+name: 'category_voc — Analyze buyer voice (VOC) for '
+arguments:
+  amz_site: US

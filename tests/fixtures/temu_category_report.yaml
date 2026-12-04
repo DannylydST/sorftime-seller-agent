@@ -1,0 +1,4 @@
+tool: temu_category_report
+name: temu_category_report — Query Temu category market sta
+arguments:
+  node_id: '878'

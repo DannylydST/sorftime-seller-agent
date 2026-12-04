@@ -1,5 +1,14 @@
 # Changelog
 
+## [2026-12-04] — v5.2.16（四平台类目报告 + 分析技能换装 + 热门工具参数增强）
+
+- **四平台类目市场统计报告（活 schema+活调用 2026-12-04）**：`walmart_category_report`（Top100：销量规模/品牌卖家垄断度/自营占比/价格带/平均变体数/平均 WFS 费/评论分布）、`shopee_category_report`（Top500：规模/垄断集中度/平均上架天数/评论数/星级；**`shopee_site` 行为必传** VN/ID/SG/TH/MY/TW/PH/BR，实测 site=VN 有真数据）、`temu_category_report`（Top320；`temu_site` 默认 US，实测真数据）、`tiktok_category_report`（Top300；`tiktok_site` 默认 US、schema 枚举 9 站，实测真数据）——均不含产品排名；walmart 实测部分类目 ID 返回 "No relevant data"（先取合法类目 ID，无数据如实告知）。
+- **Amazon**：新增 `category_low_price_products`（低价商城类目产品列表 20 条/页，仅 US 站）与 `variation_sales_trend`（ASIN 历史月销序列，实测有真数据）。
+- **分析技能换装**：`category_voc`（VOC 分析指令直出）+ `product_financial_analysis`（返回财务测算指令：BOM/一次性投入/头程尾程/平台费/广告/退货/单件毛利/盈亏平衡/回本周期/ROI/24 个月现金流框架）替代退役的 `*_skill` 后缀件（`category_voc_basedata` 数据件保留、仍配对使用）；`product_report` 服务端已下架，文档同步移除。
+- **参数增强**：`product_reviews` 新增 `page`（**行为必填**，每页 100 条）；`product_trend` 新增 `period`（`Monthly` 默认/`Daily`，以 schema 枚举为准）与 `query_start`/`query_end`（yyyy-MM-dd 时间窗，最早回溯 24 个月、须 end≥start；按月缺省最近 24 个月、按日缺省最近 180 天）。
+- **工具计数**：根端点 127→**132**、amazon 54→**55**、walmart 20→**21**、shopee 18→**19**、tiktok 19→**20**、temu 10→**11**（1688/mercado/social 不变）；tool-matrix/bridge 静态表/fixtures 经 sync_manager 再生。
+- 来源：每日保健参数级 drift 巡检触发（audit 抓 2 参数差→活探针扩查揭出 8 新 3 撤），无广场需求单。
+
 ## [2026-12-02] — v5.2.13（VOC 买家声音分析对 + 产品财务测算指令）
 
 - **Amazon 新增分析技能指令三件（活 schema 2026-12-02，root+amazon 双端点）**：`category_voc_skill` + `category_voc_basedata`（VOC 买家声音分析对：先取指令再取类目月销 Top200 数据，按指令产出主题级 VOC JSON——痛点/满意驱动/使用场景/跨品类对比，产品数 <10 的分类忽略、只分析最大的前 5 个分类）；`product_financial_analysis_skill`（产品财务测算指令，`product_name` 必填，配合 category_search_from_product_name/product_search_from_name/product_customers_say/category_report 使用）。三件均实测有真数据（指令 Markdown/数据 doc 返回）。

@@ -1,0 +1,5 @@
+tool: product_financial_analysis
+name: product_financial_analysis — Run a financial analysis for a
+arguments:
+  product_name: yoga mat
+  site: US

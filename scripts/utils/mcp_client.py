@@ -23,10 +23,7 @@ VENV_PYTHON = get_venv_python()
 load_env()
 
 # Tools known to be out of current MCP coverage (for graceful degradation)
-UNSUPPORTED_TOOLS = {
-    "shopee_category_report",
-    "temu_category_report",
-}
+UNSUPPORTED_TOOLS = set()
 
 # Legacy tool aliases with automatic remapping — only semantically equivalent
 # renames belong here (same args, same result). Retired tools whose behavior has
@@ -37,7 +34,6 @@ DEPRECATED_TOOL_MAP = {
     "product_keywords": "competitor_product_keywords",
     # TikTok tool suite renamed server-side (same-args renames only):
     "tiktok_product_detail": "tiktok_product_request",
-    "tiktok_category_report": "tiktok_category_request",
     "tiktok_author": "tiktok_author_request",
     "tiktok_category_name_search": "tiktok_category_search_from_name",
 }
@@ -56,9 +52,12 @@ PARAM_ALIASES = {
     "category_name":   ["keyword", "search_name", "product_name", "category_name"],
     "product_name":    ["keyword", "search_name", "category_name", "product_name"],
     # Site
-    "site":            ["amz_site", "keyword_support_site", "site"],
+    "site":            ["amz_site", "keyword_support_site", "shopee_site", "temu_site", "tiktok_site", "site"],
     "amz_site":        ["site", "keyword_support_site", "amz_site"],
     "keyword_support_site": ["amz_site", "site", "keyword_support_site"],
+    "shopee_site":     ["site", "shopee_site"],
+    "temu_site":       ["site", "temu_site"],
+    "tiktok_site":     ["site", "tiktok_site"],
     # Category ID
     "node_id":         ["top_node", "category_id", "node_id"],
     "category_id":     ["node_id", "top_node", "category_id"],

@@ -1,0 +1,5 @@
+tool: category_low_price_products
+name: category_low_price_products — Query the product list under t
+arguments:
+  node_id: '166350011'
+  amz_site: US

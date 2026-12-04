@@ -1,13 +1,13 @@
 # Shopee Platform Guide
 
-> Endpoint: `https://mcp.sorftime.com/shopee` · 18 tools（17 业务 + 通用配额）· 业务工具纯前缀（`shopee_*`），另有跨端点通用配额工具 `common_usage_query`
+> Endpoint: `https://mcp.sorftime.com/shopee` · 19 tools（18 业务 + 通用配额）· 业务工具纯前缀（`shopee_*`），另有跨端点通用配额工具 `common_usage_query`
 > Site param: `site` — 8 站点：**`VN ID SG TH MY TW PH BR`**（schema 默认值拼写为 `Unknown`）。⭐2026-10-10 实测：**不传 `site` 报 "Please specify the site"；传非法站点（如 `US`）报 "An error occurred"；传合法站点（如 `PH`）有真数据**——`site` 虽在多数工具标 optional，实际**必传合法枚举值**
 
 ## Parameter Traps（调错第一原因，先看这张表）
 
 | 概念 | 实际分布（2026-10-10 活 schema） |
 |------|------|
-| 站点 | 全部 16 个业务工具共用 `site` 参数（另有通用配额工具 `common_usage_query` 不需站点），枚举统一：`Unknown`/`VN`/`ID`/`SG`/`TH`/`MY`/`TW`/`PH`/`BR`。**无 US/JP 等站** |
+| 站点 | 业务工具均带站点参数：17 个用 `site`，`shopee_category_report` 用 `shopee_site`（**行为必传**）；另有通用配额工具 `common_usage_query` 不需站点。枚举统一：`Unknown`/`VN`/`ID`/`SG`/`TH`/`MY`/`TW`/`PH`/`BR`。**无 US/JP 等站** |
 | 产品 ID | `product_id`（`shopee_product_request`/`shopee_product_trend`） |
 | 店铺 ID | `shop_id`（`shopee_shop_request` 独一份） |
 | 类目 ID | `node_id`（`shopee_category_request` 必填；`shopee_category_tree`/`shopee_category_trend` 可选） |
@@ -34,13 +34,14 @@
 | `shopee_product_content` ⭐新（2026-10-27） | `product_id` | 单品内容素材：全图链接/店铺优惠券/店铺位置；`site` |
 | `shopee_product_trend` | `product_id` | 历史趋势；`query_start`/`query_end` 圈定范围（不传默认约 1 年）；`site` |
 
-### 类目（4）
+### 类目（5）
 | 工具 | 必填 | 说明 |
 |------|------|------|
 | `shopee_category_tree` | —（`node_id`/`site` 可选） | 类目树；`site` |
 | `shopee_category_search_from_name` | `name` | 按类目名搜索；`site` |
 | `shopee_category_request` | `node_id` | 类目下产品；`query_date`/`page`/`site` |
 | `shopee_category_trend` | —（`node_id`/`trend_index`/`site` 全 optional） | 类目趋势，`trend_index` 枚举 **72+ 个值**（默认 `MonthlySalesVolume`）：销量/销售额/均价/评分/卖家数/品牌数/旗舰店占比/Preferred 店占比，及 `Listed1Month*`/`Listed3Month*`/`Listed6Month*`/`Listed12Month*`/`Listed24Month*` 时间窗变体与 `Top3*`/`Top5*`/`Top10*` 集中度指标——查全量枚举看 schema |
+| `shopee_category_report` ⭐新（2026-12-04） | `node_id`,`shopee_site` | 类目市场统计报告（Top500 销量规模/垄断集中度/平均上架天数/平均评论数/星级，不含排名）；`shopee_site` **行为必传**（VN/ID/SG/TH/MY/TW/PH/BR，缺则报「Please specify the site」；实测 site=VN 有真数据） |
 
 ### 店铺（1）
 `shopee_shop_request`(`shop_id`，`site`) 店铺详情

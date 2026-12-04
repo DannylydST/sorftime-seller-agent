@@ -110,7 +110,7 @@ Claude Code、OpenClaw、Cowork、Claude.ai Web、Antigravity 等主流环境自
 |---|---|
 | 配置文件 | `~/.gemini/config/mcp_config.json`（Windows：`%USERPROFILE%\.gemini\config\mcp_config.json`） |
 | 远程 MCP 字段 | 只用 `"url"`（`"serverUrl"` 同义）：`"url": "https://mcp.sorftime.com?key=<Account-SK>"`；平台端点写 `https://mcp.sorftime.com/<platform>?key=<Account-SK>`。**禁写** `httpUrl` / `baseUrl` / 旧版 `/sse`——会被 `agy mcp list` 判成 `TYPE=stdio`、`COMMAND/URL` 为空，运行期零工具加载并 `DEADLINE_EXCEEDED` |
-| 端点选择 | 根端点（127 工具）与 8 个平台端点均可直连，同一把 Account-SK 通用、配额共享 |
+| 端点选择 | 根端点（132 工具）与 8 个平台端点均可直连，同一把 Account-SK 通用、配额共享 |
 | 一键写入 | `python scripts/install.py --target antigravity --key <Account-SK>`：写前备份 `mcp_config.json.bak-<时间戳>`，只合并 `sorftime` 服务、保留 `hiveterm` / `nowledge-mem` 等已有项 |
 | 指定平台/服务名 | `--antigravity-platform amazon`（默认 `root`）、`--antigravity-server-name sorftime-amazon`（默认 `sorftime` 或 `sorftime-<platform>`） |
 | 快捷命令 | `agy mcp add sorftime "https://mcp.sorftime.com?key=<Account-SK>"` |

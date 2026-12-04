@@ -1,0 +1,4 @@
+tool: walmart_category_report
+name: 'walmart_category_report — Query Walmart category market '
+arguments:
+  node_id: '5438'

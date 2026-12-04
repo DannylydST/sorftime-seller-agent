@@ -18,13 +18,21 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
-[![MCP](https://img.shields.io/badge/MCP-127%20tools%20%C2%B7%208%20endpoints-orange)]()
+[![MCP](https://img.shields.io/badge/MCP-132%20tools%20%C2%B7%208%20endpoints-orange)]()
 [![Free Trial](https://img.shields.io/badge/Trial-Free-brightgreen)]()
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20OpenClaw-purple)]()
 
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
 </p>
+
+---
+
+## 🆕 What's New (December 4, 2026) — v5.2.16: Category Market Reports on All Platforms + Direct Analysis Skills
+
+- **📊 `*_category_report` on 4 platforms** (Walmart / Shopee / TEMU / TikTok): category market statistical reports — sales scale, monopoly concentration, review/star averages, platform-specific extras (WFS fee & seller share on Walmart, listing days on Shopee). TEMU & TikTok live-verified with real data; Walmart & Shopee call-verified (data coverage varies by category).
+- **🇺🇸 Amazon**: `category_low_price_products` (low-price store product list, 20/page, US-only) and `variation_sales_trend` (monthly sales history by ASIN — live data).
+- **🗣️ Analysis skills reshaped**: `category_voc` + `product_financial_analysis` now serve the analysis instructions directly (the `*_skill` variants retired); `product_reviews` requires `page`; `product_trend` adds daily granularity (`period=Daily`) and a date window (earliest 24 months back). Root endpoint: 127 → **132 tools**; amazon: 54 → **55**. **[Full changelog →](CHANGELOG.md)**
 
 ---
 

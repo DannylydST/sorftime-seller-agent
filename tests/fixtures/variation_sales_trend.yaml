@@ -1,0 +1,4 @@
+tool: variation_sales_trend
+name: variation_sales_trend — Query the historical monthly s
+arguments:
+  amz_site: US

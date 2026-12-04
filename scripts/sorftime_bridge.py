@@ -417,6 +417,36 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "category_low_price_products",
+        "description": """Query the product list under the specified category of Amazon low-price store. A maximum of 20 products are returned per call. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId to query. Example: 3077038031",
+                    "type": "string"
+                },
+                "page": {
+                    "description": "Page index, starting from 1, default page 1.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Low-price store only supports US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "node_id"
+            ]
+        },
+    },
+    {
         "name": "category_low_price_search",
         "description": """Query statistical data of Amazon low-price market categories. A maximum of 20 category records are returned per call. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
@@ -634,12 +664,12 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "category_products",
-        "description": """Query Amazon category BestSeller Top100 product list. Returns all Top100 products of the category in one call without pagination. Each product contains 26 fields including asin, title, brand, price, sales volume, rating, category, seller, etc. For AI agents to analyze the market pattern of top products in the category, price band distribution and new product launch rhythm. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Query the Amazon category BestSeller Top100 product list. Based on the category's Top100 products. For AI agents to analyze the market pattern of top products in the category, price band distribution and new product launch rhythm. For more complete category data and long-tail category analysis, use category_products_extended. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "node_id": {
-                    "description": "Category NodeId. Example:7073960011",
+                    "description": "Category NodeId",
                     "type": "string"
                 },
                 "query_start": {
@@ -687,7 +717,7 @@ _FALLBACK_CORE_TOOLS = [
             "type": "object",
             "properties": {
                 "node_id": {
-                    "description": "Category NodeId. Example:7073960011",
+                    "description": "Category NodeId.",
                     "type": "string"
                 },
                 "page": {
@@ -730,7 +760,7 @@ _FALLBACK_CORE_TOOLS = [
             "type": "object",
             "properties": {
                 "node_id": {
-                    "description": "Category NodeId. Example:7073960011",
+                    "description": "Category NodeId",
                     "type": "string"
                 },
                 "rank_range": {
@@ -757,7 +787,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "category_report",
-        "description": """Query Amazon category market statistics report. Returns 19 statistical dimension fields of the category, including Top100 sales volume and sales amount scale, monopoly proportion of Top3 products/brands/sellers, brand list, seller list, price statistics, star rating/review stratification, return rate, conversion rate, average days on shelf, etc. For AI agents to evaluate whether the category market is worth entering, whether it is overly monopolized, and whether there is a high return risk. Only statistical report fields are returned; product rankings are excluded. Data is aggregated monthly based on Top100 products in this category.""",
+        "description": """Query Amazon category market statistics report. Based on the category's Top100 products. For AI agents to evaluate whether the category market is worth entering, whether it is overly monopolized, and whether there is a high return risk. For more complete category data and long-tail category analysis, use category_products_extended_report.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -1127,32 +1157,51 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "category_trend",
-        "description": """Query Amazon sub-category market trend data, based on the sub-category's top-100 products statistics.""",
+        "description": """Query historical trend data for a specified Amazon category. Based on the Top100 products of the category, returns monthly trend metrics for the past 2 years, including sales volume, brand count, seller count, average price, monopoly ratio, new product metrics and other dimensions. Supports 41 trend types. Used for market cycle analysis, seasonal peak & trough identification, competition intensity assessment and new product entry difficulty evaluation.""",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "node_id": {
-                    "description": "The sub-category node_id to query; data type: string.",
-                    "type": "string"
+                    "description": "Subcategory node_id to query; data type: string. [Required]",
+                    "type": "string",
+                    "default": ""
                 },
                 "trend_index": {
-                    "description": "The trend type. Defaults to SalesCount.",
+                    "description": "Trend type, integer enum 0~40, default 0 (sales volume trend). See the trend_index value specification table below for full values.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US, GB, DE, FR, IN, CA, JP, ES, IT, MX, AE, AU, BR, SA. Default: US",
                     "type": "string",
                     "enum": [
-                        "SalesCount",
-                        "BrandProductCount",
-                        "SellerProductCount",
-                        "AvgPrice",
-                        "AvgRatingCount",
-                        "AvgScore",
-                        "NewProductSalesAmountShare",
-                        "AmazonSalesAmountShare",
-                        "Top3ProductSalesAmountShare",
-                        "Top3BrandSalesAmountShare",
-                        "Top3SellerSalesAmountShare"
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
                     ],
-                    "default": "SalesCount"
-                },
+                    "default": "US"
+                }
+            }
+        },
+    },
+    {
+        "name": "category_voc",
+        "description": """Analyze buyer voice (VOC) for an Amazon category: identify what buyers discuss, pain points, satisfaction drivers, usage scenarios, and category-level comparisons. Pair it with `category_voc_basedata`, which provides the category VOC base data. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
                 "amz_site": {
                     "description": "Amazon marketplace site. ",
                     "type": "string",
@@ -1175,10 +1224,7 @@ _FALLBACK_CORE_TOOLS = [
                     ],
                     "default": "Unknow"
                 }
-            },
-            "required": [
-                "node_id"
-            ]
+            }
         },
     },
     {
@@ -1217,37 +1263,6 @@ _FALLBACK_CORE_TOOLS = [
             "required": [
                 "node_id"
             ]
-        },
-    },
-    {
-        "name": "category_voc_skill",
-        "description": """Return the sorftime-voc analysis instructions as plain text. Use it together with the `category_voc_basedata` tool: call `category_voc_basedata` to fetch the category's VOC base data, then apply the returned instructions to produce the VOC analysis JSON. (可通过 sorftime_raw_call 透传调用)""",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "amz_site": {
-                    "description": "Amazon marketplace site. ",
-                    "type": "string",
-                    "enum": [
-                        "Unknow",
-                        "US",
-                        "GB",
-                        "DE",
-                        "FR",
-                        "IN",
-                        "CA",
-                        "JP",
-                        "ES",
-                        "IT",
-                        "MX",
-                        "AE",
-                        "AU",
-                        "BR",
-                        "SA"
-                    ],
-                    "default": "Unknow"
-                }
-            }
         },
     },
     {
@@ -1391,7 +1406,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "favorite_keyword",
-        "description": """Add a keyword favorite into my Amazon platform keyword library. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Add a keyword to my Amazon keyword library, optionally under a folder. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -1400,7 +1415,7 @@ _FALLBACK_CORE_TOOLS = [
                     "type": "string"
                 },
                 "dict": {
-                    "description": "Favorite folder name. Optional; if specified, the keyword is added to the given folder; otherwise it is added to the default folder.",
+                    "description": "Folder name (parameter `dict`). Optional; when omitted, the keyword is added to the default folder.",
                     "type": "string",
                     "default": ""
                 },
@@ -1595,7 +1610,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "keyword_list",
-        "description": """Query the real-time trending keyword list on the Amazon platform, sorted by weekly search volume. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Query the real-time trending keyword list on the Amazon platform, sorted by weekly search volume. This list is Amazon's official ABA keyword ranking, updated weekly. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -1655,7 +1670,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "keyword_list_from_history",
-        "description": """Query the historical-date trending keyword list on the Amazon platform, sorted by weekly search volume. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Query the historical-date trending keyword list on the Amazon platform, sorted by weekly search volume. This list is the historical Amazon ABA keyword ranking.  (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2206,8 +2221,8 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
-        "name": "product_financial_analysis_skill",
-        "description": """Return the sorftime product financial-analysis instructions as plain text for a given product and Amazon site. The returned Markdown is the content of the sorftime-financial-analysis skill, prefixed with the product/site task context; use it with the Sorftime product-data tools (category_search_from_product_name / product_search_from_name / product_customers_say / category_report) to run the analysis. (可通过 sorftime_raw_call 透传调用)""",
+        "name": "product_financial_analysis",
+        "description": """Run a financial analysis for an Amazon product: estimate BOM, one-time investment, first-mile and last-mile shipping, platform fees, advertising, returns, unit margin, break-even volume, payback period, ROI, and 24-month cash flow. Pair it with the Sorftime product-data tools (category_search_from_product_name / product_search_from_name / product_customers_say / category_report) for the underlying data. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2292,52 +2307,18 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
-        "name": "product_report",
-        "description": """Analysis report for a single product on the Amazon platform. (可通过 sorftime_raw_call 透传调用)""",
+        "name": "product_reviews",
+        "description": """Query user reviews of a product on the Amazon platform; returns at most 100 reviews per page. Reviews are queried by ASIN: the response only contains reviews of the queried ASIN. To get reviews of a child variant, first call product_variations to obtain the child ASIN, then call this tool with that child ASIN.""",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "asin": {
-                    "description": "Product ASIN.",
+                    "description": "ASIN (variant ASIN) of the product to query.",
                     "type": "string"
                 },
-                "amz_site": {
-                    "description": "Amazon marketplace site. ",
-                    "type": "string",
-                    "enum": [
-                        "Unknow",
-                        "US",
-                        "GB",
-                        "DE",
-                        "FR",
-                        "IN",
-                        "CA",
-                        "JP",
-                        "ES",
-                        "IT",
-                        "MX",
-                        "AE",
-                        "AU",
-                        "BR",
-                        "SA"
-                    ],
-                    "default": "Unknow"
-                }
-            },
-            "required": [
-                "asin"
-            ]
-        },
-    },
-    {
-        "name": "product_reviews",
-        "description": """Query user reviews of a product on the Amazon platform in the last year; returns at most 100 reviews.""",
-        "inputSchema": {
-            "type": "object",
-            "properties": {
-                "asin": {
-                    "description": "Product ASIN.",
-                    "type": "string"
+                "page": {
+                    "description": "The page index of the query result. Defaults to page 1. Each page returns at most 100 reviews.",
+                    "type": "integer"
                 },
                 "review_type": {
                     "description": "Review sentiment to query. Defaults to Both.",
@@ -2373,7 +2354,8 @@ _FALLBACK_CORE_TOOLS = [
                 }
             },
             "required": [
-                "asin"
+                "asin",
+                "page"
             ]
         },
     },
@@ -2754,16 +2736,16 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_sp_ad_structure",
-        "description": """Query the SP (Sponsored Products) ad structure of a competitor's Amazon product by ASIN, so you can reconstruct how they organize their ads. Returns campaigns, ad groups and the keywords in each ad group run by the ASIN and its variation family, with the first and last time each ad group was recorded. The data window is the latest 90 days on the US site and the latest 30 days on all other supported sites. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Query the SP (Sponsored Products) ad structure of a competitor's Amazon product by ASIN, so you can reconstruct how they organize their ads. Returns campaigns, ad groups and the keywords in each ad group run by the ASIN, and queries the ad structures of the product's other child variants at the same time; each ad group carries the first and last time it was recorded. The data window is the latest 1 year on the US site and the latest 30 days on all other supported sites. If no data is found, returns \"No SP ad structure data was found for this product (or its child variants) in the last year on the US site or the last 30 days on other sites. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "asin": {
-                    "description": "The product ASIN to query.",
+                    "description": "The product ASIN to query. Its other child variants are queried at the same time.",
                     "type": "string"
                 },
                 "site": {
-                    "description": "Amazon marketplace site. Keyword-capable sites only. Data window: US = latest 90 days; other sites = latest 30 days.",
+                    "description": "Amazon marketplace site. Keyword-capable sites only. Data window: US = latest 1 year; other sites = latest 30 days.",
                     "type": "string",
                     "enum": [
                         "Unknow",
@@ -2791,7 +2773,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_traffic_terms",
-        "description": """Reverse-lookup keywords for a product on the Amazon platform; returns the keywords where the product has appeared in the first 3 pages recently, sorted by latest exposure time in descending order.""",
+        "description": """Reverse lookup keywords for a specified Amazon ASIN that appear within the first 3 pages of search results. Returns each keyword's organic traffic share, ad traffic share, exposure traffic share and latest exposure position contributed to this ASIN.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2834,7 +2816,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_trend",
-        "description": """Query historical trend data of Amazon product by ASIN. Select trend dimension via type parameter: sales volume, sales amount, price, original price, main category rank, subcategory BSR rank, review count, star rating, ASIN-level monthly sales volume. Returns a flat key-value array. For AI agents to analyze product sales curves, price fluctuations, rank changes and review accumulation rhythm.""",
+        "description": """Query historical trend data of an Amazon product by ASIN. Select the trend dimension via `type` and the time granularity via `period` (Monthly by default, Daily optional). Returns a flat key-value array. For AI agents to analyze product sales curves, price fluctuations, rank changes and review accumulation rhythm. When `period=Daily`, `SalesVolume` and `SalesAmount` return the trailing-30-day sales volume and sales amount ending on each date (the monthly metric at daily resolution), and `DailySalesVolume` returns the sales volume of each single date.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2843,9 +2825,39 @@ _FALLBACK_CORE_TOOLS = [
                     "type": "string"
                 },
                 "type": {
-                    "description": "Trend dimension, default SalesVolume. Enum: SalesVolume=Monthly sales volume trend; SalesAmount=Monthly sales amount trend; Price=Price trend; ListPrice=Original list price trend; Rank=Main category monthly rank trend; BsrRank=Subcategory BSR daily rank trend; ReviewCount=Review count trend; Star=Star rating trend;DailySalesVolume=It indicates the sales quantity of the ASIN on Amazon's platform for the corresponding date; AsinSalesVolume=ASIN-level monthly sales volume (only current asin itself, separate child variations).",
+                    "description": "Trend dimension, default 1. Enum: 1=SalesVolume: Monthly sales volume trend (when period=Daily: trailing-30-day sales volume trend); 2=SalesAmount: Monthly sales amount trend (when period=Daily: trailing-30-day sales amount trend); 3=Price: Price Trend; 4=ListPrice: Original list price trend; 5=Rank: Main category monthly rank trend; 6=BsrRank: Subcategory BSR daily rank trend; 7=ReviewCount: Review count trend; 8=DailySalesVolume: Daily sales volume of the ASIN on the corresponding date; 9=DailySalesAmount: Daily sales amount of the ASIN on the corresponding date. default：1 ",
                     "type": "string",
+                    "enum": [
+                        "SalesVolume",
+                        "SalesAmount",
+                        "Price",
+                        "ListPrice",
+                        "Rank",
+                        "BsrRank",
+                        "ReviewCount",
+                        "DailySalesVolume",
+                        "DailySalesAmount"
+                    ],
                     "default": "SalesVolume"
+                },
+                "period": {
+                    "description": "Trend granularity, default 1. Enum: 1=Monthly: aggregate by calendar month, one point per month; 2=Daily: one point per day. default: 1",
+                    "type": "string",
+                    "enum": [
+                        "Monthly",
+                        "Daily"
+                    ],
+                    "default": "Monthly"
+                },
+                "query_start": {
+                    "description": "Query start date, inclusive, format yyyy-MM-dd. The earliest supported date is 24 months before the current date. For period=1, the calendar month containing this date is included. When omitted, defaults to the latest 24 months for period=1 and the latest 180 days for period=2. Example: 2025-12-01",
+                    "type": "string",
+                    "default": ""
+                },
+                "query_end": {
+                    "description": "Query end date, inclusive, format yyyy-MM-dd. When omitted, the latest available data date is used. Must be later than or equal to query_start. Example: 2026-12-01",
+                    "type": "string",
+                    "default": ""
                 },
                 "amz_site": {
                     "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
@@ -3518,6 +3530,38 @@ _FALLBACK_CORE_TOOLS = [
                     "default": "Unknow"
                 }
             }
+        },
+    },
+    {
+        "name": "shopee_category_report",
+        "description": """Query Shopee category market statistical report. Returns statistics such as sales scale, monopoly concentration, average listing days, average review count and average star rating for Top500 products in this category, excluding product rankings. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId. Example: 11035813",
+                    "type": "string"
+                },
+                "shopee_site": {
+                    "description": "Shopee site, optional. Values: VN, ID, SG, TH, MY, TW, PH, BR",
+                    "type": "string",
+                    "enum": [
+                        "Unknown",
+                        "VN",
+                        "ID",
+                        "SG",
+                        "TH",
+                        "MY",
+                        "TW",
+                        "PH",
+                        "BR"
+                    ],
+                    "default": "Unknown"
+                }
+            },
+            "required": [
+                "node_id"
+            ]
         },
     },
     {
@@ -4328,6 +4372,32 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "temu_category_report",
+        "description": """Query Temu category market statistical report. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId. Example: 2642",
+                    "type": "string"
+                },
+                "temu_site": {
+                    "description": "Temu site, default US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknown",
+                        "US",
+                        "EU"
+                    ],
+                    "default": "US"
+                }
+            },
+            "required": [
+                "node_id"
+            ]
+        },
+    },
+    {
         "name": "temu_category_request",
         "description": """Query Best Seller products under a Temu category market, which can be used for category data analysis. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
@@ -4970,6 +5040,38 @@ _FALLBACK_CORE_TOOLS = [
                     "default": "Unknow"
                 }
             }
+        },
+    },
+    {
+        "name": "tiktok_category_report",
+        "description": """Query TikTok category market statistical report, return sales scale, monopoly concentration, average review count and average star rating of Top300 products in this category, excluding product rankings.""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId. Example: 601281.",
+                    "type": "string"
+                },
+                "tiktok_site": {
+                    "description": "TikTok site. Values: US,GB,DE,FR,IT,ES,JP,ID,VN,TH,MY,PH,SG,BR,MX,SA,AE. Default US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "MY",
+                        "PH",
+                        "VN",
+                        "TH",
+                        "ID",
+                        "GB",
+                        "JP"
+                    ],
+                    "default": "US"
+                }
+            },
+            "required": [
+                "node_id"
+            ]
         },
     },
     {
@@ -5860,6 +5962,58 @@ _FALLBACK_CORE_TOOLS = [
             },
             "required": [
                 "tag_name"
+            ]
+        },
+    },
+    {
+        "name": "variation_sales_trend",
+        "description": """Query the historical monthly sales sequence of a specified Amazon ASIN and return the monthly published sales data for this ASIN. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "asin": {
+                    "description": "Product ASIN. Example: B0CVM8TXHP [Required]",
+                    "type": "string",
+                    "default": ""
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US, GB, DE, FR, IN, CA, JP, ES, IT, MX, AE, AU, BR, SA. Default: US",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                }
+            }
+        },
+    },
+    {
+        "name": "walmart_category_report",
+        "description": """Query Walmart category market statistical report, return sales scale, brand and seller monopoly degree, Walmart-owned share, price range, average variation count, average WFS fee and review distribution statistical results of Top100 products in this category, excluding product rankings. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId. Example: 90546",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "node_id"
             ]
         },
     },

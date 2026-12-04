@@ -2,6 +2,7 @@ tool: product_reviews
 name: product_reviews — 查询亚马逊电商平台产品的近一年的用户留评，最多返回100条评
 arguments:
   asin: B07H9PZDQW
+  page: 1
   amz_site: US
 category: amazon
 test_cases:

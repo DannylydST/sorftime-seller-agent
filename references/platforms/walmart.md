@@ -1,7 +1,7 @@
 # Walmart Platform Guide
 
-> Endpoint: `https://mcp.sorftime.com/walmart` · 20 tools（19 业务 + 通用配额）· 业务工具纯前缀（`walmart_*`）
-> 站点：**US 单一市场**——18 个业务工具无一有 `site` 参数， marketplace 硬编码美国，不需要也不接受站点参数；通用配额工具 `common_usage_query` 跨端点同款
+> Endpoint: `https://mcp.sorftime.com/walmart` · 21 tools（20 业务 + 通用配额）· 业务工具纯前缀（`walmart_*`）
+> 站点：**US 单一市场**——20 个业务工具无一有 `site` 参数， marketplace 硬编码美国，不需要也不接受站点参数；通用配额工具 `common_usage_query` 跨端点同款
 
 ## Parameter Traps（调错第一原因，先看这张表）
 
@@ -35,12 +35,13 @@
 | `walmart_product_trend_by_product_id` | `product_id` | 历史趋势。**`trend_type` 虽为 optional 但不传服务端报错**（"please enter the trend type to query"）；枚举：`SalesVolume`/`SalesAmount`/`Price`/`Rank`/`Reviews`/`Star`/`Unknown`。**不能用中文**；`begin_date`/`end_date` 可选 |
 | `walmart_product_variation_sales_by_product_id` | `product_id` | 子体销量拆解；`begin_date`/`end_date`/`page` 可选。**无变体产品返回 "no relevant data"** |
 
-### 类目（3）
+### 类目（4）
 | 工具 | 必填 | 说明 |
 |------|------|------|
 | `walmart_category_tree` | —（`node_id` 可选） | 类目树；不传 `node_id` 取顶层 |
 | `walmart_category_search_from_name` | `name` | 按类目名搜索 |
 | `walmart_category_report_by_node_id` | `node_id` | 类目实时 Top100 销量报告。**非法 `node_id` 返回 "no relevant data"**——先从 `NodeTree` 或搜索结果里取合法 ID |
+| `walmart_category_report` ⭐新（2026-12-04） | `node_id` | 类目市场统计报告（Top100 销量规模/品牌与卖家垄断度/自营占比/价格带/平均变体数/平均 WFS 费/评论分布，不含产品排名；实测 node 90546 返回 "No relevant data"——先 `category_tree` 取合法 ID，无数据如实告知） |
 
 ### 收藏夹（5 件套）
 `walmart_favorite_keyword`(`keyword`，可选 `dict` 指定清单名) · `walmart_get_favorite_keyword`（可选 `dict`，传 `all` 查全部） · `walmart_get_favorite_keyword_dict`（列清单名） · `walmart_change_favorite_keyword`(`keyword`,`to_dict`，可选 `from_dict`) · `walmart_del_favorite_keyword`(`keyword`，可选 `dict`)。关键词清单为空时返回 "no relevant data"
