@@ -11,16 +11,17 @@
 
 > **AI-powered product research, competitor analysis, and keyword intelligence for Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre sellers — plus overseas social listening (Reddit/Quora).**
 >
-> Open source. Free trial. Works with any MCP-compatible AI agent — Claude Code, Codex, Cursor, OpenClaw, and more.
+> Open source. Free trial. Works with any MCP-compatible AI agent — Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and more.
 >
 > **Stop clicking through dashboards. Just talk to your AI.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-seller-agent?label=Release&color=blue)](https://github.com/DannylydST/sorftime-seller-agent/releases/latest)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
 [![MCP](https://img.shields.io/badge/MCP-132%20tools%20%C2%B7%208%20endpoints-orange)]()
 [![Free Trial](https://img.shields.io/badge/Trial-Free-brightgreen)]()
-[![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20OpenClaw-purple)]()
+[![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
 
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
@@ -180,7 +181,7 @@ Prefer the official one-click path? The **MCP 服务** page generates a copy-pas
 ## ⚡ Quick Start
 
 ### 1. Create a free account
-**注册/Registration**: 大陆 [open.sorftime.com](https://open.sorftime.com)（手机号/微信，人民币）· International [open-intl.sorftime.com](https://open-intl.sorftime.com)（email/Google, PayPal/Stripe）。新账号免费体验包 200 积分 / 7 天（优惠码 500 积分 / 7 天），用量按积分计费、各通道通用。
+**Registration**: International users sign up at [open-intl.sorftime.com](https://open-intl.sorftime.com) (Email / Google, PayPal / Stripe); Mainland China users can sign up at [open.sorftime.com](https://open.sorftime.com) (Phone / WeChat, CNY). New accounts include a **200-credit / 7-day free trial** (**500 credits / 7 days** with a promo code), shared across MCP, CLI, and API.
 
 ### 2. Install
 ```bash
@@ -364,16 +365,16 @@ python3 scripts/healthcheck.py # Verify
 ## 🙋 FAQ
 
 **Q: Is this official Sorftime?**
-Yes. Built by [@DannylydST](https://github.com/DannylydST) at Sorftime Data Technology. Connects to Sorftime's official MCP API at [open.sorftime.com](https://open.sorftime.com).
+Yes. Built by [@DannylydST](https://github.com/DannylydST) at Sorftime Data Technology. Connects to Sorftime's official MCP API via [open-intl.sorftime.com](https://open-intl.sorftime.com) (International) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
 
 **Q: Is it really free?**
-新账号免费体验包 **200 积分 / 7 天**（优惠码 **500 积分 / 7 天**）— 无需信用卡。高用量卖家/机构可通过人民币购买更高档位。
+New accounts include a **200-credit / 7-day free trial** (**500 credits / 7 days** with a promo code) — no credit card required to test. Higher-volume tiers are available on [open-intl.sorftime.com](https://open-intl.sorftime.com) and [open.sorftime.com](https://open.sorftime.com).
 
 **Q: Which AI agents can I use?**
-Any MCP-compatible agent: **Claude Code, Codex (OpenAI), Cursor, OpenClaw, Hermes, Pi**, and more. `install.py` auto-detects your environment.
+Any MCP-compatible agent: **Claude Code, Codex (OpenAI), Cursor, Google Antigravity, OpenClaw, Hermes, Pi**, and more. `install.py` auto-detects your environment.
 
 **Q: Where do I get my MCP Key?**
-https://open.sorftime.com（大陆）或 https://open-intl.sorftime.com（国际）注册 → MCP 服务页 → 购买开通 → 复制 Account-SK。
+Sign up at [open-intl.sorftime.com](https://open-intl.sorftime.com) (International) or [open.sorftime.com](https://open.sorftime.com) (Mainland China) → open the **MCP Service** page → subscribe → copy your **Account-SK**.
 
 **Q: Can I use this without an AI?**
 Yes — all scripts work standalone: `python3 scripts/picker.py --keyword "yoga mat"`. But AI-driven analysis with the 20 methodology cards unlocks the full value.
@@ -383,6 +384,19 @@ Yes — all scripts work standalone: `python3 scripts/picker.py --keyword "yoga 
 
 **Q: Does this work for non-US Amazon marketplaces?**
 Yes — all 14 Amazon sites: US, GB, DE, FR, IT, ES, JP, CA, MX, AU, IN, AE, SA, BR. Plus Walmart US, 8 Shopee regions, 8 TikTok regions, TEMU US/EU, and 1688 CN.
+
+---
+
+## 🔀 Sorftime Seller Agent (MCP) vs Sorftime Data CLI
+
+Both open-source projects draw from the same Sorftime cross-border data pipeline and share one Account-SK credit pool, built for different workflows:
+
+| Dimension | **Sorftime Seller Agent** (this repo) | **[Sorftime Data CLI](https://github.com/DannylydST/sorftime-data-cli)** |
+|---|---|---|
+| **Interface** | **132 MCP tools** across 8 platform endpoints | **148 API endpoints** via `sorftime api <Endpoint> '<json>'` |
+| **Best For** | Conversational AI research, competitor deep-dives, VOC & financial modeling | Automated ETL pipelines, cron monitoring, batch ASIN/keyword scripts (`jq`/Python) |
+| **Output Style** | Agent-ready structured markdown & methodology workflows | Deterministic raw JSON responses |
+| **Runtime** | Python 3.10+ (`mcp>=1.0.0,<2.0.0`) | npm package `sorftime-cli` |
 
 ---
 
@@ -436,4 +450,4 @@ MIT © [DannylydST](https://github.com/DannylydST) · Sorftime Data Technology
 
 ---
 
-*Built for sellers. By sellers. On 6 platforms.*
+*Built for sellers. By sellers. Across 8 marketplace & social endpoints.*
