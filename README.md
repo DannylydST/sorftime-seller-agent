@@ -389,7 +389,7 @@ Yes — all 14 Amazon sites: US, GB, DE, FR, IT, ES, JP, CA, MX, AU, IN, AE, SA,
 
 ## 🔀 Sorftime Seller Agent (MCP) vs Sorftime Data CLI
 
-Both open-source projects draw from the same Sorftime cross-border data pipeline and share one Account-SK credit pool, built for different workflows:
+Both open-source projects draw from the same Sorftime multi-marketplace data pipeline and share one Account-SK credit pool, built for different workflows:
 
 | Dimension | **Sorftime Seller Agent** (this repo) | **[Sorftime Data CLI](https://github.com/DannylydST/sorftime-data-cli)** |
 |---|---|---|
