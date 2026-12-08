@@ -1,0 +1,47 @@
+# Sorftime Seller Agent
+
+> Open-source MCP server skill & agent toolkit by Sorftime Data Technology (`@DannylydST`). Exposes 132 MCP tools across 8 marketplace and social endpoints (Amazon, Walmart, Shopee, TikTok Shop, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 20 proprietary analysis methodologies including the Hidden Profit Index.
+
+## Official Links
+
+- International Portal & Account-SK: https://open-intl.sorftime.com
+- Mainland China Portal: https://open.sorftime.com
+- MCP Root Endpoint: https://mcp.sorftime.com/?key=<ACCOUNT_SK>
+- GitHub Repository: https://github.com/DannylydST/sorftime-seller-agent
+- Companion Scriptable CLI (148 raw JSON endpoints): https://github.com/DannylydST/sorftime-data-cli
+
+## Platform-Specific MCP Endpoints
+
+- Amazon (55 tools): https://mcp.sorftime.com/amazon
+- Walmart (21 tools): https://mcp.sorftime.com/walmart
+- Shopee (19 tools): https://mcp.sorftime.com/shopee
+- TikTok Shop (20 tools): https://mcp.sorftime.com/tiktok
+- TEMU (11 tools): https://mcp.sorftime.com/temu
+- 1688 (7 tools): https://mcp.sorftime.com/1688
+- Mercado Libre (2 tools): https://mcp.sorftime.com/mercado
+- Social Listening — Reddit & Quora (7 tools): https://mcp.sorftime.com/social
+
+## Key Capabilities
+
+- Category & Market Analysis: `category_products`, `category_report`, `walmart_category_report`, `shopee_category_report`, `temu_category_report`, `tiktok_category_report`, `category_low_price_products`
+- Product, Competitor & Trend Research: `product_search`, `product_trend`, `variation_sales_trend`, `product_sp_ad_structure`, `product_reviews`
+- Keyword Intelligence: `keyword_list`, `keyword_trend`, `keyword_search_results`, `keyword_search_from_name`
+- Patent & Compliance Triage: `patent_search_from_image`, `patent_search_from_keyword`, `patent_request`
+- Direct Analysis Frameworks: `category_voc` + `category_voc_basedata`, `product_financial_analysis`, `Hidden Profit Index`
+
+## Supported AI Agents & Quick Install
+
+Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible client (`mcp>=1.0.0,<2.0.0`).
+Install: `git clone https://github.com/DannylydST/sorftime-seller-agent.git && cd sorftime-seller-agent && python3 scripts/install.py`
+
+## Billing & Trial
+
+- Free trial package: 200 credits / 7 days (500 credits / 7 days with a promo code), shared across MCP, CLI, and API.
+- Legacy Request-metered calls map at 1 Request = 5 credits.
+
+## Key Documentation Files
+
+- [README](https://github.com/DannylydST/sorftime-seller-agent/blob/main/README.md)
+- [SKILL Definition](https://github.com/DannylydST/sorftime-seller-agent/blob/main/SKILL.md)
+- [Changelog](https://github.com/DannylydST/sorftime-seller-agent/blob/main/CHANGELOG.md)
+- [Wiki](https://github.com/DannylydST/sorftime-seller-agent/wiki)
