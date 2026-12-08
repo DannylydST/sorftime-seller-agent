@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.DannylydST/sorftime-seller-agent",
+  "title": "Sorftime Seller Agent",
+  "description": "132 MCP tools across 8 endpoints for Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688 & Reddit.",
+  "repository": {
+    "url": "https://github.com/DannylydST/sorftime-seller-agent",
+    "source": "github"
+  },
+  "version": "5.2.16",
+  "websiteUrl": "https://open-intl.sorftime.com/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.sorftime.com/"
+    }
+  ]
+}
