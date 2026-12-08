@@ -172,7 +172,7 @@ Prefer the official one-click path? The **MCP 服务** page generates a copy-pas
 <details>
 <summary>July 31, 2026 updates</summary>
 
-- **🛡️ MCP 2.0 compatibility hardened**, **📚 Wiki live**, **1688 factory sourcing**, **Shopee cross-border**, **Amazon + Walmart audit**.
+- **🛡️ MCP 2.0 compatibility hardened**, **📚 Wiki live**, **1688 factory sourcing**, **Shopee regional marketplaces**, **Amazon + Walmart audit**.
 
 </details>
 

@@ -60,9 +60,10 @@ Known failure mode (2026-10-27): a release pushed only `origin/channel`; `origin
 | Check | Detail |
 |-------|--------|
 | ☐ Description | Max **350 chars**. Must mention key differentiators. Update via `gh repo edit` |
-| ☐ Counts in description | Tool/endpoint counts must match the current release (e.g. `118 MCP tools · 8 platform endpoints`) |
-| ☐ Topics/Tags | Max **20**. When adding a new tag, remove one. Evaluate overlap (e.g. `product-research` vs `amazon-product-research`) |
-| ☐ Website/Homepage | Should point to `open.sorftime.com` |
+| ☐ Counts in description | Tool/endpoint counts must match the current release (e.g. `132 MCP tools · 8 platform endpoints`) |
+| ☐ Topics/Tags | Max **20**. When adding a new tag, remove one. Evaluate overlap (e.g. `product-research` vs `amazon-product-research`); avoid forbidden overseas jargon |
+| ☐ Website/Homepage | Should point to `https://open-intl.sorftime.com` |
+| ☐ `llms.txt` & Weekly Audit | Root `llms.txt` mirrors README summary; Mac `accountops-weekly-skill-repos-audit` runs live `probe_endpoints.py` + `audit_static_schemas.py` + Wiki/metadata parity every Monday `10:00` |
 
 ## 3. Wiki
 
