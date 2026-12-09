@@ -4,6 +4,18 @@
 
 ---
 
+## Distribution Packages (SkillHub / OSS / platform zips)
+
+| Artifact | Command | Rule |
+|----------|---------|------|
+| Root package (SkillHub / OSS `sorftime-mcp.zip`) | `python build/build_root_package.py` | Flat zip, `SKILL.md` at root, **zero binaries** (SkillHub upload gate rejects any binary — a hand-built zip once re-introduced 2 orphan flowchart PNGs and broke uploads for 6 releases) |
+| 8 platform packages + manifest | `python build/build_packages.py` | Same zero-binary rule, enforced fail-closed by `assert_no_binaries()` |
+| Platform zips `sorftime-<platform>-<ver>.zip` | zip each `build/dist/sorftime-<platform>/` dir | Flat structure, same rule |
+
+Never hand-pack the skill directory: the whitelist + zero-binary assertion live in the builders, not in ad-hoc zip commands.
+
+---
+
 ## 0. Branch Sync Targets (every release — run `scripts/sync_github.sh`)
 
 | Target | Rule |
