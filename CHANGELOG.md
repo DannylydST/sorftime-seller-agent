@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-09] — v5.2.17（根包零二进制根治 · SkillHub 上传闸）
+
+- **源仓删除 2 张孤儿流程图 PNG**（`references/workflows/workflow-flowchart-CN/EN.png`，全仓零引用；流程图正文为 mermaid 文本 `flowchart-CN/EN.md`，智能体消费的是文本）。SkillHub 上传闸禁一切二进制文件，2026-12-09 上传再报「不支持的文件类型 … 禁止上传二进制文件」。
+- **根因**：v5.2.6 的「去二进制」只手工剔除过当时的上传变体，既没动源仓也没加打包闸——5.2.11~5.2.16 每次重建（平台包 / 根包）都把两张图带回去，问题复发。
+- **沉淀两道闸**：`build/build_packages.py` 打包后 `assert_no_binaries()` fail-closed；新增 `build/build_root_package.py` 固化根包白名单 + 零二进制断言，产出可直接上传的平铺 zip。
+- 功能与 v5.2.16 完全一致（工具数 root 132 / amazon 55，无接口/参数变化）。
+
 ## [2026-12-04] — v5.2.16（四平台类目报告 + 分析技能换装 + 热门工具参数增强）
 
 - **四平台类目市场统计报告（活 schema+活调用 2026-12-04）**：`walmart_category_report`（Top100：销量规模/品牌卖家垄断度/自营占比/价格带/平均变体数/平均 WFS 费/评论分布）、`shopee_category_report`（Top500：规模/垄断集中度/平均上架天数/评论数/星级；**`shopee_site` 行为必传** VN/ID/SG/TH/MY/TW/PH/BR，实测 site=VN 有真数据）、`temu_category_report`（Top320；`temu_site` 默认 US，实测真数据）、`tiktok_category_report`（Top300；`tiktok_site` 默认 US、schema 枚举 9 站，实测真数据）——均不含产品排名；walmart 实测部分类目 ID 返回 "No relevant data"（先取合法类目 ID，无数据如实告知）。

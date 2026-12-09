@@ -29,6 +29,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "build" / "dist"
 
+# SkillHub 上传闸禁一切二进制文件（2026-12-09 再次实证）。打包后 fail-closed 校验，
+# 防止源仓新塞的图片/压缩包悄无声息混进分发包。
+BINARY_EXTS = {
+    ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".ico", ".svgz",
+    ".mp4", ".mov", ".avi", ".webm", ".mp3", ".wav", ".m4a",
+    ".zip", ".gz", ".tar", ".7z", ".rar", ".pdf",
+    ".xlsx", ".xls", ".docx", ".doc", ".pptx", ".ppt",
+    ".woff", ".woff2", ".ttf", ".otf", ".eot",
+    ".bin", ".so", ".dll", ".dylib", ".exe", ".pyc", ".pyd", ".whl",
+}
+
+
+def assert_no_binaries(pkg_dir: Path) -> None:
+    bad = sorted(str(f.relative_to(pkg_dir)) for f in pkg_dir.rglob("*")
+                 if f.is_file() and f.suffix.lower() in BINARY_EXTS)
+    if bad:
+        raise SystemExit(f"❌ {pkg_dir.name}: 分发包含二进制文件（SkillHub 拒收）: {', '.join(bad)}")
+
+
 PLATFORMS = {
     "amazon": {
         "pkg": "sorftime-amazon", "display": "Amazon", "doc": "amazon.md",
@@ -326,6 +345,8 @@ def build(platform_key: str, version: str) -> dict:
         src = ROOT / name
         if src.exists():
             shutil.copy2(src, pkg_dir / name)
+
+    assert_no_binaries(pkg_dir)  # SkillHub 兼容红线：任何二进制直接失败
 
     # 打包体积与指纹
     total = sum(f.stat().st_size for f in pkg_dir.rglob("*") if f.is_file())
