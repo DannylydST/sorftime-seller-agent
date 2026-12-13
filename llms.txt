@@ -8,6 +8,8 @@
 - Mainland China Portal: https://open.sorftime.com
 - MCP Root Endpoint: https://mcp.sorftime.com/?key=<ACCOUNT_SK>
 - GitHub Repository: https://github.com/DannylydST/sorftime-seller-agent
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=sorftime
+- Glama MCP Server Listing: https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent
 - Companion Scriptable CLI (148 raw JSON endpoints): https://github.com/DannylydST/sorftime-data-cli
 
 ## Platform-Specific MCP Endpoints
@@ -33,6 +35,13 @@
 
 Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible client (`mcp>=1.0.0,<2.0.0`).
 Install: `git clone https://github.com/DannylydST/sorftime-seller-agent.git && cd sorftime-seller-agent && python3 scripts/install.py`
+
+## Configuring `SORFTIME_MCP_KEY` (Claude Code, Cursor, Antigravity)
+
+- `SORFTIME_MCP_KEY` stores your Account-SK from https://open-intl.sorftime.com (or https://open.sorftime.com).
+- Persist locally to `~/.sorftime/env`: `python3 scripts/install.py --unattended --key <ACCOUNT_SK>`
+- Shell export: `export SORFTIME_MCP_KEY="<ACCOUNT_SK>"` (macOS/Linux) or `$env:SORFTIME_MCP_KEY = "<ACCOUNT_SK>"` (PowerShell)
+- Streamable HTTP MCP config URL: `https://mcp.sorftime.com/?key=<ACCOUNT_SK>` (or scoped endpoints `/amazon`, `/walmart`, `/shopee`, `/tiktok`, `/temu`, `/1688`, `/mercado`, `/social`)
 
 ## Billing & Trial
 

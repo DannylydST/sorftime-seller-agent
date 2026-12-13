@@ -22,10 +22,18 @@
 [![MCP](https://img.shields.io/badge/MCP-132%20tools%20%C2%B7%208%20endpoints-orange)]()
 [![Free Trial](https://img.shields.io/badge/Trial-Free-brightgreen)]()
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
+[![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
 
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
 </p>
+
+---
+
+## 🆕 What's New (December 9, 2026) — v5.2.17: Zero-Binary Package Guard & Official MCP Registry Automation
+
+- **🌐 Official MCP Registry live (`io.github.DannylydST/sorftime-seller-agent`)**: Published via GitHub Actions OIDC (`server.json` + `.github/workflows/publish-mcp.yml`) with `v5.2.16` and `v5.2.17` (`isLatest: true`) active at [registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0.1/servers?search=sorftime).
+- **📦 Zero-binary root package builder**: Removed two unreferenced workflow PNG files from source and added fail-closed `assert_no_binaries()` checks in `build/build_packages.py` + `build/build_root_package.py`. Tooling scope remains **132 MCP tools** across **8 platform-scoped endpoints** (`55` Amazon tools). **[Full changelog →](CHANGELOG.md)**
 
 ---
 
@@ -105,7 +113,7 @@
 - **⚖️ Amazon patent suite (v5.2.0)**: 3 live-verified tools — `patent_search_from_image` (design-patent image search, up to 100 hits with similarity scoring; `query_mode` effectively required), `patent_search_from_keyword` (keyword / company / inventor / publication-number search, filterable by patent type, legal status, country, applicant, classification), and `patent_request` (full detail by publication number — LOC/IPC/CPC classes, legal status, dates, patent figures). Data via Zhihuiya.
 - **📦 Richer product & keyword data (v5.2.0)**: `walmart_product_content` and `shopee_product_content` (complete image sets, attributes, variant details; Shopee adds shop coupons & location); `product_trend` gains `DailySalesVolume`; `keyword_search_results` gains `position_type` (all / organic / ads only). Root endpoint: 113 → **118 tools**.
 - **🌏 Official dual-site registration (v5.1)**: mainland [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) and international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe). Register on whichever site suits you — its Account-SK works across ALL platform endpoints with a shared quota; each site's pricing is shown on its own page.
-- **🔌 Dual-channel data access (v5.0.0)**: Channel A — one-key configure the official `sorftime-<platform>` native MCP services from the site's MCP 服务 page; this skill auto-detects them and serves as the knowledge layer (data queries need no local key; batch scripts still want a one-time key via install.py). Channel B — the built-in bridge via `install.py` (default). Auto-routed; no config juggling.
+- **🔌 Dual-channel data access (v5.0.0)**: Channel A — one-key configure the official `sorftime-<platform>` native MCP services from the site's **MCP Service** page; this skill auto-detects them and serves as the knowledge layer (data queries need no local key; batch scripts still want a one-time key via install.py). Channel B — the built-in bridge via `install.py` (default). Auto-routed; no config juggling.
 - **🧱 Same-source platform packages**: all 8 platform editions rebuild from this single repo (fix once, rebuild all); each ships a user README with a 3-step quickstart.
 - **[Full changelog →](CHANGELOG.md)**
 
@@ -132,13 +140,60 @@
 | OpenClaw | your active workspace's skills directory |
 | Other Agent-Skills-compatible tools | that tool's skills directory |
 
-**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe); both grant a free trial package (200 credits / 7 days; 500 credits / 7 days with a promo code) → open the **MCP 服务** page → subscribe → copy the Account-SK. One subscription covers all platforms; usage is billed in credits across all channels (1 Request = 5 credits on former Request-metered endpoints).
+**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe); both grant a free trial package (200 credits / 7 days; 500 credits / 7 days with a promo code) → open the **MCP Service** page → subscribe → copy the Account-SK. One subscription covers all platforms; usage is billed in credits across all channels (1 Request = 5 credits on former Request-metered endpoints).
 
 **3. Tell your AI**: *"Configure Sorftime for me, my key is <paste Account-SK>"* — it installs, verifies, and runs your first query. Manual alternative: `python scripts/install.py --key <KEY>` (Windows: use `python`, not `python3`).
 
-Prefer the official one-click path? The **MCP 服务** page generates a copy-paste instruction for your AI (single- or multi-platform), configuring native MCP servers named `sorftime-<platform>` — this skill then automatically serves as the knowledge layer for data queries (no extra key setup needed; batch scripts still want a one-time local key via install.py).
+Prefer the official one-click path? The **MCP Service** page generates a copy-paste instruction for your AI (single- or multi-platform), configuring native MCP servers named `sorftime-<platform>` — this skill then automatically serves as the knowledge layer for data queries (no extra key setup needed; batch scripts still want a one-time local key via install.py).
 
 **Skill family**: this repo is the **all-platform master skill**; the official download slot `oss.sorftime.com/download/skill/sorftime-mcp.zip` is being updated to this build (it currently serves an older v3.x). Platform-specific editions (`sorftime-amazon`, `sorftime-walmart`, `sorftime-shopee`, `sorftime-tiktok`, `sorftime-temu`, `sorftime-ali1688`, `sorftime-mercado`, `sorftime-social`) are built from the same source — same Account-SK works everywhere.
+
+---
+
+## 🔑 Configure `SORFTIME_MCP_KEY` (Claude Code, Cursor & Antigravity)
+
+`SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com) (international, Email/Google sign-up with a 200-credit / 7-day free trial) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
+
+### 1. Persist `SORFTIME_MCP_KEY` locally (`~/.sorftime/env`)
+
+```bash
+# Unattended installer — saves SORFTIME_MCP_KEY to ~/.sorftime/env and registers MCP config
+python3 scripts/install.py --unattended --key <YOUR_ACCOUNT_SK>
+
+# Or set in your current shell session (macOS / Linux):
+export SORFTIME_MCP_KEY="<YOUR_ACCOUNT_SK>"
+
+# Windows PowerShell:
+$env:SORFTIME_MCP_KEY = "<YOUR_ACCOUNT_SK>"
+```
+
+### 2. Streamable HTTP MCP config for Claude Code, Cursor & Google Antigravity
+
+Add `sorftime` to `.mcp.json` (Claude Code), `~/.cursor/mcp.json` (Cursor), or `~/.gemini/antigravity/mcp_config.json` (Google Antigravity):
+
+```json
+{
+  "mcpServers": {
+    "sorftime": {
+      "type": "streamable-http",
+      "url": "https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>"
+    }
+  }
+}
+```
+
+For lower tool-selection noise, replace the root URL with any platform-scoped endpoint: `https://mcp.sorftime.com/amazon`, `/walmart`, `/shopee`, `/tiktok`, `/temu`, `/1688`, `/mercado`, or `/social` (appending `?key=<YOUR_ACCOUNT_SK>`).
+
+---
+
+## 🔍 Try & Inspect on Glama
+
+[![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
+
+Inspect the verified listing on [Glama MCP Servers](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent) before installing locally:
+
+- Browse all 132 MCP tools and review the quality & health score
+- Test the server online directly via [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ---
 
