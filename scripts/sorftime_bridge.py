@@ -1900,6 +1900,27 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "multisite_launch_global",
+        "description": """Help sellers plan a new product launch across 11 sites (US / GB / DE / FR / JP / CA / SA / BR / MY / ID / TH): compare product forms, price bands, and buyer demand across sites, and get site-specific product and pricing recommendations for one product category. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_name": {
+                    "description": "Product category name to analyze. Use the common category name, not a single model number. Example: power bank、air fryer ",
+                    "type": "string"
+                },
+                "product_definition": {
+                    "description": "What kind of product or scenario the product is used in. ",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "product_name",
+                "product_definition"
+            ]
+        },
+    },
+    {
         "name": "patent_request",
         "description": """Get full patent details by patent publication number. Returns patent type, issuing authority, inventor, applicant, LOC/IPC/CPC/GBC classification codes, legal status, application date, publication date, estimated expiry date, patent images and PDF download link. For the same publication number under one account, credits are deducted only on the first query. Cost:150 (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
@@ -2308,7 +2329,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_reviews",
-        "description": """Query user reviews of a product on the Amazon platform; returns at most 100 reviews per page. Reviews are queried by ASIN: the response only contains reviews of the queried ASIN. To get reviews of a child variant, first call product_variations to obtain the child ASIN, then call this tool with that child ASIN.""",
+        "description": """Query Amazon product reviews by ASIN, up to 100 per page, with pagination, and support filtering by review time and star rating. Returns the review date, star rating, title, content, variation, reviewer, whether it is a verified purchase, and helpful vote count. Provided for AI agents to analyze buyer feedback, reasons for negative reviews, and directions for product improvement.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2319,6 +2340,16 @@ _FALLBACK_CORE_TOOLS = [
                 "page": {
                     "description": "The page index of the query result. Defaults to page 1. Each page returns at most 100 reviews.",
                     "type": "integer"
+                },
+                "star": {
+                    "description": "Star rating filter. 1/2/3/4/5 correspond to 1–5 stars; 10 = negative (1–3 stars); 11 = positive (4–5 stars); separate multiple values with commas, e.g. 1,2,3; omit to return all.",
+                    "type": "string",
+                    "default": ""
+                },
+                "query_startdt": {
+                    "description": "Review start time, format yyyy-MM-dd; if not provided, the start time is not limited.",
+                    "type": "string",
+                    "default": ""
                 },
                 "review_type": {
                     "description": "Review sentiment to query. Defaults to Both.",
