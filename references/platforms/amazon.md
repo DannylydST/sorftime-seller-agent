@@ -1,6 +1,6 @@
 # Amazon Platform Guide
 
-> Endpoint: `https://mcp.sorftime.com/amazon` · 55 tools（2026-12-04 实测）· Quora 三件套 2026-10-27 曾迁 social、2026-11-06 重新挂回本端点
+> Endpoint: `https://mcp.sorftime.com/amazon` · 56 tools（2026-12-14 实测）· Quora 三件套 2026-10-27 曾迁 social、2026-11-06 重新挂回本端点
 > Site param: `amz_site` — 14 sites: `US GB DE FR IN CA JP ES IT MX AE AU BR SA`（无 SG）
 
 ## Parameter Traps（调错第一原因，先看这张表）
@@ -23,7 +23,7 @@
 | `product_search` | —（全可选） | 实时产品搜索：`keyword`/`price_range_min·max`/`asin`/`node_id`/`brand`/`page` |
 | `product_detail` | `asin` | 产品详情（价格/销量/评分/品牌/变体概览） |
 | `product_content` ⭐新 | `asin` | Listing 内容拆解：主图组/五点描述/属性表/**买家关注度评分**(`feature`)/A+ 图片——内容分析与 listing 审计的核心，实测有真数据 |
-| `product_reviews` | `asin`,`page`,`amz_site` | 评论（`review_type`: Both/Positive/Negative）。**`page` 行为必填**（每页最多 100 条，从 1 起）；缺 `amz_site` 报「Please specify the site」；低量 ASIN 可能返回无评论 |
+| `product_reviews` | `asin`,`page`,`amz_site` | 评论（`review_type`: Both/Positive/Negative）。**`page` 行为必填**（每页最多 100 条，从 1 起）；可选 `star`（`1`–`5` 星、`10`=差评 1–3 星、`11`=好评 4–5 星，多值逗号分隔如 `1,2,3`）与 `query_startdt`（`yyyy-MM-dd` 起始时间过滤）；缺 `amz_site` 报「Please specify the site」；低量 ASIN 可能返回无评论 |
 | `product_variations` | `asin` | 子体 ASIN 列表；部分子体 `attribute`/销量区间可能为空，用前核对 |
 | `product_traffic_terms` | `asin` | 流量词反查（搜索量/建议竞价/曝光位）。⚠️ 字段用 `exposure_position`("Organic"/"Ad"/"Ad,Organic")+`latest_organic_position`，**没有** `organic_searched_percentage` 字段，查它恒得 null |
 | `product_trend` | `asin`,`type` | 历史趋势。`type`（以 schema 枚举为准）：`SalesVolume`（月销量，默认）/`SalesAmount`（月销额）/`Price`/`ListPrice`/`Rank`（主类目月排名）/`BsrRank`（子类目日排名）/`ReviewCount`/`DailySalesVolume`（日销量，2026-10-27 新增）/`DailySalesAmount`（日销额，2026-12-04 schema 枚举新增）。`period`：`Monthly`（按月，默认）/`Daily`（按日，2026-12-04 新增）；`query_start`/`query_end`（yyyy-MM-dd 时间窗，最早回溯 24 个月、须 end≥start；按月缺省最近 24 个月、按日缺省最近 180 天）。缺 `amz_site` 报「Please specify the site」。返回 `2024年08月=347` 文本格式——bridge/客户端已自动解析为 dict |
@@ -63,8 +63,8 @@
 ### 广告（1）⭐新（2026-11-20 上线，实测有真数据）
 `product_sp_ad_structure`(`asin` 必填,`page`,`site`) — 竞品 SP（Sponsored Products）广告结构：返回该 ASIN 及其变体投放的关键词/广告组/campaign 及首次记录时间，可重建竞品广告打法（doc 字段：asin/keyword/ad_group_id/campaign_id/first_record_time…）。
 
-### 分析技能（3）⭐（2026-12-04 实测有真数据）
-`category_voc`（`amz_site` 行为必传——缺则报「Please specify the site」）— 类目 VOC 买家声音分析指令（痛点/满意驱动/使用场景/品类对比），与 `category_voc_basedata`（`node_id`,`amz_site` 必传，返回类目月销 Top200 数据）配对使用：先取指令再取数据按指令产出 VOC JSON · `product_financial_analysis`（`product_name` 必填,`site` 行为必传）— 返回产品财务测算指令（自带产品/站点任务上下文）：按指令估算 BOM/一次性投入/头程尾程物流/平台费/广告/退货/单件毛利/盈亏平衡量/回本周期/ROI/24 个月现金流，配合 `category_search_from_product_name`/`product_search_from_name`/`product_customers_say`/`category_report` 取数完成测算
+### 分析技能（4）⭐（2026-12-14 实测有真数据）
+`category_voc`（`amz_site` 行为必传——缺则报「Please specify the site」）— 类目 VOC 买家声音分析指令（痛点/满意驱动/使用场景/品类对比），与 `category_voc_basedata`（`node_id`,`amz_site` 必传，返回类目月销 Top200 数据）配对使用：先取指令再取数据按指令产出 VOC JSON · `product_financial_analysis`（`product_name` 必填,`site` 行为必传）— 返回产品财务测算指令（自带产品/站点任务上下文）：按指令估算 BOM/一次性投入/头程尾程物流/平台费/广告/退货/单件毛利/盈亏平衡量/回本周期/ROI/24 个月现金流，配合 `category_search_from_product_name`/`product_search_from_name`/`product_customers_say`/`category_report` 取数完成测算 · `multisite_launch_global` ⭐新（2026-12-14）（`product_name`,`product_definition` 必填）— 返回 11 站新品布局分析指令（对比 Amazon 8 站 `US/GB/DE/FR/JP/CA/SA/BR` 与 Shopee 3 站 `MY/ID/TH` 的产品形态、价格带与买家需求，结合 1688 供应链核查产出分站点选品与定价建议；已于 `2026-12-14` 实测返回 63KB 完整指令模板）
 
 ### 通用
 `get_time`（服务器时间）· `common_usage_query`（**配额查询**，全端点通用，无参数，返回 `credit_left`——用户问余额/剩余次数就调它）

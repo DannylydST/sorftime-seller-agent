@@ -1,6 +1,6 @@
 # Sorftime Seller Agent
 
-> Open-source MCP server skill & agent toolkit by Sorftime Data Technology (`@DannylydST`). Exposes 132 MCP tools across 8 marketplace and social endpoints (Amazon, Walmart, Shopee, TikTok Shop, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 20 proprietary analysis methodologies including the Hidden Profit Index.
+> Open-source MCP server skill & agent toolkit by Sorftime Data Technology (`@DannylydST`). Exposes 133 MCP tools across 8 marketplace and social endpoints (Amazon, Walmart, Shopee, TikTok Shop, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 21 proprietary analysis methodologies including the Hidden Profit Index and 11-Site Global Launch Planner.
 
 ## Official Links
 
@@ -14,7 +14,7 @@
 
 ## Platform-Specific MCP Endpoints
 
-- Amazon (55 tools): https://mcp.sorftime.com/amazon
+- Amazon (56 tools): https://mcp.sorftime.com/amazon
 - Walmart (21 tools): https://mcp.sorftime.com/walmart
 - Shopee (19 tools): https://mcp.sorftime.com/shopee
 - TikTok Shop (20 tools): https://mcp.sorftime.com/tiktok
@@ -29,7 +29,7 @@
 - Product, Competitor & Trend Research: `product_search`, `product_trend`, `variation_sales_trend`, `product_sp_ad_structure`, `product_reviews`
 - Keyword Intelligence: `keyword_list`, `keyword_trend`, `keyword_search_results`, `keyword_search_from_name`
 - Patent & Compliance Triage: `patent_search_from_image`, `patent_search_from_keyword`, `patent_request`
-- Direct Analysis Frameworks: `category_voc` + `category_voc_basedata`, `product_financial_analysis`, `Hidden Profit Index`
+- Direct Analysis Frameworks: `category_voc` + `category_voc_basedata`, `product_financial_analysis`, `multisite_launch_global` (11-site launch planner), `Hidden Profit Index`
 
 ## Supported AI Agents & Quick Install
 

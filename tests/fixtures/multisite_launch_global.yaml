@@ -1,0 +1,5 @@
+tool: multisite_launch_global
+name: multisite_launch_global — 11-site global new product launch planner
+arguments:
+  product_name: air fryer
+  product_definition: compact countertop air fryer for home kitchen

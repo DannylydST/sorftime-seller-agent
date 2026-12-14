@@ -1,5 +1,12 @@
 # Changelog
 
+## [2026-12-14] — v5.2.18（11 站新品布局分析技能 + Amazon 评论星级/时间过滤）
+
+- **Amazon & 根端点新增 `multisite_launch_global`（活 schema + 活调用实测 2026-12-14）**：输入品类词 `product_name` 与场景定义 `product_definition`，返回 11 站新品布局指令模板——对比 Amazon 8 站（`US / GB / DE / FR / JP / CA / SA / BR`）与 Shopee 3 站（`MY / ID / TH`）的产品形态、价格带与买家需求，并结合 1688 供应链核查产出分站点选品与定价建议（实测返回 63KB 完整指令模板）。
+- **Amazon `product_reviews` 新增 2 项过滤参数（活 schema + 活调用实测 2026-12-14）**：`star`（`1`–`5` 星、`10`=差评 1–3 星、`11`=好评 4–5 星，支持逗号分隔如 `1,2,3`）与 `query_startdt`（`yyyy-MM-dd` 评论起始日期过滤），默认均为空（全量返回）。
+- **工具计数与质量门加固**：根端点 132→**133**、amazon 55→**56**（其余 7 端点不变；静态桥接表移出不存在的 `sorftime_raw_call` 占位条目并入实工具集，`audit_static_schemas.py` 实测 `无漂移`）；同步更新 `references/tool-matrix.md`、`references/platforms/amazon.md`、`SKILL.md`、`server.json`、`README.md`、`llms.txt` 与 fixtures，修复 `SKILL.md`/`README.md` 生成态 `platform.json` 引用使 `L1_static` 绿灯，并为 `tests/full_gate.py` `L4_e2e` 增加临时 `SORFTIME_ENV_FILE` 隔离，避免误覆写用户真实 `~/.sorftime/env`。
+- **来源**：周一 `10:00` 技能仓库自动保鲜巡检触发（`accountops-weekly-skill-repos-audit` 检出静态表 vs 线上 `product_reviews` 与工具计数漂移）。
+
 ## [2026-12-09] — v5.2.17（根包零二进制根治 · SkillHub 上传闸）
 
 - **源仓删除 2 张孤儿流程图 PNG**（`references/workflows/workflow-flowchart-CN/EN.png`，全仓零引用；流程图正文为 mermaid 文本 `flowchart-CN/EN.md`，智能体消费的是文本）。SkillHub 上传闸禁一切二进制文件，2026-12-09 上传再报「不支持的文件类型 … 禁止上传二进制文件」。
