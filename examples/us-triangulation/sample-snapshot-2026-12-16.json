@@ -1,0 +1,39 @@
+{
+  "query": "led face mask",
+  "snapshot_utc": "2026-12-16T08:20:00Z",
+  "scoped_mcp_calls": [
+    {
+      "scope": "amazon",
+      "endpoint": "https://mcp.sorftime.com/amazon",
+      "tool": "product_search_from_name",
+      "arguments": {"amz_site": "US", "name": "led face mask", "page": 1, "query_type": 1},
+      "sample_top_3": [
+        {"asin": "B0CMTYVSQL", "brand": "Mr.Pang", "price": 39.99, "fba_fee": 5.96, "monthly_sale_volume": 18895, "review_count": 2126, "star_rating": 4.6},
+        {"asin": "B0FSDMPGCW", "brand": "wavytalk", "price": 99.97, "fba_fee": 7.54, "monthly_sale_volume": 13310, "review_count": 506, "star_rating": 4.0},
+        {"asin": "B0GYCXS7W5", "brand": "XSSNVV", "price": 149.99, "fba_fee": 5.94, "monthly_sale_volume": 7989, "review_count": 177, "star_rating": 4.8}
+      ]
+    },
+    {
+      "scope": "tiktok",
+      "endpoint": "https://mcp.sorftime.com/tiktok",
+      "tool": "tiktok_product_search_from_name",
+      "arguments": {"name": "led face mask", "page": 1, "query_type": 1, "site": "US"},
+      "sample_top_3": [
+        {"product_id": "1731029020925268225", "price": 189.99, "monthly_sale_count": 25, "weekly_sale_count": 0, "author_count": 50, "video_count": 71},
+        {"product_id": "1732173101631312696", "price": 31.2, "monthly_sale_count": 35, "weekly_sale_count": 0, "author_count": 11, "video_count": 21},
+        {"product_id": "1732393901530517730", "price": 24.9, "monthly_sale_count": 88, "weekly_sale_count": 30, "author_count": 1, "video_count": 1}
+      ]
+    },
+    {
+      "scope": "walmart",
+      "endpoint": "https://mcp.sorftime.com/walmart",
+      "tool": "walmart_product_search_from_name",
+      "arguments": {"name": "led face mask", "page": 1, "query_type": 1},
+      "sample_top_3": [
+        {"product_id": "17408910525", "price": "$84.99", "listing_sales_volume_of_month": 1326, "reviews_count": 137, "rollback": false},
+        {"product_id": "15772174220", "price": "$519.99", "listing_sales_volume_of_month": 1251, "reviews_count": 283, "rollback": false},
+        {"product_id": "20088700768", "price": "$63.99", "listing_sales_volume_of_month": 1192, "reviews_count": 71, "rollback": false}
+      ]
+    }
+  ]
+}
