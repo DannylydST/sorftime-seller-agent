@@ -31,3 +31,5 @@ Using scoped MCP endpoints (`/amazon`, `/tiktok`, `/walmart`) keeps per-platform
 | **Walmart US** | `17408910525` | `$84.99` | `1,326` | `137` reviews with `rollback: false` — steady non-promo retail price |
 
 See [docs/glama-tdqs-optimization.md](../../docs/glama-tdqs-optimization.md) for why scoping endpoints (`/walmart`, `/tiktok`, `/shopee`, `/temu`, `/1688`, `/social`) directly improves tool selection quality (`C 2.9/5.0` on root -> `<= 25` tools per scope).
+
+> **Run it yourself**: Claim **500 free credits / 7 days** (`16` full 3-marketplace runs, `2.5×` standard) via [open-intl.sorftime.com/?tag=REFOTllWSVA~](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (activate via Stripe or PayPal on Quick Start). Existing accounts get **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10%** on 1-year packs (`$29.9+`) with code **`DANNYVIP`**.

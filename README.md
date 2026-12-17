@@ -20,9 +20,11 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
 [![MCP](https://img.shields.io/badge/MCP-133%20tools%20%C2%B7%208%20endpoints-orange)]()
-[![Free Trial](https://img.shields.io/badge/Trial-Free-brightgreen)]()
+[![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~)
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
 [![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
+
+> 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, MCP & CLI shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (activate via Stripe or PayPal on Quick Start). **Existing accounts**: enter code `DANNYVIP` on Purchase Points for **+5,000 credits/mo (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
 
 <p align="center">
   <img src="assets/company-intro.png" alt="Sorftime — The most comprehensive overseas e-commerce data company globally. 97% market segment coverage across global platforms. Real-time consumer trend insights from social media. Core philosophy: marketplace data reflects transactions that already happened, social media reveals demand that is brewing." width="100%">
@@ -147,7 +149,7 @@
 | OpenClaw | your active workspace's skills directory |
 | Other Agent-Skills-compatible tools | that tool's skills directory |
 
-**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe); both grant a free trial package (200 credits / 7 days; 500 credits / 7 days with a promo code) → open the **MCP Service** page → subscribe → copy the Account-SK. One subscription covers all platforms; usage is billed in credits across all channels (1 Request = 5 credits on former Request-metered endpoints).
+**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com (500-credit referral link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (email/Google; activate **500 credits / 7 days**, `2.5×` default `200`, via Stripe or PayPal on Quick Start; existing accounts enter code `DANNYVIP` on Purchase Points for `+5,000/mo` `+20%` on `$29.9/mo` or `+10%` on 1-year packs `$29.9+`) → open Quick Start or the **MCP Service** page → copy your **Account-SK**. One subscription covers all platforms; usage is billed in credits across all channels (`1` Request = `5` credits on former Request-metered endpoints).
 
 **3. Tell your AI**: *"Configure Sorftime for me, my key is <paste Account-SK>"* — it installs, verifies, and runs your first query. Manual alternative: `python scripts/install.py --key <KEY>` (Windows: use `python`, not `python3`).
 
@@ -159,7 +161,7 @@ Prefer the official one-click path? The **MCP Service** page generates a copy-pa
 
 ## 🔑 Configure `SORFTIME_MCP_KEY` (Claude Code, Cursor & Antigravity)
 
-`SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com) (international, Email/Google sign-up with a 200-credit / 7-day free trial) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
+`SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (international, Email/Google sign-up with **500 credits / 7 days** via this referral link — activate via Stripe or PayPal; existing users enter `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
 
 ### 1. Persist `SORFTIME_MCP_KEY` locally (`~/.sorftime/env`)
 
@@ -243,7 +245,7 @@ Inspect the verified listing on [Glama MCP Servers](https://glama.ai/mcp/servers
 ## ⚡ Quick Start
 
 ### 1. Create a free account
-**Registration**: International users sign up at [open-intl.sorftime.com](https://open-intl.sorftime.com) (Email / Google, PayPal / Stripe); Mainland China users can sign up at [open.sorftime.com](https://open.sorftime.com) (Phone / WeChat, CNY). New accounts include a **200-credit / 7-day free trial** (**500 credits / 7 days** with a promo code), shared across MCP, CLI, and API.
+**Registration**: International users sign up via [open-intl.sorftime.com/?tag=REFOTllWSVA~](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (Email / Google; activate **500 credits / 7 days**, `2.5×` default `200`, via Stripe or PayPal on Quick Start); Mainland China users can sign up at [open.sorftime.com](https://open.sorftime.com) (Phone / WeChat, CNY). Existing international accounts can enter code `DANNYVIP` on Purchase Points for **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special), shared across MCP, CLI, and API.
 
 ### 2. Install
 ```bash
@@ -411,7 +413,7 @@ After:  "Find blue ocean yoga mat products on Amazon US" → results in 20 secon
 
 ## 📦 Installation
 
-**Prerequisites**: Python 3.10+ · [Free Sorftime account](https://open.sorftime.com) (mainland) / [open-intl.sorftime.com](https://open-intl.sorftime.com) (international) · Any MCP-compatible AI agent
+**Prerequisites**: Python 3.10+ · [Free Sorftime account](https://open.sorftime.com) (mainland) / [open-intl.sorftime.com (500 free credits)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (international) · Any MCP-compatible AI agent
 
 ```bash
 git clone https://github.com/DannylydST/sorftime-seller-agent.git
@@ -430,13 +432,13 @@ python3 scripts/healthcheck.py # Verify
 Yes. Built by [@DannylydST](https://github.com/DannylydST) at Sorftime Data Technology. Connects to Sorftime's official MCP API via [open-intl.sorftime.com](https://open-intl.sorftime.com) (International) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
 
 **Q: Is it really free?**
-New accounts include a **200-credit / 7-day free trial** (**500 credits / 7 days** with a promo code) — no credit card required to test. Higher-volume tiers are available on [open-intl.sorftime.com](https://open-intl.sorftime.com) and [open.sorftime.com](https://open.sorftime.com).
+Standard new accounts start with `200` credits / `7` days, and signing up via [this referral link](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) grants **500 credits / 7 days** (`2.5×` default — enough for `16` full 3-marketplace runs or `4` 4-layer Go/No-Go audits) once activated via Stripe or PayPal on Quick Start. Existing international accounts can enter code `DANNYVIP` on Purchase Points for **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
 
 **Q: Which AI agents can I use?**
 Any MCP-compatible agent: **Claude Code, Codex (OpenAI), Cursor, Google Antigravity, OpenClaw, Hermes, Pi**, and more. `install.py` auto-detects your environment.
 
 **Q: Where do I get my MCP Key?**
-Sign up at [open-intl.sorftime.com](https://open-intl.sorftime.com) (International) or [open.sorftime.com](https://open.sorftime.com) (Mainland China) → open the **MCP Service** page → subscribe → copy your **Account-SK**.
+Sign up at [open-intl.sorftime.com (500-credit link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (International) or [open.sorftime.com](https://open.sorftime.com) (Mainland China) → activate your trial on Quick Start or open the **MCP Service** page → copy your **Account-SK**.
 
 **Q: Can I use this without an AI?**
 Yes — all scripts work standalone: `python3 scripts/picker.py --keyword "yoga mat"`. But AI-driven analysis with the 20 methodology cards unlocks the full value.

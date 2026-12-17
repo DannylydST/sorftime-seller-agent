@@ -18,7 +18,7 @@ Detect（用户消息里已有 Key？或环境已配置？）
 | 项目 | 说明 |
 |------|------|
 | 注册（中国大陆） | https://open.sorftime.com → 手机号（+86）/ 微信扫码（新客免费体验包 200 积分 / 7 天，优惠码 500 积分 / 7 天），人民币付费 |
-| 注册（国际） | https://open-intl.sorftime.com → 邮箱 / Google 注册（免费体验包 200 积分 / 7 天，优惠码 500 积分 / 7 天），PayPal / Stripe 付费 |
+| 注册（国际） | https://open-intl.sorftime.com/?tag=REFOTllWSVA~ → 邮箱 / Google 注册，登录后选 Stripe / PayPal 激活 **500 积分 / 7 天**（默认 200）；老客在 Purchase Points 填 `DANNYVIP` 享包月 `+20%`（`+5,000/月`）/ 1 年包 `+10%`（`$29.9+`） |
 | 登录方式 | 大陆站：手机号（+86）/ 微信扫码 / 短信验证码；国际站：邮箱验证码 / Google 账号 |
 | MCP Key（Account-SK）位置 | 登录注册站 → 「MCP 服务」页（大陆 open.sorftime.com/mcp / 国际 open-intl.sorftime.com/mcp）→ 购买开通 → 复制 Account-SK |
 | MCP 服务地址 | mcp.sorftime.com（streamable HTTP；按平台拆分端点见 SKILL.md 端点表） |
@@ -39,7 +39,7 @@ Detect（用户消息里已有 Key？或环境已配置？）
 
 模板（国际用户）：
 > OK, let me handle "{user request}". First you'll need a Sorftime account (about 2 minutes, new accounts include a free trial package — 200 credits / 7 days):
-> 1. Sign up at https://open-intl.sorftime.com (email or Google)
+> 1. Sign up at https://open-intl.sorftime.com/?tag=REFOTllWSVA~ (email or Google -> activate 500 credits / 7 days via Stripe or PayPal on Quick Start; existing users enter code DANNYVIP on Purchase Points for +20% monthly / +10% 1-year packs)
 > 2. Open the "MCP" service page → subscribe → copy your Account-SK
 > 3. Send me the Account-SK and I'll configure it and continue right away
 
@@ -96,7 +96,7 @@ python3 scripts/install.py
 | 问题 | 答案 |
 |------|------|
 | 去哪拿 Key | 注册站（open.sorftime.com 或 open-intl.sorftime.com）→ MCP 服务页 → 复制 Account-SK |
-| 怎么付费 | 大陆站 open.sorftime.com（人民币）或国际站 open-intl.sorftime.com（PayPal/Stripe），新账号免费体验包 200 积分 / 7 天（优惠码 500 积分 / 7 天），用量按积分计费、各通道通用 |
+| 怎么付费 | 大陆站 open.sorftime.com（人民币）或国际站 https://open-intl.sorftime.com/?tag=REFOTllWSVA~（PayPal/Stripe），直链新客 **500 积分 / 7 天**（默认 200）；老客 Purchase Points 填 `DANNYVIP` 享包月 `+20%` / 1 年包 `+10%`（`$29.9+`），全通道通用 |
 | 还剩多少配额 | 让 agent 调 `common_usage_query` 工具（全端点通用，返回 credit_left）或跑 `scripts/probe_endpoints.py` |
 | 换电脑怎么迁移 | 拷贝技能目录 → Python ≥3.10 → `install.py` 重建 venv → key 写 `~/.sorftime/env`（或环境变量） |
 
