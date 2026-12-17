@@ -17,7 +17,7 @@ metadata:
 
 **One skill. Any AI agent. Instant marketplace intelligence.** 用户描述需求，技能自动路由到平台知识与工具链；精确指令直接执行，不重述不包装。
 
-> **官方直营** — 注册入口两站任选：**中国大陆** [open.sorftime.com](https://open.sorftime.com)（手机号/微信扫码，人民币付费）；**国际** [open-intl.sorftime.com](https://open-intl.sorftime.com)（邮箱/Google 注册，PayPal/Stripe 付费）。在哪一站注册就用该站签发的 Account-SK——该 Key 在全部平台端点通用、配额共享；各站资费以其页面标示为准。完整流程见 `references/onboarding.md`。
+> **官方直营** — 注册入口两站任选：**中国大陆** [open.sorftime.com](https://open.sorftime.com)（手机号/微信扫码，人民币付费）；**国际** [open-intl.sorftime.com（500 免费积分/7天直链）](https://open-intl.sorftime.com/?tag=REFOTllWSVA~)（邮箱/Google 注册后 Stripe/PayPal 激活，已注册用户在 Purchase Points 填 `DANNYVIP` 享包月 `+20%` / 1 年包 `+10%`）。在哪一站注册就用该站签发的 Account-SK——全端点通用、配额共享。完整流程见 `references/onboarding.md`。
 >
 > **总技能（全平台版）**——本技能是跨平台场景的默认入口与官方分发单元（官网下载位 oss.sorftime.com/download/skill/sorftime-mcp.zip）。8 个平台包（`sorftime-amazon/walmart/shopee/tiktok/temu/ali1688/mercado/social`）是本技能的平台专版：同源构建、同步迭代、可共存安装；官网 MCP 页「一键配置」生成的原生服务名与平台包同名。同一把 Account-SK 全端点通用。
 
