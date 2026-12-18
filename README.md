@@ -32,7 +32,7 @@
 
 ---
 
-## 🆕 What's New (December 18, 2026) — v5.2.19: Consumer & Unmet Demand, Related Exposure, Shop Search (15 New Tools)
+## 🆕 What's New (December 18, 2026) — v5.2.20: Consumer & Unmet Demand, Related Exposure, Shop Search (15 New Tools)
 
 - **🆕 15 new tools on the root endpoint (132 → 147)** — Amazon 55 → 67, Shopee 19 → 20, TikTok Shop 20 → 21, TEMU 11 → 12:
   - **Amazon consumer demand family (10)**: `consumer_demand_market_search`, `consumer_demand_search`, `consumer_demand_product_request`, `unmet_demand_request`, `unmet_demand_search_from_name`, `unmet_demand_trend`, `unmet_demand_keywords`, `unmet_demand_review_insights`, `unmet_demand_return_reasons`, `unmet_demand_top_products` — demand-side market discovery with a shared `demand_id` (US-only; real data verified through the matching CLI endpoints on 2026-12-18).
