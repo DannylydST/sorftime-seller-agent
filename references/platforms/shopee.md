@@ -7,7 +7,7 @@
 
 | 概念 | 实际分布（2026-10-10 活 schema） |
 |------|------|
-| 站点 | 业务工具均带站点参数：17 个用 `site`，`shopee_category_report` 用 `shopee_site`（**行为必传**）；另有通用配额工具 `common_usage_query` 不需站点。枚举统一：`Unknown`/`VN`/`ID`/`SG`/`TH`/`MY`/`TW`/`PH`/`BR`。**无 US/JP 等站** |
+| 站点 | 业务工具均带站点参数：17 个用 `site`，`shopee_category_report` 与 `shopee_shop_search` 用 `shopee_site`（**行为必传**）；另有通用配额工具 `common_usage_query` 不需站点。枚举统一：`Unknown`/`VN`/`ID`/`SG`/`TH`/`MY`/`TW`/`PH`/`BR`。**无 US/JP 等站** |
 | 产品 ID | `product_id`（`shopee_product_request`/`shopee_product_trend`） |
 | 店铺 ID | `shop_id`（`shopee_shop_request` 独一份） |
 | 类目 ID | `node_id`（`shopee_category_request` 必填；`shopee_category_tree`/`shopee_category_trend` 可选） |
@@ -44,7 +44,7 @@
 | `shopee_category_report` ⭐新（2026-12-04） | `node_id`,`shopee_site` | 类目市场统计报告（Top500 销量规模/垄断集中度/平均上架天数/平均评论数/星级，不含排名）；`shopee_site` **行为必传**（VN/ID/SG/TH/MY/TW/PH/BR，缺则报「Please specify the site」；实测 site=VN 有真数据） |
 
 ### 店铺（2）
-`shopee_shop_request`(`shop_id`，`site`) 店铺详情 · `shopee_shop_search` ⭐新（2026-12-18）(`name` 必填，`query_type` 1=卖家名(默认)/2=产品 ID/3=品牌名，`page`，`site`) — 按名/产品/品牌搜店铺：返回 `ShopId`/`ShopName`/`ShopType`/`ShopLocType`/`ShopStar`/`ShopRating`/`Top500ProductCount`/`Top500SalesCount`/`Top500SalesAmount`/`Top500Products`；实测 domain 201（VN）`{"name":"Anker","query_type":1}` 返回 2 家真数据（CLI 同名端点实测 50 积分）。`site` 行为必传规则同其他业务工具。
+`shopee_shop_request`(`shop_id`，`site`) 店铺详情 · `shopee_shop_search` ⭐新（2026-12-18）(`name` 必填，`query_type` 1=卖家名(默认)/2=产品 ID/3=品牌名，`page`，`shopee_site`) — 按名/产品/品牌搜店铺：返回 `ShopId`/`ShopName`/`ShopType`/`ShopLocType`/`ShopStar`/`ShopRating`/`Top500ProductCount`/`Top500SalesCount`/`Top500SalesAmount`/`Top500Products`；实测 domain 201（VN）`{"name":"Anker","query_type":1,"shopee_site":"VN"}` 返回 2 家真数据（CLI 同名端点实测 50 积分）。`shopee_site` 行为必传（与 `shopee_category_report` 同；客户端传 `site` 会被别名自动纠正）。
 
 ## Gotchas
 

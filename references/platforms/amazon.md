@@ -41,19 +41,18 @@
 ### 类目（11）
 `category_report`(`node_id`) 类目 Top100 销量报告 · `category_trend`(`node_id`,`trend_index`) · `category_name_search`(`category_name`) · `category_search_from_top_node`(`top_node`) · `category_search_from_product_name`(`product_name`) · `search_categories_broadly` 多维宽搜 · `category_tree` · `category_products`(`node_id`,`amz_site` 两者行为必传——缺 `amz_site` 服务端报「Please specify the site」，取值 US/GB/DE/FR/IN/CA/JP/ES/IT/MX/AE/AU/BR/SA；`query_start`/`query_date` 可选=yyyy-MM-dd 历史区间起止，用于合并历史 Top100——须成对传（单传返回空结果）、跨度 3–40 天、最长回溯近 2 年、最新到 T-2，IN/AU/SA 不支持；计费：实时查询 10 requests/次，历史查询 10 requests/3 天（向上取整、单次封顶 50）；2026-11-30 活 schema+活调用实测放宽) ⭐新 类目下产品 · `category_keywords`(`node_id`,`keyword_category`)（实测常无数据） · `category_products_extended_report`(`node_id` 必填,`rank_range`,`amz_site`) ⭐新（2026-11-20）类目市场快照（聚合 Best Sellers Top100+月销门槛以上 listing，非实时产品数据；实测调用报服务端错误，待服务端修复） · `category_products_extended`(`node_id` 必填,`page`,`amz_site`) ⭐新（2026-11-21）类目实时产品列表（分析类目大盘与长尾市场；实测返回 No data available，数据回填中如实告知）
 
-### 消费需求与未满足需求（11）⭐新（2026-12-18 上线；CLI 同名端点实测 Code=0 有真数据，仅 US 站）
-需求侧市场发现（与类目侧互补）；列表/搜索端点拿 `demand_id`，再下钻延伸端点。**整族仅 US 站**（`amz_site` 仅允许 US；CLI 侧 domain 2 实测 401）。⚠️ **`amz_site` 行为必传**——schema 标可选，不传服务端返回 `Please specify the site to query.`（2026-12-18 实测 `consumer_demand_search`；同族同理，始终显式传 `amz_site`）。
-- `consumer_demand_market_search`（`page`；50+ 组 min/max 筛选全可选，如 `node_id`、`avg_product_sales_volume_360d_min/max`、`search_volume_90d_min/max`、`advertising_product_ratio_*`、`top100_*`、`monopoly_top3_*`）— 消费需求选市场（需求+市场指标：`DemandId`/`Name`/`SearchVolume90`/`AverageProductSaleCount360`…）
+### 消费需求与未满足需求（10）⭐新（2026-12-18 上线；CLI 同名端点实测 Code=0 有真数据，仅 US 站）
+需求侧市场发现（与类目侧互补）；列表/搜索端点拿 `demand_id`，再下钻延伸端点。**这 10 个仅 US 站**（`amz_site` 仅允许 US；CLI 侧 domain 2 实测 401）。⚠️ **`amz_site` 行为必传**——schema 标可选，不传服务端返回 `Please specify the site to query.`（2026-12-18 实测 `consumer_demand_search`；同族工具均带 `amz_site`，一律显式传）。
+- `consumer_demand_market_search`（`page`；27 组 min/max 筛选全可选，如 `node_id`、`avg_product_sales_volume_360d_min/max`、`search_volume_90d_min/max`、`advertising_product_ratio_*`、`top100_*`、`monopoly_top3_*`）— 消费需求选市场（需求+市场指标：`DemandId`/`Name`/`SearchVolume90`/`AverageProductSaleCount360`…）
 - `consumer_demand_search`（`query_type` 1=NodeId / 2=ASIN / 3=关键词，`name`）— 用已知线索定位消费需求（如 `{"query_type": 3, "name": "yoga mat"}`）
 - `consumer_demand_product_request`（`demand_id` 必填，`page`）— 该需求点击量 Top 产品
-- `unmet_demand_request`（`node_id` 可选 + 搜索量/增长率/购买/会话等 min/max 筛选，`page`；**不传 `node_id` 跨类目**）— 未被满足的消费需求筛选。⚠️ 服务端 schema 把全部筛选项列入 `required`（机械口径），实测不传这些字段也能正常返回
+- `unmet_demand_request`（`node_id` + 20 个 min/max 筛选项在 schema 的 `required` 里全列；`page`、`amz_site`）— 未被满足的消费需求筛选。⚠️ **MCP 服务端强制 required**：2026-12-18 实测只传 `amz_site` 报 `An error occurred invoking 'unmet_demand_request'`，把 20 个筛选项填上有效范围值后才返回数据（CLI 同端点则接受 `{}`，两者行为不一致）
 - `unmet_demand_search_from_name`（`demand_name` 必填，`page`）— 按需求名模糊检索
 - `unmet_demand_trend`（`demand_id`,`trend_index` 0–14 指标枚举）— 月度趋势（最多 2 年、单指标/次）
 - `unmet_demand_keywords`（`demand_id`,`page`）— 需求相关关键词与指标
 - `unmet_demand_review_insights`（`demand_id`,`sentiment` 1=正面 2=负面）— 评论主题洞察（提及率 + 6 个月趋势）
 - `unmet_demand_return_reasons`（`demand_id`）— 退货原因主题（近 6 个统计月）
 - `unmet_demand_top_products`（`demand_id`,`page`）— 近 90 天点击量 Top100 商品
-- `global_consumer_preference_analysis`（`product_name`,`product_definition` 必填）— 全球消费偏好分析（跨 Amazon+Shopee 汇总品类偏好差异；MCP 独有，无 CLI 对应端点）
 
 ### 低价商城 ⭐新（2026-10-10 实测有真数据）
 `category_low_price_search` — 低价商城类目搜索，全参数可选。返回每个类目的低价带产品数/低价带月销/全类目月销/均价/评分/评论数/新品占比/自营占比/第三方占比/平均重量(0.01lb)/体积(0.01in³)/上架天数等。**低价商城(Haul)选品与竞店分析的核心工具**，配合 `average_weight/volume` 过滤可精确锁定轻小件。 · `category_low_price_products` ⭐新（2026-12-04）(`node_id` 必填,`page`,`amz_site`) — 低价商城类目产品列表（20 条/页）；**仅 US 站**（缺/非 US 报「Low-price store only supports US site.」；2026-12-04 实测返回 No data available，数据回填中如实告知）
@@ -77,8 +76,8 @@
 ### 广告（2）⭐（2026-11-20 / 2026-12-18 上线；CLI 同名端点实测有真数据）
 `product_sp_ad_structure`(`asin` 必填,`page`,`site`) — 竞品 SP（Sponsored Products）广告结构：返回该 ASIN 及其变体投放的关键词/广告组/campaign 及首次记录时间，可重建竞品广告打法（doc 字段：asin/keyword/ad_group_id/campaign_id/first_record_time…）。 · `related_product_exposure` ⭐新（2026-12-18）(`asin` 必填,`amz_site` 行为必传——缺则报 `Please specify the site to query.`，实测) — ASIN 关联位曝光：近 7 天在其它产品详情页关联位的曝光（`Ad` / `Organic` 两组 `{HostAsin, PagePosition}`，变体族一起返回；实测 `asin=B0CB1FW5FC` 返回 5 行）；用于交叉销售机会与竞品关联策略分析。MCP 侧名 `related_product_exposure`（CLI 名 `ASINRelatedExposure`）。
 
-### 分析技能（3）⭐（2026-12-04 实测有真数据）
-`category_voc`（`amz_site` 行为必传——缺则报「Please specify the site」）— 类目 VOC 买家声音分析指令（痛点/满意驱动/使用场景/品类对比），与 `category_voc_basedata`（`node_id`,`amz_site` 必传，返回类目月销 Top200 数据）配对使用：先取指令再取数据按指令产出 VOC JSON · `product_financial_analysis`（`product_name` 必填,`site` 行为必传）— 返回产品财务测算指令（自带产品/站点任务上下文）：按指令估算 BOM/一次性投入/头程尾程物流/平台费/广告/退货/单件毛利/盈亏平衡量/回本周期/ROI/24 个月现金流，配合 `category_search_from_product_name`/`product_search_from_name`/`product_customers_say`/`category_report` 取数完成测算
+### 分析技能（4）⭐（2026-12-04 / 2026-12-18 实测有真数据）
+`category_voc`（`amz_site` 行为必传——缺则报「Please specify the site」）— 类目 VOC 买家声音分析指令（痛点/满意驱动/使用场景/品类对比），与 `category_voc_basedata`（`node_id`,`amz_site` 必传，返回类目月销 Top200 数据）配对使用：先取指令再取数据按指令产出 VOC JSON · `product_financial_analysis`（`product_name` 必填,`site` 行为必传）— 返回产品财务测算指令（自带产品/站点任务上下文）：按指令估算 BOM/一次性投入/头程尾程物流/平台费/广告/退货/单件毛利/盈亏平衡量/回本周期/ROI/24 个月现金流，配合 `category_search_from_product_name`/`product_search_from_name`/`product_customers_say`/`category_report` 取数完成测算 · `global_consumer_preference_analysis` ⭐新（2026-12-18）（`product_name`,`product_definition` 必填；**无站点参数**，跨 Amazon+Shopee 汇总）— 全球消费偏好分析指令模板（实测 MCP 调用返回 `# sorftime-multisite-launch-global — Global Consumer Preference Analysis` 完整模板文案，2026-12-18）；MCP 独有，无 CLI 对应端点
 
 ### 通用
 `get_time`（服务器时间）· `common_usage_query`（**配额查询**，全端点通用，无参数，返回 `credit_left`——用户问余额/剩余次数就调它）

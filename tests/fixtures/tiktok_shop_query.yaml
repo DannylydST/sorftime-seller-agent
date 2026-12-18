@@ -2,3 +2,4 @@ tool: tiktok_shop_query
 name: tiktok_shop_query — Search TikTok sellers by store
 arguments:
   name: yoga mat
+  tiktok_site: US

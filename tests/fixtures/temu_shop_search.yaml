@@ -3,3 +3,4 @@ name: 'temu_shop_search — Search Temu sellers by seller '
 arguments:
   name: yoga mat
   query_type: 1
+  temu_site: US

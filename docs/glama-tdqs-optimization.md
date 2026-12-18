@@ -1,5 +1,7 @@
 # Glama TDQS Audit & Scoped-Endpoint Optimization Plan (`sorftime-seller-agent`)
 
+> **Snapshot note**: the tool counts below were captured on 2026-12-16 (133 root / 56 Amazon tools). As of 2026-12-18 the live root endpoint exposes **147** tools (67 Amazon). The TDQS diagnosis and the scoped-endpoint recommendation still apply.
+
 **Current Baseline (Observed on Glama `io.github.DannylydST/sorftime-seller-agent`, Snapshot: `2026-12-16 UTC`)**:
 - **Connector TDQS**: **`C` (`2.9 / 5.0`)** across `133` scored tools (`meanTdqs: 3.3`, `minTdqs: 2.3`)
 - **Sub-scores**: `completeness: 4 / 5`, `disambiguation: 3 / 5`, **`toolCountAppropriateness: 1 / 5`**

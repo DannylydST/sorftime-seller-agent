@@ -497,7 +497,8 @@ def generate_fixture(tool: dict) -> dict:
         args.setdefault(extra_k, extra_v)
 
     # 站点类参数：schema 常标注为可选，但服务端实际必填（缺了返回 "Please specify the site"）
-    for site_param in ("amz_site", "site", "keyword_support_site"):
+    for site_param in ("amz_site", "site", "keyword_support_site",
+                      "tiktok_site", "shopee_site", "temu_site"):
         if site_param in props and site_param not in args:
             args[site_param] = _PLATFORM_SITES.get(plat, "US")
 
