@@ -2,3 +2,4 @@ tool: shopee_category_report
 name: shopee_category_report — Query Shopee category market s
 arguments:
   node_id: '11001012'
+  shopee_site: MY
