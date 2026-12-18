@@ -1,0 +1,5 @@
+tool: unmet_demand_top_products
+name: unmet_demand_top_products — Query top 100 products by clic
+arguments:
+  demand_id: test
+  amz_site: US

@@ -1,0 +1,6 @@
+tool: unmet_demand_trend
+name: unmet_demand_trend — Query monthly trend for a sele
+arguments:
+  demand_id: test
+  trend_index: 1
+  amz_site: US

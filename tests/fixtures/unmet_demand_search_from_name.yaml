@@ -1,0 +1,5 @@
+tool: unmet_demand_search_from_name
+name: unmet_demand_search_from_name — Fuzzy search unmet consumer de
+arguments:
+  demand_name: test
+  amz_site: US

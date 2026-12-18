@@ -1,0 +1,5 @@
+tool: shopee_shop_search
+name: shopee_shop_search — Search Shopee sellers by selle
+arguments:
+  name: yoga mat
+  query_type: 1

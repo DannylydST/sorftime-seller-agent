@@ -1,0 +1,5 @@
+tool: temu_shop_search
+name: 'temu_shop_search — Search Temu sellers by seller '
+arguments:
+  name: yoga mat
+  query_type: 1

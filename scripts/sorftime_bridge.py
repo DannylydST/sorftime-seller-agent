@@ -370,7 +370,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "category_keywords",
-        "description": """Query the core keywords of an Amazon sub-category market. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Query the list of core keywords for an Amazon subcategory, 20 records per page, including search volume, search/click conversion rates, CPC, Top 3 ASINs/brands/categories, search trends, and ABA keyword classification. The returned results may include related keywords; they are for reference only when planning keyword layout and do not represent that all of them are precise core keywords. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -1322,7 +1322,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "competitor_product_keywords",
-        "description": """Get the exposure positions of a product's competitors under core keywords on the Amazon platform; this calculation only uses organic exposure (excluding ad exposure), to analyze the product's traffic-acquisition ability (e.g. if it ranks near the top in high-volume core keywords, it has strong traffic-acquisition ability; otherwise it needs improvement).""",
+        "description": """Query the organic exposure positions of a specified ASIN's competitor products under core keywords, counting only organic exposure and excluding ad exposure. Used to analyze a competitor's traffic-capturing capability: if the competitor ranks high under high-search-volume core keywords, it indicates strong traffic acquisition ability; otherwise, there is room for optimization. Difference from product_traffic_terms: this tool looks at competitors, while \r\nproduct_traffic_terms\r\n looks at the product itself.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -1359,6 +1359,389 @@ _FALLBACK_CORE_TOOLS = [
             },
             "required": [
                 "asin"
+            ]
+        },
+    },
+    {
+        "name": "consumer_demand_market_search",
+        "description": """Amazon consumer demand market search. Filter market by multi metrics, return demand & market indicators. Consume 5 points per call. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category NodeId, optional; filter under this demand and its children, empty for cross-category.",
+                    "type": "string",
+                    "default": ""
+                },
+                "avg_product_sales_volume_360d_min": {
+                    "description": "Min of average product sales volume in recent 360d.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "avg_product_sales_volume_360d_max": {
+                    "description": "Max of average product sales volume in recent 360d.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "avg_product_sales_amount_360d_min": {
+                    "description": "Min of average product sales amount in recent 360d (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "avg_product_sales_amount_360d_max": {
+                    "description": "Max of average product sales amount in recent 360d (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "search_volume_90d_min": {
+                    "description": "Min of search volume in recent 90d.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "search_volume_90d_max": {
+                    "description": "Max of search volume in recent 90d.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "advertising_product_ratio_min": {
+                    "description": "Min of advertising product ratio (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "advertising_product_ratio_max": {
+                    "description": "Max of advertising product ratio (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "product_count_min": {
+                    "description": "Min of total product count.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "product_count_max": {
+                    "description": "Max of total product count.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "product_count_ratio_min": {
+                    "description": "Min of product count ratio (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "product_count_ratio_max": {
+                    "description": "Max of product count ratio (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "sales_ratio_min": {
+                    "description": "Min of sales ratio (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "sales_ratio_max": {
+                    "description": "Max of sales ratio (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_count_min": {
+                    "description": "Min of 3-month new product count.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "new_product_3m_count_max": {
+                    "description": "Max of 3-month new product count.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "new_product_3m_listing_monthly_sales_volume_min": {
+                    "description": "Min of 3-month new product listing monthly sales volume.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "new_product_3m_listing_monthly_sales_volume_max": {
+                    "description": "Max of 3-month new product listing monthly sales volume.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "new_product_3m_listing_monthly_sales_amount_min": {
+                    "description": "Min of 3-month new product listing monthly sales amount (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_listing_monthly_sales_amount_max": {
+                    "description": "Max of 3-month new product listing monthly sales amount (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_avg_price_min": {
+                    "description": "Min of 3-month new product average price (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_avg_price_max": {
+                    "description": "Max of 3-month new product average price (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_avg_review_count_min": {
+                    "description": "Min of 3-month new product average review count.",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_avg_review_count_max": {
+                    "description": "Max of 3-month new product average review count.",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_avg_star_rating_min": {
+                    "description": "Min of 3-month new product average star rating.",
+                    "type": "number",
+                    "default": 0
+                },
+                "new_product_3m_avg_star_rating_max": {
+                    "description": "Max of 3-month new product average star rating.",
+                    "type": "number",
+                    "default": 0
+                },
+                "earliest_listing_date_start": {
+                    "description": "Start of earliest listing date, yyyy-MM-dd.",
+                    "type": "string",
+                    "default": ""
+                },
+                "earliest_listing_date_end": {
+                    "description": "End of earliest listing date, yyyy-MM-dd.",
+                    "type": "string",
+                    "default": ""
+                },
+                "latest_listing_date_start": {
+                    "description": "Start of latest listing date, yyyy-MM-dd.",
+                    "type": "string",
+                    "default": ""
+                },
+                "latest_listing_date_end": {
+                    "description": "End of latest listing date, yyyy-MM-dd.",
+                    "type": "string",
+                    "default": ""
+                },
+                "top100_product_count_min": {
+                    "description": "Min count of top100 products by click.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "top100_product_count_max": {
+                    "description": "Max count of top100 products by click, max 100.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "top100_avg_price_min": {
+                    "description": "Min average price of top100 (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top100_avg_price_max": {
+                    "description": "Max average price of top100 (USD).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top100_brand_count_min": {
+                    "description": "Min brand count in top100.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "top100_brand_count_max": {
+                    "description": "Max brand count in top100.",
+                    "type": "integer",
+                    "default": 0
+                },
+                "top100_avg_review_count_min": {
+                    "description": "Min average review count of top100.",
+                    "type": "number",
+                    "default": 0
+                },
+                "top100_avg_review_count_max": {
+                    "description": "Max average review count of top100.",
+                    "type": "number",
+                    "default": 0
+                },
+                "top100_avg_star_rating_min": {
+                    "description": "Min average star rating of top100.",
+                    "type": "number",
+                    "default": 0
+                },
+                "top100_avg_star_rating_max": {
+                    "description": "Max average star rating of top100.",
+                    "type": "number",
+                    "default": 0
+                },
+                "top3_product_click_share_min": {
+                    "description": "Min click share of top3 product (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top3_product_click_share_max": {
+                    "description": "Max click share of top3 product (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top3_product_sales_share_min": {
+                    "description": "Min sales share of top3 product (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top3_product_sales_share_max": {
+                    "description": "Max sales share of top3 product (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "avg_search_conversion_rate_min": {
+                    "description": "Min average search conversion rate (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "avg_search_conversion_rate_max": {
+                    "description": "Max average search conversion rate (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top5_keyword_search_conversion_rate_min": {
+                    "description": "Min conversion rate of top5 keyword (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top5_keyword_search_conversion_rate_max": {
+                    "description": "Max conversion rate of top5 keyword (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top10_keyword_search_conversion_rate_min": {
+                    "description": "Min conversion rate of top10 keyword (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top10_keyword_search_conversion_rate_max": {
+                    "description": "Max conversion rate of top10 keyword (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top20_keyword_search_conversion_rate_min": {
+                    "description": "Min conversion rate of top20 keyword (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "top20_keyword_search_conversion_rate_max": {
+                    "description": "Max conversion rate of top20 keyword (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "monopoly_top3_product_sales_share_min": {
+                    "description": "Min monopoly sales share of top3 product (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "monopoly_top3_product_sales_share_max": {
+                    "description": "Max monopoly sales share of top3 product (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "monopoly_top3_brand_sales_share_min": {
+                    "description": "Min monopoly sales share of top3 brand (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "monopoly_top3_brand_sales_share_max": {
+                    "description": "Max monopoly sales share of top3 brand (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "monopoly_top3_seller_sales_share_min": {
+                    "description": "Min monopoly sales share of top3 seller (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "monopoly_top3_seller_sales_share_max": {
+                    "description": "Max monopoly sales share of top3 seller (0~100 %).",
+                    "type": "number",
+                    "default": 0
+                },
+                "page": {
+                    "description": "Page index, start from 1, default 1, page size fixed 20.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US"
+                    ],
+                    "default": "Unknow"
+                }
+            }
+        },
+    },
+    {
+        "name": "consumer_demand_product_request",
+        "description": """Query the product list with the highest click volume under the specified consumer demand. Consume 5 points per call. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_id": {
+                    "description": "Consumer demand ID, obtained from consumer_demand_market_search or consumer_demand_search.",
+                    "type": "string"
+                },
+                "page": {
+                    "description": "Page number, default 1, page size fixed 20.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "demand_id"
+            ]
+        },
+    },
+    {
+        "name": "consumer_demand_search",
+        "description": """Query Amazon consumer demands by category node, ASIN or keyword and return consumer demand list. Consume 2 points per call. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query_type": {
+                    "description": "Query type: 1 = by NodeId, 2 = by ASIN, 3 = by keyword.",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "Query value. If query_type=1: category NodeId, multiple separated by comma, max 10; query_type=2: ASIN, multiple separated by comma, max 10; query_type=3: English keyword.",
+                    "type": "string"
+                },
+                "page": {
+                    "description": "Page number, default 1, page size fixed 20.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "query_type",
+                "name"
             ]
         },
     },
@@ -1530,17 +1913,38 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "global_consumer_preference_analysis",
+        "description": """Global Consumer Preference Analysis — use it when asked how to sell a product category in global markets , how consumer preferences differ by market, where the product opportunities are, or what the innovation points are. It gathers product, review and social-media evidence for one product category across Amazon and Shopee sites, then compares and summarizes by region the preferences and differences in culture, aesthetics, lifestyle, usage scenarios, product features, materials and compliance requirements that shape purchase decisions. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_name": {
+                    "description": "Product category name to analyze. Use the common category name, not a single model number. Example: power bank、air fryer ",
+                    "type": "string"
+                },
+                "product_definition": {
+                    "description": "What kind of product or scenario the product is used in. ",
+                    "type": "string"
+                }
+            },
+            "required": [
+                "product_name",
+                "product_definition"
+            ]
+        },
+    },
+    {
         "name": "keyword_detail",
-        "description": """Query Amazon keyword details, including search volume, CPC, 90-day conversion data, Top3 brands/categories/sellers and structured first-page report. Trend fields (search volume/CPC/rank trends) are excluded. For AI agents to judge keyword competitiveness, click conversion rate and competition status of first-page slots.""",
+        "description": """Query Amazon ABA keyword details, returning search volume, CPC, 90-day conversion data, Top 3 brands/categories/sellers, search results page product statistics, and first-page competition structure. Provided for AI agents to assess keyword competitiveness, click-through conversion rates, and the competition status of first-page slots.""",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "keyword": {
-                    "description": "Keyword, only support ABA keyword. Example: wireless earbuds",
+                    "description": "Keyword, only support ABA keyword. Example: power bank",
                     "type": "string"
                 },
                 "keyword_support_site": {
-                    "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+                    "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
                     "type": "string",
                     "enum": [
                         "Unknow",
@@ -2111,7 +2515,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_content",
-        "description": """Query Amazon product asset fields by ASIN, including main images, bullet points, attribute table, buyer focus ratings, A+ images and product information block. Designed specifically for AI agents to rewrite listings, extract selling points and analyze A+ content. Basic profile fields such as title, price, rating and sales volume are excluded. (可通过 sorftime_raw_call 透传调用)""",
+        "description": """Query Amazon product assets by ASIN, returning the main image, five bullet points, attribute table, buyer concern ratings, A+ images, and product information blocks. Used for product feature analysis, Listing copy rewriting, and A+ content analysis, helping AI agents extract selling points, attributes, and buyer concerns to guide copywriting. If you need basic profile data such as sales volume, price, rating, and seller, please call \r\nproduct_detail\r\n. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2308,7 +2712,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_reviews",
-        "description": """Query user reviews of a product on the Amazon platform; returns at most 100 reviews per page. Reviews are queried by ASIN: the response only contains reviews of the queried ASIN. To get reviews of a child variant, first call product_variations to obtain the child ASIN, then call this tool with that child ASIN.""",
+        "description": """Query Amazon product reviews by ASIN, up to 100 per page, with pagination, and support filtering by review time and star rating. Returns the review date, star rating, title, content, variation, reviewer, whether it is a verified purchase, and helpful vote count. Provided for AI agents to analyze buyer feedback, reasons for negative reviews, and directions for product improvement.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -2319,6 +2723,16 @@ _FALLBACK_CORE_TOOLS = [
                 "page": {
                     "description": "The page index of the query result. Defaults to page 1. Each page returns at most 100 reviews.",
                     "type": "integer"
+                },
+                "star": {
+                    "description": "Star rating filter. 1/2/3/4/5 correspond to 1–5 stars; 10 = negative (1–3 stars); 11 = positive (4–5 stars); separate multiple values with commas, e.g. 1,2,3; omit to return all.",
+                    "type": "string",
+                    "default": ""
+                },
+                "query_startdt": {
+                    "description": "Review start time, format yyyy-MM-dd; if not provided, the start time is not limited.",
+                    "type": "string",
+                    "default": ""
                 },
                 "review_type": {
                     "description": "Review sentiment to query. Defaults to Both.",
@@ -2816,7 +3230,7 @@ _FALLBACK_CORE_TOOLS = [
     },
     {
         "name": "product_trend",
-        "description": """Query historical trend data of an Amazon product by ASIN. Select the trend dimension via `type` and the time granularity via `period` (Monthly by default, Daily optional). Returns a flat key-value array. For AI agents to analyze product sales curves, price fluctuations, rank changes and review accumulation rhythm. When `period=Daily`, `SalesVolume` and `SalesAmount` return the trailing-30-day sales volume and sales amount ending on each date (the monthly metric at daily resolution), and `DailySalesVolume` returns the sales volume of each single date.""",
+        "description": """Query Amazon product (ASIN) historical trend data. Select the trend dimension via `type`: sales volume, sales revenue, price, original price, main category rank, subcategory BSR rank, review count, star rating, ASIN-level monthly sales volume. Return a flat key-value array for the AI agent to analyze product sales curves, price fluctuations, rank changes and review accumulation trends.""",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -3063,6 +3477,44 @@ _FALLBACK_CORE_TOOLS = [
             },
             "required": [
                 "search_name"
+            ]
+        },
+    },
+    {
+        "name": "related_product_exposure",
+        "description": """Query related product exposure for a specific ASIN over the last 7 days. Returns exposure lists in ad and organic positions on other product detail pages. Designed for analyzing cross-selling opportunities and competitor association strategies. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "asin": {
+                    "description": "Product ASIN to query exposure data. Example: B0CB1FW5FC",
+                    "type": "string"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US、GB、DE、FR、IN、CA、JP、ES、IT、MX、AE、AU、BR、SA.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "asin"
             ]
         },
     },
@@ -4334,6 +4786,48 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "shopee_shop_search",
+        "description": """Search Shopee sellers by seller name, product ID or brand name. Returns shop basic info, Top500 product count, sales volume, sales amount and product id list. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Search keyword, the content changes according to query_type.",
+                    "type": "string"
+                },
+                "query_type": {
+                    "description": "Query type: 1 = by seller name (default), 2 = by product ID, 3 = by brand name.",
+                    "type": "integer"
+                },
+                "page": {
+                    "description": "Page number, default 1, max 20 sellers per page.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "shopee_site": {
+                    "description": "Shopee site. Values: VN, ID, SG, TH, MY, TW, PH, BR",
+                    "type": "string",
+                    "enum": [
+                        "Unknown",
+                        "VN",
+                        "ID",
+                        "SG",
+                        "TH",
+                        "MY",
+                        "TW",
+                        "PH",
+                        "BR"
+                    ],
+                    "default": "Unknown"
+                }
+            },
+            "required": [
+                "name",
+                "query_type"
+            ]
+        },
+    },
+    {
         "name": "similar_product_feature",
         "description": """Query the product features of an Amazon sub-category.""",
         "inputSchema": {
@@ -4939,6 +5433,42 @@ _FALLBACK_CORE_TOOLS = [
             },
             "required": [
                 "shop_id"
+            ]
+        },
+    },
+    {
+        "name": "temu_shop_search",
+        "description": """Search Temu sellers by seller name, product ID or brand name. Returns shop basic info, sales data, top sale categories and Top500 product id list. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Search keyword, the content changes according to query_type.",
+                    "type": "string"
+                },
+                "query_type": {
+                    "description": "Query type: 1 = by seller name, 2 = by product ID, 3 = by brand name.",
+                    "type": "integer"
+                },
+                "page": {
+                    "description": "Page number, default 1, max 20 sellers per page.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "temu_site": {
+                    "description": "Temu site. Values: US, EU",
+                    "type": "string",
+                    "enum": [
+                        "Unknown",
+                        "US",
+                        "EU"
+                    ],
+                    "default": "Unknown"
+                }
+            },
+            "required": [
+                "name",
+                "query_type"
             ]
         },
     },
@@ -5645,6 +6175,48 @@ _FALLBACK_CORE_TOOLS = [
         },
     },
     {
+        "name": "tiktok_shop_query",
+        "description": """Search TikTok sellers by store name or product ID. Returns seller basic info, sales data and top 3 categories. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "description": "Search keyword, the content changes according to query_type.",
+                    "type": "string"
+                },
+                "query_type": {
+                    "description": "Query type: 1 = by store name (default, fuzzy match), 2 = by product ID.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "page": {
+                    "description": "Page number, default 1, max 20 sellers per page.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "tiktok_site": {
+                    "description": "TikTok site. Values: US, MY, PH, VN, TH, ID, GB, JP",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "MY",
+                        "PH",
+                        "VN",
+                        "TH",
+                        "ID",
+                        "GB",
+                        "JP"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "name"
+            ]
+        },
+    },
+    {
         "name": "tiktok_shop_request",
         "description": """Query details of a TikTok seller by shop ID. (可通过 sorftime_raw_call 透传调用)""",
         "inputSchema": {
@@ -5962,6 +6534,402 @@ _FALLBACK_CORE_TOOLS = [
             },
             "required": [
                 "tag_name"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_keywords",
+        "description": """Query related keywords and metrics for an unmet consumer demand, used for title, bullet points and ad layout. 20 items per page. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_id": {
+                    "description": "demand_id from unmet demand list. Required.",
+                    "type": "string"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                },
+                "page": {
+                    "description": "Page index, default 1, 20 items per page.",
+                    "type": "integer",
+                    "default": 1
+                }
+            },
+            "required": [
+                "demand_id"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_request",
+        "description": """Query unmet consumer demand. When node_id is passed, returns demands under that category; without node_id, cross-category search. Supports filtering by search volume, growth rate, purchase and session metrics. 20 items per page. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "node_id": {
+                    "description": "Category node id. Optional. Example: 3977011",
+                    "type": "string"
+                },
+                "search_volume_min": {
+                    "description": "Minimum monthly search volume.",
+                    "type": "integer"
+                },
+                "search_volume_max": {
+                    "description": "Maximum monthly search volume.",
+                    "type": "integer"
+                },
+                "search_volume_growth_rate_min": {
+                    "description": "Minimum monthly search volume growth rate (%).",
+                    "type": "number"
+                },
+                "search_volume_growth_rate_max": {
+                    "description": "Maximum monthly search volume growth rate (%).",
+                    "type": "number"
+                },
+                "click_growth_rate_min": {
+                    "description": "Minimum click growth rate (%).",
+                    "type": "number"
+                },
+                "click_growth_rate_max": {
+                    "description": "Maximum click growth rate (%).",
+                    "type": "number"
+                },
+                "purchase_count_min": {
+                    "description": "Minimum monthly purchase count.",
+                    "type": "integer"
+                },
+                "purchase_count_max": {
+                    "description": "Maximum monthly purchase count.",
+                    "type": "integer"
+                },
+                "purchase_rate_min": {
+                    "description": "Minimum purchase rate (%).",
+                    "type": "number"
+                },
+                "purchase_rate_max": {
+                    "description": "Maximum purchase rate (%).",
+                    "type": "number"
+                },
+                "session_click_count_min": {
+                    "description": "Minimum session click count.",
+                    "type": "integer"
+                },
+                "session_click_count_max": {
+                    "description": "Maximum session click count.",
+                    "type": "integer"
+                },
+                "session_click_rate_min": {
+                    "description": "Minimum session click rate (%).",
+                    "type": "number"
+                },
+                "session_click_rate_max": {
+                    "description": "Maximum session click rate (%).",
+                    "type": "number"
+                },
+                "session_purchase_click_count_min": {
+                    "description": "Minimum session purchase click count.",
+                    "type": "integer"
+                },
+                "session_purchase_click_count_max": {
+                    "description": "Maximum session purchase click count.",
+                    "type": "integer"
+                },
+                "session_purchase_rate_min": {
+                    "description": "Minimum session purchase rate (%).",
+                    "type": "number"
+                },
+                "session_purchase_rate_max": {
+                    "description": "Maximum session purchase rate (%).",
+                    "type": "number"
+                },
+                "session_search_conversion_rate_min": {
+                    "description": "Minimum session search conversion rate (%).",
+                    "type": "number"
+                },
+                "session_search_conversion_rate_max": {
+                    "description": "Maximum session search conversion rate (%).",
+                    "type": "number"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                },
+                "page": {
+                    "description": "Page index, default 1, 20 items per page.",
+                    "type": "integer",
+                    "default": 1
+                }
+            },
+            "required": [
+                "node_id",
+                "search_volume_min",
+                "search_volume_max",
+                "search_volume_growth_rate_min",
+                "search_volume_growth_rate_max",
+                "click_growth_rate_min",
+                "click_growth_rate_max",
+                "purchase_count_min",
+                "purchase_count_max",
+                "purchase_rate_min",
+                "purchase_rate_max",
+                "session_click_count_min",
+                "session_click_count_max",
+                "session_click_rate_min",
+                "session_click_rate_max",
+                "session_purchase_click_count_min",
+                "session_purchase_click_count_max",
+                "session_purchase_rate_min",
+                "session_purchase_rate_max",
+                "session_search_conversion_rate_min",
+                "session_search_conversion_rate_max"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_return_reasons",
+        "description": """Query return reason analysis for unmet demand, including theme, mention percentage and trend from last six months. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_id": {
+                    "description": "demand_id from unmet demand list. Required.",
+                    "type": "string"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                }
+            },
+            "required": [
+                "demand_id"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_review_insights",
+        "description": """Query buyer review insights for unmet demand, returns theme, mention percentage, summaries and six-month trend for positive or negative sentiment. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_id": {
+                    "description": "demand_id from unmet demand list. Required.",
+                    "type": "string"
+                },
+                "sentiment": {
+                    "description": "Sentiment: 1=positive, 2=negative. Required.",
+                    "type": "integer",
+                    "default": 1
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                }
+            },
+            "required": [
+                "demand_id"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_search_from_name",
+        "description": """Fuzzy search unmet consumer demand by demand name. 20 items per page. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_name": {
+                    "description": "Demand name for fuzzy matching. Required. Example: ps5 controller",
+                    "type": "string"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                },
+                "page": {
+                    "description": "Page index, default 1, 20 items per page.",
+                    "type": "integer",
+                    "default": 1
+                }
+            },
+            "required": [
+                "demand_name"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_top_products",
+        "description": """Query top 100 products by click count under unmet demand in last 90 days. 20 items per page, maximum 5 pages. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_id": {
+                    "description": "demand_id from unmet demand list. Required.",
+                    "type": "string"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "US"
+                },
+                "page": {
+                    "description": "Page index, default 1, 20 items per page, total 5 pages.",
+                    "type": "integer",
+                    "default": 1
+                }
+            },
+            "required": [
+                "demand_id"
+            ]
+        },
+    },
+    {
+        "name": "unmet_demand_trend",
+        "description": """Query monthly trend for a selected metric of unmet consumer demand, returns up to two years monthly values. One metric per call. (可通过 sorftime_raw_call 透传调用)""",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "demand_id": {
+                    "description": "demand_id from unmet demand list. Required. Example: a1b2c3d4e5f60718",
+                    "type": "string"
+                },
+                "trend_index": {
+                    "description": "Trend index: 0=search volume,1=search conversion rate,2=avg sales,3=avg price,4=top5 avg price,5=product count,6=product count 80% click,7=new product count,8=top5 click share,9=top20 click share,10=top5 brand share,11=top20 brand share,12=seller/vendor count,13=brand count,14=avg rating. Required.",
+                    "type": "integer"
+                },
+                "amz_site": {
+                    "description": "Amazon marketplace site. Allowed: US.",
+                    "type": "string",
+                    "enum": [
+                        "Unknow",
+                        "US",
+                        "GB",
+                        "DE",
+                        "FR",
+                        "IN",
+                        "CA",
+                        "JP",
+                        "ES",
+                        "IT",
+                        "MX",
+                        "AE",
+                        "AU",
+                        "BR",
+                        "SA"
+                    ],
+                    "default": "Unknow"
+                }
+            },
+            "required": [
+                "demand_id",
+                "trend_index"
             ]
         },
     },

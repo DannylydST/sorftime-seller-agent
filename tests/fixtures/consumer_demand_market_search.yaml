@@ -1,0 +1,4 @@
+tool: consumer_demand_market_search
+name: 'consumer_demand_market_search — Amazon consumer demand market '
+arguments:
+  amz_site: US

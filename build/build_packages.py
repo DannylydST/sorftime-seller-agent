@@ -51,8 +51,8 @@ def assert_no_binaries(pkg_dir: Path) -> None:
 PLATFORMS = {
     "amazon": {
         "pkg": "sorftime-amazon", "display": "Amazon", "doc": "amazon.md",
-        "url": "https://mcp.sorftime.com/amazon", "tools": 55,
-        "desc": "Sorftime Amazon 卖家助手 —— 亚马逊市场情报与选品智能体（平台专属端点 mcp.sorftime.com/amazon，55 工具）。产品搜索与 ASIN 深拆、关键词研究（含自然语言找词）、类目报告、隐赚指数选品⭐、低价商城(Haul)类目分析与产品列表、卖家搜索与档案、SP 广告结构反推、Listing 内容与 A+ 拆解、专利检索（关键词/图搜/详情）、VOC 买家声音分析与产品财务测算⭐、Quora 问答情报、配额查询。将任意 MCP 接入的 AI agent 变成 Amazon 市场情报专家。",
+        "url": "https://mcp.sorftime.com/amazon", "tools": 67,
+        "desc": "Sorftime Amazon 卖家助手 —— 亚马逊市场情报与选品智能体（平台专属端点 mcp.sorftime.com/amazon，67 工具）。产品搜索与 ASIN 深拆、关键词研究（含自然语言找词）、类目报告、消费需求与未被满足需求分析⭐、隐赚指数选品⭐、低价商城(Haul)类目分析与产品列表、卖家搜索与档案、SP 广告结构反推与关联位曝光、Listing 内容与 A+ 拆解、专利检索（关键词/图搜/详情）、VOC 买家声音分析与产品财务测算⭐、Quora 问答情报、配额查询。将任意 MCP 接入的 AI agent 变成 Amazon 市场情报专家。",
         "trigger": "亚马逊/amazon/ASIN/asin 拆解/选品/找产品/爆款/竞品/竞品分析/关键词/流量词/反查关键词/长尾词/类目/类目分析/市场分析/蓝海/隐赚指数/利润测算/FBA 费用/差评/买家痛点/评论分析/低价商城/Haul/卖家分析/查卖家/专利/侵权排查/外观专利/配额/余额/listing 审计/A+ 内容/product research/keyword research/competitor analysis/blue ocean",
         "related": "1688 找货联动见 `references/platforms/ali1688.md`（本包未含，需全平台版或 sorftime-ali1688 包）；跨平台价差卡（Amazon×Walmart）见方法论卡",
     },
@@ -65,22 +65,22 @@ PLATFORMS = {
     },
     "shopee": {
         "pkg": "sorftime-shopee", "display": "Shopee", "doc": "shopee.md",
-        "url": "https://mcp.sorftime.com/shopee", "tools": 19,
-        "desc": "Sorftime Shopee 卖家助手 —— 虾皮市场情报与选品智能体（平台专属端点 mcp.sorftime.com/shopee，19 工具）。8 站点（MY/PH/VN/TH/ID/SG/TW/BR）关键词研究、产品搜索、类目趋势与市场统计报告、本土店×跨境店对比。将任意 MCP 接入的 AI agent 变成 Shopee 市场情报专家。",
+        "url": "https://mcp.sorftime.com/shopee", "tools": 20,
+        "desc": "Sorftime Shopee 卖家助手 —— 虾皮市场情报与选品智能体（平台专属端点 mcp.sorftime.com/shopee，20 工具）。8 站点（MY/PH/VN/TH/ID/SG/TW/BR）关键词研究、产品搜索、类目趋势与市场统计报告、店铺搜索与本土店×跨境店对比。将任意 MCP 接入的 AI agent 变成 Shopee 市场情报专家。",
         "trigger": "虾皮/shopee/shopee 选品/shopee 关键词/shopee 类目/东南亚电商/本土店/跨境店对比",
         "related": "跨平台方法论卡见 `references/methodology-cards/`",
     },
     "temu": {
         "pkg": "sorftime-temu", "display": "TEMU", "doc": "temu.md",
-        "url": "https://mcp.sorftime.com/temu", "tools": 11,
-        "desc": "Sorftime TEMU 卖家助手 —— TEMU 市场情报与选品智能体（平台专属端点 mcp.sorftime.com/temu，11 工具）。US/EU 两站，类目多维筛选（40 个 min/max 参数）与市场统计报告、产品与店铺分析、趋势追踪。将任意 MCP 接入的 AI agent 变成 TEMU 市场情报专家。",
+        "url": "https://mcp.sorftime.com/temu", "tools": 12,
+        "desc": "Sorftime TEMU 卖家助手 —— TEMU 市场情报与选品智能体（平台专属端点 mcp.sorftime.com/temu，12 工具）。US/EU 两站，类目多维筛选（40 个 min/max 参数）与市场统计报告、产品与店铺分析（含店铺搜索）、趋势追踪。将任意 MCP 接入的 AI agent 变成 TEMU 市场情报专家。",
         "trigger": "temu/TEMU 选品/temu 类目/temu 产品/temu 店铺/temu 趋势",
         "related": "跨平台方法论卡见 `references/methodology-cards/`",
     },
     "tiktok": {
         "pkg": "sorftime-tiktok", "display": "TikTok Shop", "doc": "tiktok.md",
-        "url": "https://mcp.sorftime.com/tiktok", "tools": 20,
-        "desc": "Sorftime TikTok Shop 卖家助手 —— TikTok 电商市场情报与选品智能体（平台专属端点 mcp.sorftime.com/tiktok，20 工具）。8 站点，产品多维搜索（30+ 筛选）、店铺/达人/品牌/视频/话题标签五大搜索族、类目树/趋势/市场统计报告、228 叶子类目预计算榜单。将任意 MCP 接入的 AI agent 变成 TikTok Shop 市场情报专家。",
+        "url": "https://mcp.sorftime.com/tiktok", "tools": 21,
+        "desc": "Sorftime TikTok Shop 卖家助手 —— TikTok 电商市场情报与选品智能体（平台专属端点 mcp.sorftime.com/tiktok，21 工具）。8 站点，产品多维搜索（30+ 筛选）、店铺（含按名搜店）/达人/品牌/视频/话题标签五大搜索族、类目树/趋势/市场统计报告、228 叶子类目预计算榜单。将任意 MCP 接入的 AI agent 变成 TikTok Shop 市场情报专家。",
         "trigger": "tiktok/TikTok Shop/抖音海外版/tiktok 选品/tiktok 达人/tiktok 店铺/tiktok 类目/tiktok 视频/话题标签/带货",
         "related": "达人×带货方法论见 `references/methodology-cards/`；本包含 `references/tiktok-rankings.json` 预计算榜单（tier-1 零调用读榜）",
     },
@@ -197,7 +197,7 @@ def gen_platform_skill(platform: dict, version: str, platform_key: str) -> str:
 
 
 # 每次发版更新为当次 probe_endpoints 实测日期（防止分发物携带过期溯源日期）
-PROBE_DATE = "2026-12-04"
+PROBE_DATE = "2026-12-18"
 
 
 def get_version_sync_note(tools: int) -> str:

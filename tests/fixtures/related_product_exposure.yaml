@@ -1,0 +1,5 @@
+tool: related_product_exposure
+name: related_product_exposure — Query related product exposure
+arguments:
+  asin: B07H9PZDQW
+  amz_site: US

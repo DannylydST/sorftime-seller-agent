@@ -67,6 +67,10 @@ CATEGORY_MAP = {
     "walmart_": "Walmart",
     "shopee_": "Shopee",
     "temu_": "TEMU",
+    "consumer_demand_": "Category",
+    "unmet_demand_": "Category",
+    "global_consumer_": "Category",
+    "related_product_": "Amazon Product",
 }
 
 # ── 平台专属真实 ID（fixture 默认值，避免假 ID 空跑）──

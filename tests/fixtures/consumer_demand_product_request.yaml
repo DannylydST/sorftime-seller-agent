@@ -1,0 +1,5 @@
+tool: consumer_demand_product_request
+name: consumer_demand_product_request — Query the product list with th
+arguments:
+  demand_id: test
+  amz_site: US

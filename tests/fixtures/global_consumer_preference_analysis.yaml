@@ -1,0 +1,5 @@
+tool: global_consumer_preference_analysis
+name: global_consumer_preference_analysis — Global Consumer Preference Ana
+arguments:
+  product_name: yoga mat
+  product_definition: test

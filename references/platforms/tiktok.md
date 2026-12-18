@@ -1,6 +1,6 @@
 # TikTok Platform Guide
 
-> Endpoint: `https://mcp.sorftime.com/tiktok` · 20 tools（19 业务 + 通用配额 `common_usage_query`）
+> Endpoint: `https://mcp.sorftime.com/tiktok` · 21 tools（20 业务 + 通用配额 `common_usage_query`）
 > Site param: `site` — 9 sites: `Unknow US MY PH VN TH ID GB JP`（⚠️ **author 系 2 个工具只有 `Unknow US MY`**）；schema 里 `Unknow` 即原样拼写
 > 2026-10-10 实测：`tiktok_category_search_from_name {"name":"kitchen","site":"US"}` 有真数据
 
@@ -8,11 +8,11 @@
 
 | 概念 | 实际分布（2026-10-10 活 schema） |
 |------|------|
-| 站点 | 业务工具（19 个）均有站点参数：18 个用 `site`、`tiktok_category_report` 用 `tiktok_site`（可选默认 US）；**大多可选但行为不一致——始终显式传站点**；9 站点族（US/MY/PH/VN/TH/ID/GB/JP）vs author 系 3 站点族（Unknow/US/MY），枚举拼写以 schema 为准 |
+| 站点 | 业务工具（20 个）均有站点参数：18 个用 `site`、`tiktok_category_report` 与 `tiktok_shop_query` 用 `tiktok_site`（可选默认 US）；**大多可选但行为不一致——始终显式传站点**；9 站点族（US/MY/PH/VN/TH/ID/GB/JP）vs author 系 3 站点族（Unknow/US/MY），枚举拼写以 schema 为准 |
 | 产品 ID | `product_id`（`tiktok_product_request` / `tiktok_product_trend`） |
 | 类目 ID | `node_id`（⚠️ 不是 `category_id`）；`tiktok_category_tree` 的 `node_id` 可选——不传返回顶层，传了返回该节点的子类目 |
 | 搜索词 | 所有 `*_search_from_name` 工具用 `name`；`name` 的含义随 `query_type` 变化（见下） |
-| `query_type` | 各工具枚举不同：`product_search_from_name` 1=产品名/2=标题关键词/3=包含词；`shop_search_from_name` 1=卖家名/2=产品名/3=品牌；`author_search_from_name` 1=达人名/2=产品/3=品牌/4=卖家；`brand_search_from_name` 1=按产品/2=按名/3=按卖家；`video_search_from_name` 1=标题模糊/2=产品/3=卖家/4=品牌——**以目标工具 schema 为准，勿跨工具套用** |
+| `query_type` | 各工具枚举不同：`product_search_from_name` 1=产品名/2=标题关键词/3=包含词；`shop_search_from_name` 1=卖家名/2=产品名/3=品牌；`shop_query` 1=店名（默认，模糊）/2=产品 ID；`author_search_from_name` 1=达人名/2=产品/3=品牌/4=卖家；`brand_search_from_name` 1=按产品/2=按名/3=按卖家；`video_search_from_name` 1=标题模糊/2=产品/3=卖家/4=品牌——**以目标工具 schema 为准，勿跨工具套用** |
 | 数字枚举 | `tiktok_product_search.ship_location`：1=本土发货，2=海外发货；`shop_type`：1=Gold-star seller，2=Silver-star seller，3=官方店（截断，以 schema 描述为准）；`tiktok_product_trend.type`：1=周销趋势（10 credits），2=月销趋势（默认，5 credits） |
 | 达人 ID | `tiktok_author_request.author_id` **实际接受作者 handle（如 `xmw_us`），非数字 ID**；可从 `tiktok_author_search_from_name` 结果获取 |
 
@@ -26,12 +26,13 @@
 | `tiktok_product_search_from_name` | —（`name` 语义随 `query_type` 变） | 按名搜产品，`page` 每页 20 条 |
 | `tiktok_product_trend` | `product_id` | 历史趋势，`type` 1=周（10 credits）/2=月（默认，5 credits） |
 
-### 店铺（3）
+### 店铺（4）
 | 工具 | 必填 | 说明 |
 |------|------|------|
 | `tiktok_shop_request` | `shop_id` | 店铺详情（店铺 ID 形如 `8646932002846773930`） |
 | `tiktok_shop_search` | —（全可选） | 店铺多维筛选 20+ 参数：`node_id` 圈类目（不限制结果范围）/`seller_product_count`/`seller_cumulative_sale_count`/`seller_review_count`/`product_count`/`weekly_sale_count·amount_min·max`/`monthly_sale_count·amount_min·max`/`star_min·max`/`shop_type`/`fans_count_min·max`/`page`（每页 20 卖家）。竞店分析、店群发现 |
 | `tiktok_shop_search_from_name` | —（`name` 语义随 `query_type` 变） | 按名搜店铺，`page` 每页 100 卖家 |
+| `tiktok_shop_query` ⭐新（2026-12-18） | `name` | 按店名/产品 ID 搜店铺（`query_type` 1=店名模糊(默认) / 2=产品 ID；`page` 每页 20 卖家；**`tiktok_site` 行为必传**——schema 标可选，缺则报 `Please specify the site to query.`，2026-12-18 实测）。返回 `SellerId`/`StoreName`/`ShopType`/`FansCount`/`SellerProductCount`/`SellerCumulativeSaleCount`/`SellerReviewCount`/`SellerStar`/`ProductCount`/`NewProductCount`/`MonthlySaleCount`/`MonthlySaleAmount`/`WeeklySaleCount`/`WeeklySaleAmount`/`MaxCategory`/`SecondCategory`/`ThirdCategory`；实测 `{"name":"Anker","query_type":1,"tiktok_site":"US"}` 返回 2 家真数据（CLI 同名端点实测 5 积分） |
 
 ### 达人（2）⚠️ site 仅 `Unknow US MY`
 | 工具 | 必填 | 说明 |

@@ -1,5 +1,15 @@
 # Changelog
 
+## [2026-12-18] — v5.2.18（消费需求/未满足需求族 + 关联位曝光 + 三平台店铺搜索 · 15 个新工具）
+
+- **根端点工具 132 → 147**（amazon 55→67、shopee 19→20、tiktok 20→21、temu 11→12），与线上 `tools/list`（2026-12-18 实测）一致：
+  - **Amazon 消费需求/未满足需求族 11 个**（US-only）：`consumer_demand_market_search`、`consumer_demand_search`、`consumer_demand_product_request`、`unmet_demand_request`、`unmet_demand_search_from_name`、`unmet_demand_trend`、`unmet_demand_keywords`、`unmet_demand_review_insights`、`unmet_demand_return_reasons`、`unmet_demand_top_products`、`global_consumer_preference_analysis`（同名 CLI 端点实测 Code=0 有真数据）。
+  - **Amazon +1**：`related_product_exposure`（ASIN 近 7 天在其它详情页关联位曝光：`Ad`/`Organic` 的 `{HostAsin, PagePosition}`）；**参数增强**：`product_reviews` 新增 `query_startdt`（yyyy-MM-dd）与 `star`（1–5 / 10=负面 / 11=正面 / 逗号多值）。
+  - **平台 +3**：Shopee `shopee_shop_search`（按名/产品 ID/品牌搜店，实测有真数据）、TikTok `tiktok_shop_query`（按店名/产品 ID 搜卖家，实测有真数据）、TEMU `temu_shop_search`（2026-12-18 实测 `Code=11 No data available`，数据回填中如实标注）。
+- **Schema 同步**：`scripts/sync_manager.py full` 再生 `scripts/sorftime_bridge.py`（`_FALLBACK_CORE_TOOLS` 147 工具）、`references/tool-matrix.md`、147 条 `tests/fixtures/*.yaml`；6 个既有工具描述文本刷新（`category_keywords`、`competitor_product_keywords`、`keyword_detail`、`product_content`、`product_reviews`、`product_trend`）。`CATEGORY_MAP` 增 `consumer_demand_`/`unmet_demand_`/`global_consumer_` → Category、`related_product_` → Amazon Product。
+- **文档与计数**：`references/platforms/amazon.md`（67 tools + 消费需求段 + related_product_exposure）、`shopee.md`（20）、`tiktok.md`（21）、`temu.md`（12 + Gotchas）、`SKILL.md` 平台表/端点选择、`onboarding.md`、`README.md`（徽章/What's New/对比表）、`llms.txt`、`server.json`（version 5.2.18）、`build/build_packages.py`（平台工具数与描述）。
+- 来源：技能广场需求单 R-20261218-001（王童）。
+
 ## [2026-12-09] — v5.2.17（根包零二进制根治 · SkillHub 上传闸）
 
 - **源仓删除 2 张孤儿流程图 PNG**（`references/workflows/workflow-flowchart-CN/EN.png`，全仓零引用；流程图正文为 mermaid 文本 `flowchart-CN/EN.md`，智能体消费的是文本）。SkillHub 上传闸禁一切二进制文件，2026-12-09 上传再报「不支持的文件类型 … 禁止上传二进制文件」。

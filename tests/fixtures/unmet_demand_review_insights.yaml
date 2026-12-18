@@ -1,0 +1,5 @@
+tool: unmet_demand_review_insights
+name: unmet_demand_review_insights — Query buyer review insights fo
+arguments:
+  demand_id: test
+  amz_site: US

@@ -1,0 +1,6 @@
+tool: consumer_demand_search
+name: 'consumer_demand_search — Query Amazon consumer demands '
+arguments:
+  query_type: 1
+  name: yoga mat
+  amz_site: US

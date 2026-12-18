@@ -1,0 +1,25 @@
+tool: unmet_demand_request
+name: unmet_demand_request — Query unmet consumer demand. W
+arguments:
+  node_id: '166350011'
+  search_volume_min: 1
+  search_volume_max: 1
+  search_volume_growth_rate_min: 10.0
+  search_volume_growth_rate_max: 10.0
+  click_growth_rate_min: 10.0
+  click_growth_rate_max: 10.0
+  purchase_count_min: 1
+  purchase_count_max: 1
+  purchase_rate_min: 10.0
+  purchase_rate_max: 10.0
+  session_click_count_min: 1
+  session_click_count_max: 1
+  session_click_rate_min: 10.0
+  session_click_rate_max: 10.0
+  session_purchase_click_count_min: 1
+  session_purchase_click_count_max: 1
+  session_purchase_rate_min: 10.0
+  session_purchase_rate_max: 10.0
+  session_search_conversion_rate_min: 10.0
+  session_search_conversion_rate_max: 10.0
+  amz_site: US

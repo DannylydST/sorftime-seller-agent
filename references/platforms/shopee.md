@@ -1,6 +1,6 @@
 # Shopee Platform Guide
 
-> Endpoint: `https://mcp.sorftime.com/shopee` · 19 tools（18 业务 + 通用配额）· 业务工具纯前缀（`shopee_*`），另有跨端点通用配额工具 `common_usage_query`
+> Endpoint: `https://mcp.sorftime.com/shopee` · 20 tools（19 业务 + 通用配额）· 业务工具纯前缀（`shopee_*`），另有跨端点通用配额工具 `common_usage_query`
 > Site param: `site` — 8 站点：**`VN ID SG TH MY TW PH BR`**（schema 默认值拼写为 `Unknown`）。⭐2026-10-10 实测：**不传 `site` 报 "Please specify the site"；传非法站点（如 `US`）报 "An error occurred"；传合法站点（如 `PH`）有真数据**——`site` 虽在多数工具标 optional，实际**必传合法枚举值**
 
 ## Parameter Traps（调错第一原因，先看这张表）
@@ -43,8 +43,8 @@
 | `shopee_category_trend` | —（`node_id`/`trend_index`/`site` 全 optional） | 类目趋势，`trend_index` 枚举 **72+ 个值**（默认 `MonthlySalesVolume`）：销量/销售额/均价/评分/卖家数/品牌数/旗舰店占比/Preferred 店占比，及 `Listed1Month*`/`Listed3Month*`/`Listed6Month*`/`Listed12Month*`/`Listed24Month*` 时间窗变体与 `Top3*`/`Top5*`/`Top10*` 集中度指标——查全量枚举看 schema |
 | `shopee_category_report` ⭐新（2026-12-04） | `node_id`,`shopee_site` | 类目市场统计报告（Top500 销量规模/垄断集中度/平均上架天数/平均评论数/星级，不含排名）；`shopee_site` **行为必传**（VN/ID/SG/TH/MY/TW/PH/BR，缺则报「Please specify the site」；实测 site=VN 有真数据） |
 
-### 店铺（1）
-`shopee_shop_request`(`shop_id`，`site`) 店铺详情
+### 店铺（2）
+`shopee_shop_request`(`shop_id`，`site`) 店铺详情 · `shopee_shop_search` ⭐新（2026-12-18）(`name` 必填，`query_type` 1=卖家名(默认)/2=产品 ID/3=品牌名，`page`，`site`) — 按名/产品/品牌搜店铺：返回 `ShopId`/`ShopName`/`ShopType`/`ShopLocType`/`ShopStar`/`ShopRating`/`Top500ProductCount`/`Top500SalesCount`/`Top500SalesAmount`/`Top500Products`；实测 domain 201（VN）`{"name":"Anker","query_type":1}` 返回 2 家真数据（CLI 同名端点实测 50 积分）。`site` 行为必传规则同其他业务工具。
 
 ## Gotchas
 
