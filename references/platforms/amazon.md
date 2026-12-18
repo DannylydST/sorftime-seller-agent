@@ -23,7 +23,7 @@
 | `product_search` | —（全可选） | 实时产品搜索：`keyword`/`price_range_min·max`/`asin`/`node_id`/`brand`/`page` |
 | `product_detail` | `asin` | 产品详情（价格/销量/评分/品牌/变体概览） |
 | `product_content` ⭐新 | `asin` | Listing 内容拆解：主图组/五点描述/属性表/**买家关注度评分**(`feature`)/A+ 图片——内容分析与 listing 审计的核心，实测有真数据 |
-| `product_reviews` | `asin`,`page`,`amz_site` | 评论（`review_type`: Both/Positive/Negative）。**`page` 行为必填**（每页最多 100 条，从 1 起）；缺 `amz_site` 报「Please specify the site」；低量 ASIN 可能返回无评论。**2026-12-18 活 schema 新增**：`query_startdt`（评论起始日期 yyyy-MM-dd，不传不限）与 `star`（星级过滤：1/2/3/4/5=1–5 星；10=负面 1–3 星；11=正面 4–5 星；逗号多值如 `1,2,3`） |
+| `product_reviews` | `asin`,`page`,`amz_site` | 评论（`review_type`: Both/Positive/Negative）。**`page` 行为必填**（每页最多 100 条，从 1 起）；可选 `star`（`1`–`5` 星、`10`=差评 1–3 星、`11`=好评 4–5 星，多值逗号分隔如 `1,2,3`）与 `query_startdt`（`yyyy-MM-dd` 起始时间过滤）；缺 `amz_site` 报「Please specify the site」；低量 ASIN 可能返回无评论 |
 | `product_variations` | `asin` | 子体 ASIN 列表；部分子体 `attribute`/销量区间可能为空，用前核对 |
 | `product_traffic_terms` | `asin` | 流量词反查（搜索量/建议竞价/曝光位）。⚠️ 字段用 `exposure_position`("Organic"/"Ad"/"Ad,Organic")+`latest_organic_position`，**没有** `organic_searched_percentage` 字段，查它恒得 null |
 | `product_trend` | `asin`,`type` | 历史趋势。`type`（以 schema 枚举为准）：`SalesVolume`（月销量，默认）/`SalesAmount`（月销额）/`Price`/`ListPrice`/`Rank`（主类目月排名）/`BsrRank`（子类目日排名）/`ReviewCount`/`DailySalesVolume`（日销量，2026-10-27 新增）/`DailySalesAmount`（日销额，2026-12-04 schema 枚举新增）。`period`：`Monthly`（按月，默认）/`Daily`（按日，2026-12-04 新增）；`query_start`/`query_end`（yyyy-MM-dd 时间窗，最早回溯 24 个月、须 end≥start；按月缺省最近 24 个月、按日缺省最近 180 天）。缺 `amz_site` 报「Please specify the site」。返回 `2024年08月=347` 文本格式——bridge/客户端已自动解析为 dict |

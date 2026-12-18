@@ -133,6 +133,7 @@ def gate_e2e(pack_script=None):
             if m not in got: fails.append(f"L4 zip missing {m}")
         if fails: return fails
         env = {k: v for k, v in os.environ.items() if k != "SORFTIME_MCP_KEY"}
+        env["SORFTIME_ENV_FILE"] = str(tmp / "sorftime.env")
         syspy = ROOT / "scripts" / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
         # system python must run install (venv python of source tree is fine to bootstrap deps)
         r = subprocess.run([str(syspy) if syspy.exists() else sys.executable, str(tmp / "x" / "scripts" / "install.py"),
@@ -141,9 +142,11 @@ def gate_e2e(pack_script=None):
         if r.returncode != 0:
             fails.append(f"L4 install failed rc={r.returncode}: {(r.stdout or r.stderr)[-300:]}")
             return fails
+        env_nokey = {k: v for k, v in env.items() if k != "SORFTIME_MCP_KEY"}
+        env_nokey["SORFTIME_ENV_FILE"] = str(tmp / "missing.env")
         r2 = subprocess.run([str(syspy) if syspy.exists() else sys.executable, str(tmp / "x" / "scripts" / "healthcheck.py")],
                             capture_output=True, text=True, timeout=300, cwd=str(tmp / "x"),
-                            env={k: v for k, v in env.items() if k != "SORFTIME_MCP_KEY"})
+                            env=env_nokey)
         out = r2.stdout + r2.stderr
         # without a key in this clean env, healthcheck must fail at the KEY step (not crash earlier)
         if "Traceback" in out:

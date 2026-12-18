@@ -18,6 +18,15 @@ test_cases:
     asin: B07H9PZDQW
   expect:
     status: success
+- name: edge_star_and_date_filter
+  args:
+    amz_site: US
+    asin: B07H9PZDQW
+    page: 1
+    star: "10"
+    query_startdt: "2026-01-01"
+  expect:
+    status: success
 - name: error_invalid_asin
   args:
     amzSite: US

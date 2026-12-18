@@ -1,13 +1,15 @@
 # Sorftime Seller Agent
 
-> Open-source MCP server skill & agent toolkit by Sorftime Data Technology (`@DannylydST`). Exposes 147 MCP tools across 8 marketplace and social endpoints (Amazon, Walmart, Shopee, TikTok Shop, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 20 proprietary analysis methodologies including the Hidden Profit Index.
+> Open-source MCP server skill & agent toolkit by Sorftime Data Technology (`@DannylydST`). Exposes 147 MCP tools across 8 marketplace and social endpoints (Amazon, Walmart, Shopee, TikTok Shop, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 21 proprietary analysis methodologies including the Hidden Profit Index and Global Consumer Preference Analysis.
 
 ## Official Links
 
-- International Portal & Account-SK: https://open-intl.sorftime.com
+- International Portal & Account-SK (500 credits / 7 days referral link): https://open-intl.sorftime.com/?tag=REFOTllWSVA~
 - Mainland China Portal: https://open.sorftime.com
 - MCP Root Endpoint: https://mcp.sorftime.com/?key=<ACCOUNT_SK>
 - GitHub Repository: https://github.com/DannylydST/sorftime-seller-agent
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=sorftime
+- Glama MCP Server Listing: https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent
 - Companion Scriptable CLI (167 raw JSON endpoints): https://github.com/DannylydST/sorftime-data-cli
 
 ## Platform-Specific MCP Endpoints
@@ -24,19 +26,27 @@
 ## Key Capabilities
 
 - Category & Market Analysis: `category_products`, `category_report`, `walmart_category_report`, `shopee_category_report`, `temu_category_report`, `tiktok_category_report`, `category_low_price_products`
+- Consumer & Unmet Demand Discovery: `consumer_demand_market_search`, `consumer_demand_search`, `consumer_demand_product_request`, `unmet_demand_request`, `unmet_demand_keywords`, `unmet_demand_top_products`, `related_product_exposure`
 - Product, Competitor & Trend Research: `product_search`, `product_trend`, `variation_sales_trend`, `product_sp_ad_structure`, `product_reviews`
 - Keyword Intelligence: `keyword_list`, `keyword_trend`, `keyword_search_results`, `keyword_search_from_name`
 - Patent & Compliance Triage: `patent_search_from_image`, `patent_search_from_keyword`, `patent_request`
-- Direct Analysis Frameworks: `category_voc` + `category_voc_basedata`, `product_financial_analysis`, `Hidden Profit Index`
+- Direct Analysis Frameworks: `category_voc` + `category_voc_basedata`, `product_financial_analysis`, `global_consumer_preference_analysis` (global consumer preference analysis), `Hidden Profit Index`
 
 ## Supported AI Agents & Quick Install
 
 Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible client (`mcp>=1.0.0,<2.0.0`).
 Install: `git clone https://github.com/DannylydST/sorftime-seller-agent.git && cd sorftime-seller-agent && python3 scripts/install.py`
 
+## Configuring `SORFTIME_MCP_KEY` (Claude Code, Cursor, Antigravity)
+
+- `SORFTIME_MCP_KEY` stores your Account-SK from https://open-intl.sorftime.com/?tag=REFOTllWSVA~ (or https://open.sorftime.com).
+- Persist locally to `~/.sorftime/env`: `python3 scripts/install.py --unattended --key <ACCOUNT_SK>`
+- Shell export: `export SORFTIME_MCP_KEY="<ACCOUNT_SK>"` (macOS/Linux) or `$env:SORFTIME_MCP_KEY = "<ACCOUNT_SK>"` (PowerShell)
+- Streamable HTTP MCP config URL: `https://mcp.sorftime.com/?key=<ACCOUNT_SK>` (or scoped endpoints `/amazon`, `/walmart`, `/shopee`, `/tiktok`, `/temu`, `/1688`, `/mercado`, `/social`)
+
 ## Billing & Trial
 
-- Free trial package: 200 credits / 7 days (500 credits / 7 days with a promo code), shared across MCP, CLI, and API.
+- Free trial & upgrade code: standard new accounts get 200 credits / 7 days; signing up via https://open-intl.sorftime.com/?tag=REFOTllWSVA~ grants 500 credits / 7 days (2.5x default, activate via Stripe or PayPal on Quick Start), shared across MCP, CLI, and API. Existing accounts can apply code DANNYVIP on Purchase Points (+5,000 credits/mo, +20% on `$29.9/mo`, or +10% on 1-year packs `$29.9+`; excludes `$9.9` first-order special).
 - Legacy Request-metered calls map at 1 Request = 5 credits.
 
 ## Key Documentation Files

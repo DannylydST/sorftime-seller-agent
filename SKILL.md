@@ -2,7 +2,7 @@
 name: sorftime-seller-agent
 description: "Sorftime 卖家助手（全平台选品与市场情报分析）：覆盖 Amazon/Walmart/Shopee/TikTok/TEMU/1688/Mercado/社媒的选品、竞品拆解、关键词优化、利润测算、蓝海发现、低价商城类目与 Listing 分析。"
 trigger: "sorftime/seller agent/product sourcing/competitor analysis/keyword research/profit calculation/market intelligence/ASIN 拆解/blue ocean/隐赚指数/review mining/listing audit/go-no-go/选品/找产品/找爆款/产品调研/产品发现/市场机会/市场分析/市场全景/类目分析/值不值得做/竞品/竞品分析/分析这个ASIN/反查关键词/流量词/关键词研究/长尾词/算利润/利润测算/盈亏平衡/FBA费用/看这个产品值不值得做/差评/买家痛点/蓝海/蓝海类目/市场缺口/选品工作流/跨境电商/亚马逊选品/低价商城/卖家分析/查卖家/配额/余额/quota/credits/选品/找产品/跨境卖家/MCP 接入 sorftime"
-version: 5.2.18
+version: 5.2.19
 user-invocable: true
 metadata:
   openclaw:
@@ -17,7 +17,7 @@ metadata:
 
 **One skill. Any AI agent. Instant marketplace intelligence.** 用户描述需求，技能自动路由到平台知识与工具链；精确指令直接执行，不重述不包装。
 
-> **官方直营** — 注册入口两站任选：**中国大陆** [open.sorftime.com](https://open.sorftime.com)（手机号/微信扫码，人民币付费）；**国际** [open-intl.sorftime.com](https://open-intl.sorftime.com)（邮箱/Google 注册，PayPal/Stripe 付费）。在哪一站注册就用该站签发的 Account-SK——该 Key 在全部平台端点通用、配额共享；各站资费以其页面标示为准。完整流程见 `references/onboarding.md`。
+> **官方直营** — 注册入口两站任选：**中国大陆** [open.sorftime.com](https://open.sorftime.com)（手机号/微信扫码，人民币付费）；**国际** [open-intl.sorftime.com（500 免费积分/7天直链）](https://open-intl.sorftime.com/?tag=REFOTllWSVA~)（邮箱/Google 注册后 Stripe/PayPal 激活，已注册用户在 Purchase Points 填 `DANNYVIP` 享包月 `+20%` / 1 年包 `+10%`）。在哪一站注册就用该站签发的 Account-SK——全端点通用、配额共享。完整流程见 `references/onboarding.md`。
 >
 > **总技能（全平台版）**——本技能是跨平台场景的默认入口与官方分发单元（官网下载位 oss.sorftime.com/download/skill/sorftime-mcp.zip）。8 个平台包（`sorftime-amazon/walmart/shopee/tiktok/temu/ali1688/mercado/social`）是本技能的平台专版：同源构建、同步迭代、可共存安装；官网 MCP 页「一键配置」生成的原生服务名与平台包同名。同一把 Account-SK 全端点通用。
 
@@ -39,7 +39,7 @@ metadata:
 | Mercado Libre | `https://mcp.sorftime.com/mercado` | 2 | `references/platforms/mercado.md` |
 | 海外社媒（Reddit·Quora） | `https://mcp.sorftime.com/social` | 7 | `references/platforms/social.md` |
 
-- 端点解析优先级：环境变量 `SORFTIME_MCP_URL` > 技能包 `config/platform.json`（平台分发包预置）> 根端点。**同一把 Account-SK 全端点通用，配额共享**。
+- 端点解析优先级：环境变量 `SORFTIME_MCP_URL` > 平台分发包预置的 `platform.json`（由 `config/platforms.json` 生成）> 根端点。**同一把 Account-SK 全端点通用，配额共享**。
 - 工具数=2026-12-18 实测（服务端持续上新，以 `scripts/probe_endpoints.py` 实测为准）；各端点均含通用配额工具 `common_usage_query`，mercado 业务工具已上线首件（关键词搜品），当前账号数据包未开、调用暂返回 No data。
 - social 端点含 Reddit 三件套 + Quora 三件套；根端点与 amazon 端点均提供 Quora 三件套（服务端 2026-10-27 曾从 amazon 摘下、2026-11-06 重新挂回，以当日实测为准）。
 - 配额查询：`common_usage_query`（全端点通用，无参数，返回 `credit_left`）。用户问「还剩多少次/配额/余额」直接调它。
@@ -49,7 +49,7 @@ metadata:
 | 通道 | 适用 | 数据走哪 | Key 放哪 |
 |---|---|---|---|
 | **A · 宿主原生 MCP**（官网一键配置） | 用户已按官网「MCP 服务」页配置 `sorftime-<平台>` 系服务 | 宿主原生 MCP 工具（服务名如 `sorftime-amazon`/`sorftime-shopee`，streamableHttp） | 官网生成配置时已在 URL 里，**无需再配** |
-| **B · 技能内置 bridge**（默认） | 未配置原生服务 | 本技能 bridge（端点解析：环境变量 `SORFTIME_MCP_URL` > `config/platform.json` > 根端点） | `~/.sorftime/env` 或环境变量（install.py 一键写入） |
+| **B · 技能内置 bridge**（默认） | 未配置原生服务 | 本技能 bridge（端点解析：环境变量 `SORFTIME_MCP_URL` > 平台包 `platform.json` > 根端点） | `~/.sorftime/env` 或环境变量（install.py 一键写入） |
 
 **分流判定**：检测到宿主已配置 `mcp.sorftime.com` 系原生 MCP 服务（典型名 `sorftime-<platform>`、`sorftime-mcp`）→ 走通道 A：本技能自动作为**知识层**（平台工具文档 / 参数 traps / 选品方法论）配合，数据查询经宿主原生 MCP 工具，不再要求用户跑 install.py 或重复提供 Key；未检测到 → 通道 B，走 Onboarding。**例外**：批量脚本（picker/monitor 等）内部经技能 bridge 取数，仍需本地 Key——用户要用脚本功能时再跑 `install.py` 配一次即可。官方指令原文（含单选/多选形态）与执行细则 → `references/onboarding.md`。
 
@@ -102,7 +102,7 @@ Shopee / TEMU / TikTok / 1688 / 社媒平台的单点查询直接走 MCP 工具�
 | 变量 | 作用 | 默认 |
 |------|------|------|
 | `SORFTIME_MCP_KEY` | Account-SK（必配） | 读 `~/.sorftime/env` |
-| `SORFTIME_MCP_URL` | 端点覆盖（平台包通常用 `config/platform.json` 预置） | 根端点 |
+| `SORFTIME_MCP_URL` | 端点覆盖（平台包由 `config/platforms.json` 生成 `platform.json` 预置） | 根端点 |
 | `SORFTIME_CACHE_DIR` | 缓存目录 | `~/.sorftime-cache` |
 | `SORFTIME_HTTP_TIMEOUT` | 请求超时(秒) | 30 |
 | `SORFTIME_PROXY` | HTTP 代理 | 无 |

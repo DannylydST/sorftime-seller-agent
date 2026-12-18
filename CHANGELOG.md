@@ -1,14 +1,22 @@
 # Changelog
 
-## [2026-12-18] — v5.2.18（消费需求/未满足需求族 + 关联位曝光 + 三平台店铺搜索 · 15 个新工具）
+## [2026-12-18] — v5.2.19（消费需求/未满足需求族 + 关联位曝光 + 三平台店铺搜索 · 15 个新工具）
 
-- **根端点工具 132 → 147**（amazon 55→67、shopee 19→20、tiktok 20→21、temu 11→12），与线上 `tools/list`（2026-12-18 实测）一致：
-  - **Amazon 消费需求/未满足需求族 11 个**（US-only）：`consumer_demand_market_search`、`consumer_demand_search`、`consumer_demand_product_request`、`unmet_demand_request`、`unmet_demand_search_from_name`、`unmet_demand_trend`、`unmet_demand_keywords`、`unmet_demand_review_insights`、`unmet_demand_return_reasons`、`unmet_demand_top_products`、`global_consumer_preference_analysis`（同名 CLI 端点实测 Code=0 有真数据）。
-  - **Amazon +1**：`related_product_exposure`（ASIN 近 7 天在其它详情页关联位曝光：`Ad`/`Organic` 的 `{HostAsin, PagePosition}`）；**参数增强**：`product_reviews` 新增 `query_startdt`（yyyy-MM-dd）与 `star`（1–5 / 10=负面 / 11=正面 / 逗号多值）。
-  - **平台 +3**：Shopee `shopee_shop_search`（按名/产品 ID/品牌搜店，实测有真数据）、TikTok `tiktok_shop_query`（按店名/产品 ID 搜卖家，实测有真数据）、TEMU `temu_shop_search`（2026-12-18 实测 `Code=11 No data available`，数据回填中如实标注）。
-- **Schema 同步**：`scripts/sync_manager.py full` 再生 `scripts/sorftime_bridge.py`（`_FALLBACK_CORE_TOOLS` 147 工具）、`references/tool-matrix.md`、147 条 `tests/fixtures/*.yaml`；6 个既有工具描述文本刷新（`category_keywords`、`competitor_product_keywords`、`keyword_detail`、`product_content`、`product_reviews`、`product_trend`）。`CATEGORY_MAP` 增 `consumer_demand_`/`unmet_demand_`/`global_consumer_` → Category、`related_product_` → Amazon Product。
-- **文档与计数**：`references/platforms/amazon.md`（67 tools + 消费需求段 + related_product_exposure）、`shopee.md`（20）、`tiktok.md`（21）、`temu.md`（12 + Gotchas）、`SKILL.md` 平台表/端点选择、`onboarding.md`、`README.md`（徽章/What's New/对比表）、`llms.txt`、`server.json`（version 5.2.18）、`build/build_packages.py`（平台工具数与描述）。
+- **根端点工具 132 → 147**（amazon 55→67、shopee 19→20、tiktok 20→21、temu 11→12），与线上 `tools/list`（2026-12-18 实测）一致（v5.2.18 入档的 `multisite_launch_global` 已不在线上清单；同入参 `product_name`/`product_definition` 的 `global_consumer_preference_analysis` 已上线，视为服务端更名/升级，工具清单以线上实测为准）：
+  - **Amazon 消费需求/未满足需求族 11 个**（US-only）：`consumer_demand_market_search`、`consumer_demand_search`、`consumer_demand_product_request`、`unmet_demand_request`、`unmet_demand_search_from_name`、`unmet_demand_trend`、`unmet_demand_keywords`、`unmet_demand_review_insights`、`unmet_demand_return_reasons`、`unmet_demand_top_products`、`global_consumer_preference_analysis`（同名 CLI 端点实测 Code=0 有真数据）；`amz_site` 行为必传（缺则报 `Please specify the site to query.`）。
+  - **Amazon +1**：`related_product_exposure`（ASIN 近 7 天在其它详情页关联位曝光：`Ad`/`Organic` 的 `{HostAsin, PagePosition}`；`amz_site` 行为必传）；**参数**：`product_reviews` 的 `star` / `query_startdt`（v5.2.18 已入档，本次随线上 schema 一致）。
+  - **平台 +3**：Shopee `shopee_shop_search`（按名/产品 ID/品牌搜店，实测有真数据）、TikTok `tiktok_shop_query`（按店名/产品 ID 搜卖家，实测有真数据；`tiktok_site` 行为必传）、TEMU `temu_shop_search`（2026-12-18 实测 `Code=11 No data available`，数据回填中如实标注）。
+- **Schema 同步**：`scripts/sync_manager.py full` 再生 `scripts/sorftime_bridge.py`（`_FALLBACK_CORE_TOOLS` 147 工具）、`references/tool-matrix.md`、147 条 `tests/fixtures/*.yaml`；6 个既有工具描述文本刷新（`category_keywords`、`competitor_product_keywords`、`keyword_detail`、`product_content`、`product_reviews`、`product_trend`）。`CATEGORY_MAP` 增 `consumer_demand_`/`unmet_demand_`/`global_consumer_` → Category、`related_product_` → Amazon Product；移除 `tests/fixtures/multisite_launch_global.yaml`（线上已无此工具）。
+- **文档与计数**：`references/platforms/amazon.md`（67 tools + 消费需求段 + related_product_exposure）、`shopee.md`（20）、`tiktok.md`（21）、`temu.md`（12 + Gotchas）、`SKILL.md` 平台表/端点选择、`onboarding.md`、`README.md`（徽章/What's New/对比表）、`llms.txt`、`server.json`（version 5.2.19）、`build/build_packages.py`（平台工具数与描述）。
+- **合并**：并入 origin/channel 的 v5.2.18（`product_reviews` 过滤参数、Glama/US-triangulation 文档、onboarding 推荐链接）及其 `tests/full_gate.py` L4 `SORFTIME_ENV_FILE` 隔离、`platform.json` 文档措辞修正。
 - 来源：技能广场需求单 R-20261218-001（王童）。
+
+## [2026-12-14] — v5.2.18（11 站新品布局分析技能 + Amazon 评论星级/时间过滤）
+
+- **Amazon & 根端点新增 `multisite_launch_global`（活 schema + 活调用实测 2026-12-14）**：输入品类词 `product_name` 与场景定义 `product_definition`，返回 11 站新品布局指令模板——对比 Amazon 8 站（`US / GB / DE / FR / JP / CA / SA / BR`）与 Shopee 3 站（`MY / ID / TH`）的产品形态、价格带与买家需求，并结合 1688 供应链核查产出分站点选品与定价建议（实测返回 63KB 完整指令模板）。
+- **Amazon `product_reviews` 新增 2 项过滤参数（活 schema + 活调用实测 2026-12-14）**：`star`（`1`–`5` 星、`10`=差评 1–3 星、`11`=好评 4–5 星，支持逗号分隔如 `1,2,3`）与 `query_startdt`（`yyyy-MM-dd` 评论起始日期过滤），默认均为空（全量返回）。
+- **工具计数与质量门加固**：根端点 132→**133**、amazon 55→**56**（其余 7 端点不变；静态桥接表移出不存在的 `sorftime_raw_call` 占位条目并入实工具集，`audit_static_schemas.py` 实测 `无漂移`）；同步更新 `references/tool-matrix.md`、`references/platforms/amazon.md`、`SKILL.md`、`server.json`、`README.md`、`llms.txt` 与 fixtures，修复 `SKILL.md`/`README.md` 生成态 `platform.json` 引用使 `L1_static` 绿灯，并为 `tests/full_gate.py` `L4_e2e` 增加临时 `SORFTIME_ENV_FILE` 隔离，避免误覆写用户真实 `~/.sorftime/env`。
+- **来源**：周一 `10:00` 技能仓库自动保鲜巡检触发（`accountops-weekly-skill-repos-audit` 检出静态表 vs 线上 `product_reviews` 与工具计数漂移）。
 
 ## [2026-12-09] — v5.2.17（根包零二进制根治 · SkillHub 上传闸）
 
