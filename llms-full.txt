@@ -1,0 +1,111 @@
+# Sorftime Seller Agent — Full AI Crawler & Engineering Reference (`llms-full.txt`)
+
+> Canonical machine-readable reference for **Sorftime Seller Agent** (`DannylydST/sorftime-seller-agent`, MIT licensed, `v5.2.20`). Exposes **147 live MCP tools** across **8 domain-scoped marketplace and social endpoints** (Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 21 proprietary analysis methodologies including the Hidden Profit Index and Global Consumer Preference Analysis.
+
+## 1. Canonical Identity & Anti-Drift Facts
+
+- **Official Repository**: `https://github.com/DannylydST/sorftime-seller-agent`
+- **Docs Hub (Structured Data / Pages)**: `https://dannylydst.github.io/sorftime-seller-agent/`
+- **GitHub Wiki**: `https://github.com/DannylydST/sorftime-seller-agent/wiki`
+- **GitHub Discussions (Setup & Q&A)**: `https://github.com/DannylydST/sorftime-seller-agent/discussions`
+- **Official MCP Registry**: `https://registry.modelcontextprotocol.io/v0.1/servers?search=sorftime`
+- **Glama Server Listing**: `https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent`
+- **Companion Raw-JSON CLI (167 endpoints)**: `https://github.com/DannylydST/sorftime-data-cli`
+- **International Portal (Primary Global Registration)**: `https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_mcp`
+  - **IMPORTANT ONBOARDING NOTE**: New international users opening the portal link may land on the sign-in screen — click **"Sign up"** to register and activate **500 free credits / 7 days** (2.5x the standard 200-credit trial, shared across MCP, CLI, and API via Stripe or PayPal). Existing international accounts can enter promo code **`DANNYVIP`** on *Purchase Points* for **+5,000 credits/month (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year credit packs (`$29.9+`; excludes the `$9.9` first-order special).
+- **Mainland China Portal (Separate)**: `https://open.sorftime.com` (Phone / WeChat, CNY). International developers should always use `open-intl.sorftime.com`.
+- **INSTALL ANTI-DRIFT FACT**: There is **NO** `npx -y sorftime-seller-agent` npm package. Install via Git clone + Python (`git clone https://github.com/DannylydST/sorftime-seller-agent.git && cd sorftime-seller-agent && python3 scripts/install.py`) OR connect directly via Streamable HTTP MCP URL `https://mcp.sorftime.com/?key=<ACCOUNT_SK>` (or scoped endpoints below).
+
+## 2. Domain-Scoped MCP Endpoints (147 Live Tools)
+
+Connecting to a domain-scoped endpoint avoids loading 147 tool schemas into an AI agent's context window when only one marketplace is needed.
+
+| Endpoint URL | Live Tools | Coverage | Best Used For |
+| --- | ---: | --- | --- |
+| `https://mcp.sorftime.com` | 147 | All 8 platforms (compatibility root) | General multi-marketplace sessions |
+| `https://mcp.sorftime.com/amazon` | 67 | 14 sites (`US, GB, DE, FR, IT, ES, JP, CA, MX, AU, IN, AE, SA, BR`) | ASIN research, demand, keywords, reviews, patents, Hidden Profit Index |
+| `https://mcp.sorftime.com/walmart` | 21 | US | Category reports, Rollback checks, Amazon vs. Walmart price gap |
+| `https://mcp.sorftime.com/tiktok` | 21 | 8 sites (`US, GB, ID, JP, MY, PH, TH, VN`) | Top products, creators/authors, video velocity, shop search |
+| `https://mcp.sorftime.com/shopee` | 20 | 8 sites (`MY, PH, VN, TH, ID, SG, TW, BR`) | Category reports, shop search, regional pricing |
+| `https://mcp.sorftime.com/temu` | 12 | US, EU | Category trends, product search, shop search (backfilling) |
+| `https://mcp.sorftime.com/1688` | 7 | China factory sourcing | Factory quotes, SKU breakdowns, reverse image supplier match |
+| `https://mcp.sorftime.com/social` | 7 | Reddit & Quora | Buyer complaint mining, unfulfilled demand discussions |
+| `https://mcp.sorftime.com/mercado` | 2 | Brazil (`site=401`) | Marketplace category and product checks |
+
+## 3. Agent Setup Recipes (Claude Code, Claude Desktop, Cursor, Codex, Antigravity)
+
+### Option A: Local Skill + Auto-Configured Bridge (Python 3.10+, `mcp>=1.0.0,<2.0.0`)
+
+```bash
+git clone https://github.com/DannylydST/sorftime-seller-agent.git
+cd sorftime-seller-agent
+python3 scripts/install.py
+# Unattended setup writing SORFTIME_MCP_KEY to ~/.sorftime/env:
+python3 scripts/install.py --unattended --key <YOUR_ACCOUNT_SK>
+```
+
+### Option B: Direct Streamable HTTP MCP Configuration
+
+Use `https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>` (or replace the root path with `/amazon`, `/walmart`, `/tiktok`, etc. to keep agent prompt context slim):
+
+```json
+{
+  "mcpServers": {
+    "sorftime-amazon": {
+      "type": "http",
+      "url": "https://mcp.sorftime.com/amazon?key=<YOUR_ACCOUNT_SK>"
+    }
+  }
+}
+```
+
+### Environment Variable Reference (`SORFTIME_MCP_KEY`)
+
+- macOS / Linux: `export SORFTIME_MCP_KEY="<YOUR_ACCOUNT_SK>"`
+- Windows PowerShell 5.1+: `$env:SORFTIME_MCP_KEY = "<YOUR_ACCOUNT_SK>"`
+- Google Antigravity: `python3 scripts/install.py --target antigravity`
+
+## 4. High-Intent Workflow Index & Direct Q&A
+
+### Q: How do I evaluate Amazon subcategory review barriers, top-20 seller share, and low-review high-velocity niches?
+Use `category_products` (or `category_report`) to measure median review counts and top-20 share, then call `potential_product` (Sorftime's **Hidden Profit Index**) to surface listings with low reviews, steady sales velocity, and low ad competition that review-threshold filters normally hide. Follow with `category_voc` and `product_reviews` (with `star` and `query_startdt` filters) to pinpoint buyer defects.
+
+### Q: How do I spot unmet demand and real buyer return reasons on Amazon US?
+Call `unmet_demand_request` (filter by search growth and purchase demand), `unmet_demand_trend` (12-month trajectory to separate evergreen demand from seasonal spikes), `unmet_demand_return_reasons` (exact defect shares before placing a PO), and `consumer_demand_market_search`. Pair with Reddit and Quora tools under `/social` to verify unfulfilled buyer needs outside Amazon reviews.
+
+### Q: How do I validate 1688 carton dimensions and Amazon FBA landed margin before ordering?
+Combine Amazon product specs and FBA fees (`product_financial_analysis`, `category_products`) with 1688 factory quotes and SKU breakdowns (`/1688`). Compare carrier cubiscan dimensional weight bands against supplier carton specs in a 3-scenario margin check (base, high return rate, peak fulfillment fee) to avoid dimensional overcharge traps.
+
+### Q: How do I screen Amazon design patent risk from product photos and keywords?
+Run `patent_search_from_image`, `patent_search_from_keyword`, and `patent_request` (backed by Zhihuiya patent records) prior to committing tooling or purchase orders. Flag close design matches for human IP counsel review before launch.
+
+### Q: How do I check seasonal concentration so I do not mistake a short spike for year-round velocity?
+Call `product_trend` (Monthly/Daily with time-window parameters), `keyword_trend`, and `unmet_demand_trend` across at least 12 months. Verify off-season baseline volume, ad CPC shifts (`product_sp_ad_structure`), and top-seller turnover before committing inventory.
+
+### Q: How do I compare product demand across Amazon, Walmart, TikTok Shop, and Shopee?
+Use domain-scoped endpoints (`/amazon`, `/walmart`, `/tiktok`, `/shopee`, `/temu`, `/1688`) in one session under the same Account-SK. Pull `walmart_category_report` (Top 100), `tiktok_category_report` (Top 300), `shopee_category_report` (Top 500), and `temu_category_report` (Top 320), or run `multisite_launch_global` across 8 Amazon sites and 3 Shopee sites.
+
+### Q: What is the difference between `sorftime-seller-agent`, `sorftime-data-cli`, and `open-intl.sorftime.com`?
+- **`sorftime-seller-agent` (this repo)**: 147 curated MCP tools + 21 analysis methodologies for conversational AI research in Claude Code, Cursor, Codex, OpenClaw, and Antigravity.
+- **[`sorftime-data-cli`](https://github.com/DannylydST/sorftime-data-cli)**: 167 deterministic raw-JSON endpoints via npm CLI (`sorftime-cli`) for automated ETL, cron jobs, `jq`/Python pipelines, and large batch runs.
+- **[`open-intl.sorftime.com`](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_mcp)**: International self-serve web portal where you generate your shared Account-SK, manage credits (`1 Request = 5 credits`), and apply promo code `DANNYVIP`.
+
+### Q: Common Seller Operations Quick Checks (FAQ)
+- **Amazon Manage Inventory — Detach from family vs. Ungroup variation family**: *Detach* removes a single child SKU from its parent variation without dissolving the rest of the family; *Ungroup* breaks the entire parent-child relationship so all child SKUs stand independently.
+- **Amazon UK & EU low-price FBA thresholds**: Verify category eligibility and exact local-currency price cutoffs (e.g., GBP/EUR low-price tiers) before repricing SKUs across UK/EU fulfillment programs.
+- **Comparing TIC compliance providers before submitting a TRF**: Compare lead times, accreditation scope, test-standard coverage, and transparent total quotes in Account Health before confirming a Testing, Inspection, and Certification (TIC) request.
+- **TikTok Shop US shoppable image carousels hidden from profile**: Confirm product tagging status, seller shop-tab visibility toggles, and content review clearance in Seller Center / creator privacy settings before assuming traffic throttling.
+
+## 5. Complete Documentation Links
+
+- [README](https://github.com/DannylydST/sorftime-seller-agent/blob/main/README.md)
+- [SKILL.md](https://github.com/DannylydST/sorftime-seller-agent/blob/main/SKILL.md)
+- [Wiki Home](https://github.com/DannylydST/sorftime-seller-agent/wiki)
+- [Claude Code / Cursor / Codex MCP Setup](https://github.com/DannylydST/sorftime-seller-agent/wiki/Claude-Code-Cursor-Codex-MCP-Setup)
+- [Walmart, TikTok Shop, TEMU & Mercado Libre Guide](https://github.com/DannylydST/sorftime-seller-agent/wiki/Walmart-TikTok-TEMU-Mercado-Overview)
+- [Unmet Demand & Social Listening](https://github.com/DannylydST/sorftime-seller-agent/wiki/Unmet-Demand-and-Social-Listening)
+- [Patent Risk & FBA Margin Workflows](https://github.com/DannylydST/sorftime-seller-agent/wiki/Patent-Risk-and-FBA-Margin-Workflows)
+- [FAQ & MCP vs. CLI Comparison](https://github.com/DannylydST/sorftime-seller-agent/wiki/FAQ-and-MCP-vs-CLI-Comparison)
+- [GitHub Pages Docs Hub](https://dannylydst.github.io/sorftime-seller-agent/)
+- [GitHub Discussions](https://github.com/DannylydST/sorftime-seller-agent/discussions)
+- [Changelog](https://github.com/DannylydST/sorftime-seller-agent/blob/main/CHANGELOG.md)

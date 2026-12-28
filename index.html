@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sorftime Seller Agent — 147 Live MCP Tools Across 8 Marketplaces</title>
+<meta name="description" content="Open-source MIT-licensed MCP server skill exposing 147 live e-commerce research tools across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.">
+<link rel="canonical" href="https://dannylydst.github.io/sorftime-seller-agent/">
+<meta property="og:title" content="Sorftime Seller Agent — 147 Live MCP Tools Across 8 Marketplaces">
+<meta property="og:description" content="Connect Claude Code, Cursor, Codex, OpenClaw, and Antigravity to live multi-marketplace data via domain-scoped HTTP MCP endpoints. MIT open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dannylydst.github.io/sorftime-seller-agent/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sorftime Seller Agent — 147 Live MCP Tools">
+<meta name="twitter:description" content="Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre & Reddit/Quora MCP toolkit for AI agents.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sorftime Seller Agent",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "macOS, Linux, Windows",
+      "softwareVersion": "5.2.20",
+      "license": "https://opensource.org/licenses/MIT",
+      "url": "https://dannylydst.github.io/sorftime-seller-agent/",
+      "codeRepository": "https://github.com/DannylydST/sorftime-seller-agent",
+      "description": "Open-source MCP server skill exposing 147 live marketplace intelligence tools across 8 domain-scoped endpoints: Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "MIT open-source toolkit; 500 free credits / 7-day trial available at open-intl.sorftime.com."
+      }
+    },
+    {
+      "@type": "HowTo",
+      "name": "Connect Claude Code, Cursor, or Codex to Sorftime MCP",
+      "step": [
+        { "@type": "HowToStep", "name": "Get Account-SK", "text": "Open https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_pages_mcp and click Sign up if redirected to sign-in to claim 500 free credits for 7 days." },
+        { "@type": "HowToStep", "name": "Install or Connect HTTP MCP", "text": "Clone https://github.com/DannylydST/sorftime-seller-agent and run python3 scripts/install.py, or add https://mcp.sorftime.com/amazon?key=<ACCOUNT_SK> directly in your MCP client config." },
+        { "@type": "HowToStep", "name": "Query Live Marketplace Data", "text": "Ask your agent to evaluate Amazon unmet demand, return reasons, Hidden Profit Index opportunities, 1688 factory quotes, or design patent risks." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there an npx -y sorftime-seller-agent package?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Install Sorftime Seller Agent via Git clone (python3 scripts/install.py) or connect directly via the Streamable HTTP MCP URL https://mcp.sorftime.com/?key=<ACCOUNT_SK>." }
+        },
+        {
+          "@type": "Question",
+          "name": "Which portal should international developers use to get an Account-SK?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_pages_mcp (USD, Email or Google). Click Sign up if you land on the login screen to activate 500 free credits for 7 days. Existing accounts can apply DANNYVIP for +20% monthly credits on $29.9/mo." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do domain-scoped MCP endpoints prevent context bloat?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Instead of loading all 147 tools from the root endpoint, connect to /amazon (67 tools), /walmart (21), /tiktok (21), /shopee (20), /temu (12), /1688 (7), /social (7), or /mercado (2)." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between sorftime-seller-agent and sorftime-data-cli?",
+          "acceptedAnswer": { "@type": "Answer", "text": "sorftime-seller-agent provides 147 curated MCP tools for conversational AI agents; sorftime-data-cli provides 167 deterministic raw-JSON endpoints via npm for cron jobs, ETL pipelines, and batch shell scripts." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I audit Amazon patent risk and 1688 FBA landed margin?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use patent_search_from_keyword, patent_search_from_image, and patent_request for patent screening, and combine product_financial_analysis with 1688 carton specs to check dimensional weight fee boundaries." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  :root{--bg:#F5F7FA;--card:#FFFFFF;--navy:#2E5A8C;--accent:#3E97D4;--soft:#EAF4FB;--ink:#0F172A;--ink2:#334155;--muted:#64748B;--line:#E2E8F0}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:980px;margin:0 auto;padding:40px 20px 64px}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px;box-shadow:0 4px 20px rgba(15,23,42,.04)}
+  .badge{display:inline-block;background:var(--soft);color:var(--navy);font-weight:600;font-size:12px;padding:4px 10px;border-radius:999px;letter-spacing:.03em}
+  h1{margin:14px 0 10px;font-size:32px;line-height:1.2;color:var(--ink)}
+  .lead{color:var(--ink2);font-size:17px;margin:0 0 22px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+  .btn{display:inline-block;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--navy);color:var(--navy);background:#fff}
+  .btn.primary{background:var(--navy);color:#fff}
+  .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  .stat{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  h2{margin:34px 0 12px;font-size:22px;color:var(--ink)}
+  pre{background:#0F172A;color:#E2E8F0;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:14px}
+  th{background:#F8FAFC;color:var(--navy);font-weight:600}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}
+  summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .links a{color:var(--navy);text-decoration:none;font-weight:500}
+  .links a:hover{text-decoration:underline}
+  footer{margin-top:36px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="badge">OPEN SOURCE · MIT · v5.2.20</span>
+    <h1>Sorftime Seller Agent</h1>
+    <p class="lead"><strong>147 live MCP tools</strong> across <strong>8 domain-scoped marketplace &amp; social endpoints</strong> for Claude Code, Cursor, Codex, OpenClaw, and Antigravity.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://open-intl.sorftime.com/?tag=REFOTllWSVA~&amp;utm_source=github_pages_mcp">Claim 500 Free Credits (7 Days)</a>
+      <a class="btn" href="https://github.com/DannylydST/sorftime-seller-agent">GitHub Repo</a>
+      <a class="btn" href="https://github.com/DannylydST/sorftime-seller-agent/wiki">Wiki Guides</a>
+      <a class="btn" href="https://github.com/DannylydST/sorftime-seller-agent/discussions">Discussions</a>
+    </div>
+    <p class="note">New international users: click <strong>Sign up</strong> if redirected to sign-in. Existing accounts apply code <strong>DANNYVIP</strong> for <strong>+20% monthly credits</strong> ($29.9/mo) or +10% on 1-year packs ($29.9+).</p>
+  </section>
+
+  <div class="grid">
+    <div class="card"><div class="stat">147</div><div>Live MCP Tools</div></div>
+    <div class="card"><div class="stat">8</div><div>Domain-Scoped Endpoints</div></div>
+    <div class="card"><div class="stat">167</div><div>Companion CLI Endpoints</div></div>
+    <div class="card"><div class="stat">MIT</div><div>Open-Source License</div></div>
+  </div>
+
+  <h2>Quick Install (No <code>npx</code> Package Required)</h2>
+  <pre>git clone https://github.com/DannylydST/sorftime-seller-agent.git
+cd sorftime-seller-agent
+python3 scripts/install.py
+
+# Or connect directly via Streamable HTTP (scoped endpoint prevents context bloat):
+# https://mcp.sorftime.com/amazon?key=&lt;YOUR_ACCOUNT_SK&gt;</pre>
+
+  <h2>Domain-Scoped MCP Endpoints</h2>
+  <table>
+    <thead><tr><th>Endpoint</th><th>Tools</th><th>Coverage</th></tr></thead>
+    <tbody>
+      <tr><td><code>/amazon</code></td><td>67</td><td>14 sites — ASIN, demand, keywords, reviews, patents, Hidden Profit Index</td></tr>
+      <tr><td><code>/walmart</code></td><td>21</td><td>US — category reports, Rollback, Amazon price-gap checks</td></tr>
+      <tr><td><code>/tiktok</code></td><td>21</td><td>8 sites — top products, creators, video velocity, shop search</td></tr>
+      <tr><td><code>/shopee</code></td><td>20</td><td>8 sites — category reports, shop search, pricing bands</td></tr>
+      <tr><td><code>/temu</code></td><td>12</td><td>US &amp; EU — category trends, product search</td></tr>
+      <tr><td><code>/1688</code></td><td>7</td><td>China factory sourcing, unit quotes, image matching</td></tr>
+      <tr><td><code>/social</code></td><td>7</td><td>Reddit &amp; Quora buyer pain-point mining</td></tr>
+      <tr><td><code>/mercado</code></td><td>2</td><td>Brazil (<code>site=401</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>FAQ</h2>
+  <details><summary>Is there an <code>npx -y sorftime-seller-agent</code> package?</summary><p>No. Install from Git with <code>python3 scripts/install.py</code> or connect via Streamable HTTP MCP URL <code>https://mcp.sorftime.com/?key=&lt;ACCOUNT_SK&gt;</code>.</p></details>
+  <details><summary>Should I use <code>sorftime-seller-agent</code> or <code>sorftime-data-cli</code>?</summary><p>Use <strong>sorftime-seller-agent</strong> (147 MCP tools) inside AI coding agents for conversational research. Use <a href="https://dannylydst.github.io/sorftime-data-cli/">sorftime-data-cli</a> (167 raw-JSON endpoints) for cron jobs, batch loops, and ETL scripts.</p></details>
+  <details><summary>What are the top Wiki guides?</summary>
+    <p class="links">
+      <a href="https://github.com/DannylydST/sorftime-seller-agent/wiki/Claude-Code-Cursor-Codex-MCP-Setup">MCP Setup Guide</a> ·
+      <a href="https://github.com/DannylydST/sorftime-seller-agent/wiki/Walmart-TikTok-TEMU-Mercado-Overview">Walmart / TikTok / TEMU / Mercado</a> ·
+      <a href="https://github.com/DannylydST/sorftime-seller-agent/wiki/Unmet-Demand-and-Social-Listening">Unmet Demand &amp; Social Listening</a> ·
+      <a href="https://github.com/DannylydST/sorftime-seller-agent/wiki/Patent-Risk-and-FBA-Margin-Workflows">Patent Risk &amp; FBA Margin</a> ·
+      <a href="https://github.com/DannylydST/sorftime-seller-agent/wiki/FAQ-and-MCP-vs-CLI-Comparison">FAQ &amp; Comparison</a>
+    </p>
+  </details>
+
+  <footer>
+    Machine-readable indexes: <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · MIT © Sorftime Data Technology
+  </footer>
+</div>
+</body>
+</html>
