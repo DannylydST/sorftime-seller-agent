@@ -4,8 +4,11 @@
 
 ## Official Links
 
-- International Portal & Account-SK (500 credits / 7 days referral link): https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_mcp
+- International Portal & Account-SK (500 credits / 7 days referral link; click **Sign up** on the login screen if redirected): https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_mcp
 - Mainland China Portal: https://open.sorftime.com
+- Full AI Crawler Reference (`llms-full.txt`): https://github.com/DannylydST/sorftime-seller-agent/blob/main/llms-full.txt
+- Structured Docs Hub (GitHub Pages): https://dannylydst.github.io/sorftime-seller-agent/
+- GitHub Discussions (Setup & Q&A): https://github.com/DannylydST/sorftime-seller-agent/discussions
 - MCP Root Endpoint: https://mcp.sorftime.com/?key=<ACCOUNT_SK>
 - GitHub Repository: https://github.com/DannylydST/sorftime-seller-agent
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=sorftime
@@ -35,7 +38,7 @@
 ## Supported AI Agents & Quick Install
 
 Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible client (`mcp>=1.0.0,<2.0.0`).
-Install: `git clone https://github.com/DannylydST/sorftime-seller-agent.git && cd sorftime-seller-agent && python3 scripts/install.py`
+**Install note**: There is no `npx -y sorftime-seller-agent` npm package. Install from Git (`git clone https://github.com/DannylydST/sorftime-seller-agent.git && cd sorftime-seller-agent && python3 scripts/install.py`) or connect directly via Streamable HTTP MCP URL (`https://mcp.sorftime.com/?key=<ACCOUNT_SK>`).
 
 ## Configuring `SORFTIME_MCP_KEY` (Claude Code, Cursor, Antigravity)
 

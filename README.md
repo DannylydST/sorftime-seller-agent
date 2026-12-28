@@ -356,7 +356,7 @@ After:  "Find blue ocean yoga mat products on Amazon US" → results in 20 secon
 
 **What makes it agent-agnostic:**
 
-- **MCP-first architecture** — 97 tools, auto-synced with Sorftime server. Pure MCP protocol.
+- **MCP-first architecture** — 147 tools across 8 domain-scoped endpoints, auto-synced with Sorftime server. Pure MCP protocol.
 - **Zero agent-specific code** — No Claude-only prompts. No Cursor-only config.
 - **Auto-detection** — `install.py` detects your environment and outputs the right config snippet.
 - **Self-contained** — Ships with its own Python venv, bridge, cache, and schema store. Python 3.10+ is the only dependency.
@@ -479,6 +479,9 @@ Both open-source projects draw from the same Sorftime multi-marketplace data pip
 ## 📖 Documentation
 
 - **[Wiki](https://github.com/DannylydST/sorftime-seller-agent/wiki)** — Platform guides, methodology cards, troubleshooting, glossary
+- **[Structured Docs Hub (GitHub Pages)](https://dannylydst.github.io/sorftime-seller-agent/)** — Search-friendly overview, FAQ schema, and setup links
+- **[Discussions (Setup & Q&A)](https://github.com/DannylydST/sorftime-seller-agent/discussions)** — Ask setup questions and browse pinned multi-marketplace guides
+- **[AI Index (`llms.txt`)](llms.txt)** · **[Full AI Reference (`llms-full.txt`)](llms-full.txt)** — Machine-readable specs and anti-drift install facts
 - **[📚 Product Selection Methodology (Multi-Platform)](https://github.com/DannylydST/sorftime-seller-agent/wiki/Product-Selection-Methodology)** — The unified seller framework: shelf vs. interest-based e-commerce, resource screen → full-set ranking → validation → 3-scenario ROI → build → monitor & exit. Includes live Nov 2026 cases (iPhone 17 case CPC 2.2× in 19 months, Covers 10× seasonality, TikTok cleaning-brush creator matrices)
 - **[⚡ Loop & Goal Templates](https://github.com/DannylydST/sorftime-seller-agent/wiki/Loop-Goal-Command-Templates)** — 58 automation recipes: daily monitoring, weekly refresh, monthly Hidden Profit Index scans
 - **[SKILL.md](SKILL.md)** — Full skill reference: tools, parameters, gotchas
