@@ -24,7 +24,7 @@
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
 [![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
 
-> 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, MCP & CLI shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (activate via Stripe or PayPal on Quick Start).
+> 🎁 **New accounts**: [Claim 500 free credits / 7 days (2.5× standard, MCP & CLI shared) →](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (opens the portal sign-in page — click **Sign up** with email or Google, then activate via Stripe or PayPal on Quick Start).
 > 💎 **Existing accounts**: enter code **`DANNYVIP`** on Purchase Points for **+5,000 credits/mo (+20%)** on the `$29.9/mo` plan or **+10% bonus** on 1-year packs (`$29.9+`; excludes `$9.9` first-order special).
 
 <p align="center">
