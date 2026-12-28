@@ -133,7 +133,7 @@
 
 - **⚖️ Amazon patent suite (v5.2.0)**: 3 live-verified tools — `patent_search_from_image` (design-patent image search, up to 100 hits with similarity scoring; `query_mode` effectively required), `patent_search_from_keyword` (keyword / company / inventor / publication-number search, filterable by patent type, legal status, country, applicant, classification), and `patent_request` (full detail by publication number — LOC/IPC/CPC classes, legal status, dates, patent figures). Data via Zhihuiya.
 - **📦 Richer product & keyword data (v5.2.0)**: `walmart_product_content` and `shopee_product_content` (complete image sets, attributes, variant details; Shopee adds shop coupons & location); `product_trend` gains `DailySalesVolume`; `keyword_search_results` gains `position_type` (all / organic / ads only). Root endpoint: 113 → **118 tools**.
-- **🌏 Official dual-site registration (v5.1)**: mainland [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) and international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe). Register on whichever site suits you — its Account-SK works across ALL platform endpoints with a shared quota; each site's pricing is shown on its own page.
+- **🌏 Official dual-site registration (v5.1)**: international [open-intl.sorftime.com](https://open-intl.sorftime.com) (email/Google, PayPal/Stripe — primary for global developers) and mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY). Register on whichever site suits you — its Account-SK works across ALL platform endpoints with a shared quota; each site's pricing is shown on its own page.
 - **🔌 Dual-channel data access (v5.0.0)**: Channel A — one-key configure the official `sorftime-<platform>` native MCP services from the site's **MCP Service** page; this skill auto-detects them and serves as the knowledge layer (data queries need no local key; batch scripts still want a one-time key via install.py). Channel B — the built-in bridge via `install.py` (default). Auto-routed; no config juggling.
 - **🧱 Same-source platform packages**: all 8 platform editions rebuild from this single repo (fix once, rebuild all); each ships a user README with a 3-step quickstart.
 - **[Full changelog →](CHANGELOG.md)**
@@ -161,7 +161,7 @@
 | OpenClaw | your active workspace's skills directory |
 | Other Agent-Skills-compatible tools | that tool's skills directory |
 
-**2. Get your Account-SK** — sign up / log in at the entrance convenient for you: mainland China [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY) or international [open-intl.sorftime.com (500-credit referral link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (email/Google; activate **500 credits / 7 days**, `2.5×` default `200`, via Stripe or PayPal on Quick Start; existing accounts enter code `DANNYVIP` on Purchase Points for `+5,000/mo` `+20%` on `$29.9/mo` or `+10%` on 1-year packs `$29.9+`) → open Quick Start or the **MCP Service** page → copy your **Account-SK**. One subscription covers all platforms; usage is billed in credits across all channels (`1` Request = `5` credits on former Request-metered endpoints).
+**2. Get your Account-SK** — international developers register at [open-intl.sorftime.com (500-credit referral link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (opens the sign-in screen — click **Sign up** with email or Google; activate **500 credits / 7 days**, `2.5×` default `200`, via Stripe or PayPal on Quick Start; existing accounts enter code `DANNYVIP` on Purchase Points for `+5,000/mo` `+20%` on `$29.9/mo` or `+10%` on 1-year packs `$29.9+`). Mainland China users can register at [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY). Then open Quick Start or the **MCP Service** page → copy your **Account-SK**. One subscription covers all platforms; usage is billed in credits across all channels (`1` Request = `5` credits on former Request-metered endpoints).
 
 **3. Tell your AI**: *"Configure Sorftime for me, my key is <paste Account-SK>"* — it installs, verifies, and runs your first query. Manual alternative: `python scripts/install.py --key <KEY>` (Windows: use `python`, not `python3`).
 
@@ -174,6 +174,8 @@ Prefer the official one-click path? The **MCP Service** page generates a copy-pa
 ## 🔑 Configure `SORFTIME_MCP_KEY` (Claude Code, Cursor & Antigravity)
 
 `SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (international, Email/Google sign-up with **500 credits / 7 days** via this referral link — activate via Stripe or PayPal; existing users enter `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
+
+> **Install & portal note**: International users should register on [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (click **Sign up** if redirected to the sign-in screen). There is **no** `npx -y sorftime-seller-agent` npm package — install from Git (`python3 scripts/install.py`) or connect directly via Streamable HTTP MCP (`https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>`). Full walkthrough: [Claude Code / Cursor / Codex MCP Setup Wiki](https://github.com/DannylydST/sorftime-seller-agent/wiki/Claude-Code-Cursor-Codex-MCP-Setup) · [Full AI Reference (`llms-full.txt`)](llms-full.txt).
 
 ### 1. Persist `SORFTIME_MCP_KEY` locally (`~/.sorftime/env`)
 
@@ -425,7 +427,7 @@ After:  "Find blue ocean yoga mat products on Amazon US" → results in 20 secon
 
 ## 📦 Installation
 
-**Prerequisites**: Python 3.10+ · [Free Sorftime account](https://open.sorftime.com) (mainland) / [open-intl.sorftime.com (500 free credits)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (international) · Any MCP-compatible AI agent
+**Prerequisites**: Python 3.10+ · [open-intl.sorftime.com (500 free credits)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (international — click **Sign up**) / [open.sorftime.com](https://open.sorftime.com) (mainland China) · Any MCP-compatible AI agent
 
 ```bash
 git clone https://github.com/DannylydST/sorftime-seller-agent.git
@@ -433,6 +435,8 @@ cd sorftime-seller-agent
 python3 scripts/install.py     # One-click: venv, deps, MCP config
 python3 scripts/healthcheck.py # Verify
 ```
+
+> **Note**: There is no `npx -y sorftime-seller-agent` npm package; use Git clone + Python above or connect directly to the Streamable HTTP MCP URL (`https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>`).
 
 **Platforms**: macOS · Linux · Windows (Python 3.10+)
 
