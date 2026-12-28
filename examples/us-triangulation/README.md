@@ -32,4 +32,4 @@ Using scoped MCP endpoints (`/amazon`, `/tiktok`, `/walmart`) keeps per-platform
 
 See [docs/glama-tdqs-optimization.md](../../docs/glama-tdqs-optimization.md) for why scoping endpoints (`/walmart`, `/tiktok`, `/shopee`, `/temu`, `/1688`, `/social`) directly improves tool selection quality (`C 2.9/5.0` on root -> `<= 25` tools per scope).
 
-> **Run it yourself**: Claim **500 free credits / 7 days** (`16` full 3-marketplace runs, `2.5×` standard) via [open-intl.sorftime.com/?tag=REFOTllWSVA~](https://open-intl.sorftime.com/?tag=REFOTllWSVA~) (activate via Stripe or PayPal on Quick Start). Existing accounts get **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10%** on 1-year packs (`$29.9+`) with code **`DANNYVIP`**.
+> **Run it yourself**: Claim **500 free credits / 7 days** (`16` full 3-marketplace runs, `2.5×` standard) via [open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (activate via Stripe or PayPal on Quick Start). Existing accounts get **+5,000 credits/mo (+20%)** on `$29.9/mo` or **+10%** on 1-year packs (`$29.9+`) with code **`DANNYVIP`**.
