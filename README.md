@@ -3,13 +3,13 @@
 <p align="center">
   <img src="assets/hero-extension.png" alt="Sorftime — AI-powered Amazon product research, competitor analysis, keyword research, and marketplace intelligence for 6 platforms" width="100%">
 </p>
-<p align="center"><em>9 years of seller data · 40+ global marketplaces · 160+ data dimensions · Backed by Sorftime's AI data supply chain</em></p>
+<p align="center"><em>10 years of top-seller playbooks &amp; methodologies · 40+ global marketplaces · 160+ data dimensions · Backed by Sorftime's AI data supply chain</em></p>
 
 <p align="center">
   <img src="assets/platform-logos.png" alt="Amazon · Walmart · TikTok Shop · Shopee · TEMU · 1688" width="100%">
 </p>
 
-> **Built by active cross-border sellers running our own global stores on this exact MCP stack daily.** Uncover low-PPC Hidden Profit Index niches (most launches still use low, controlled PPC; true zero-PPC only happens in select long-tail pockets), rival Sponsored Products ad playbooks, 1688-to-retail price gaps, and pre-deposit design-patent or shopper return traps — in 1 AI prompt instead of $200–$300/mo of dashboard hopping.
+> **Built by active cross-border sellers running our own global stores on this exact MCP stack daily.** Backed by 10 years of top-seller playbooks and 22 multi-dimensional methodologies. Uncover low-PPC Hidden Profit Index niches (most launches still use low, controlled PPC; true zero-PPC only happens in select long-tail pockets), rival Sponsored Products ad playbooks, 1688-to-retail price gaps, and pre-deposit design-patent or shopper return traps — in 1 AI prompt instead of $200–$300/mo of dashboard hopping.
 >
 > Open source (MIT). Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible AI agent across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.
 
@@ -48,8 +48,8 @@
 What powers daily seller decisions:
 
 1. **Continuously Expanding Multi-Platform Coverage**: Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora — new platforms and endpoints are added regularly. Run `python scripts/probe_endpoints.py` to check live availability anytime.
-2. **9 Years of Data · 160+ Dimensions**: Sales history, organic-vs-ad traffic share, Sponsored Products ad structures, 1–3★ shopper reviews, return-reason clusters, design patents, and 1688 factory quotes in one unified stack.
-3. **22 Multi-Dimensional Seller Methodologies**: Full-set index ranking (`references/methodology-cards/`) with zero hard-threshold cliff effects — e.g. Hidden Profit Index, Low-Review Winner, Cross-Platform Price-Gap, and Pre-Deposit Risk Screening.
+2. **10 Years of Top-Seller Experience · 160+ Data Dimensions**: Sales history, organic-vs-ad traffic share, Sponsored Products ad structures, 1–3★ shopper reviews, return-reason clusters, design patents, and 1688 factory quotes in one unified stack.
+3. **10 Years of Top-Seller Playbooks (22 Multi-Dimensional Methodologies)**: Full-set index ranking (`references/methodology-cards/`) with zero hard-threshold cliff effects — e.g. Hidden Profit Index, Low-Review Winner, Cross-Platform Price-Gap, and Pre-Deposit Risk Screening.
 
 > **Note on platform-scoped endpoints**: Loading the full multi-platform toolset uses more model context window. Connect to a platform-scoped endpoint (`/amazon`, `/walmart`, `/tiktok`, `/shopee`, `/temu`, `/1688`, `/social`, `/mercado`) when working on a single marketplace.
 
