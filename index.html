@@ -71,7 +71,7 @@ twq('config','ronno');
         {
           "@type": "Question",
           "name": "How do domain-scoped MCP endpoints prevent context bloat?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Loading an entire multi-marketplace stack into one MCP server bloats your AI agent's context window. Connect only the platform-scoped endpoint you need (/amazon, /walmart, /tiktok, /shopee, /temu, /1688, /social, or /mercado) to keep prompts lean and accurate. Platform support expands continuously — run scripts/probe_endpoints.py to verify live availability." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Note: Loading the full multi-platform toolset uses more model context window. Connect to a platform-scoped endpoint (/amazon, /walmart, /tiktok, /shopee, /temu, /1688, /social, or /mercado) for single-marketplace sessions. Platform coverage expands continuously — run scripts/probe_endpoints.py to verify live availability." }
         },
         {
           "@type": "Question",
@@ -169,7 +169,7 @@ python3 scripts/install.py
 # https://mcp.sorftime.com/amazon?key=&lt;YOUR_ACCOUNT_SK&gt;</pre>
 
   <h2>Domain-Scoped MCP Endpoints</h2>
-  <p class="note" style="margin:0 0 12px">Loading every marketplace into one MCP server bloats your AI agent's context window. Connect only the platform endpoint you need to keep prompts lean and accurate. Platform support expands continuously — run <code>scripts/probe_endpoints.py</code> to verify live availability.</p>
+  <p class="note" style="margin:0 0 12px">Note: Loading the full multi-platform toolset uses more model context window. Connect to a platform-scoped endpoint for single-marketplace sessions. Platform coverage expands continuously — run <code>scripts/probe_endpoints.py</code> to verify live availability.</p>
   <table>
     <thead><tr><th>Endpoint</th><th>Multi-Dimensional Coverage</th></tr></thead>
     <tbody>
