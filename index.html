@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sorftime Seller Agent — 147 Live MCP Tools Across 8 Marketplaces</title>
-<meta name="description" content="Open-source MIT-licensed MCP server skill exposing 147 live e-commerce research tools across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.">
+<title>Sorftime Seller Agent — See How Winning Sellers Make Money Before You're Too Late</title>
+<meta name="description" content="See how winning sellers quietly make money before you're too late. Expose rival SP ad playbooks, low-review breakouts, 1688-to-retail price gaps, and patent or return traps in 1 AI prompt. MIT open source · 500 free credits (7d).">
 <link rel="canonical" href="https://dannylydst.github.io/sorftime-seller-agent/">
-<meta property="og:title" content="Sorftime Seller Agent — 147 Live MCP Tools Across 8 Marketplaces">
-<meta property="og:description" content="Connect Claude Code, Cursor, Codex, OpenClaw, and Antigravity to live multi-marketplace data via domain-scoped HTTP MCP endpoints. MIT open source.">
+<meta property="og:title" content="Sorftime Seller Agent — See How Winning Sellers Make Money Before You're Too Late">
+<meta property="og:description" content="Expose rival SP ad playbooks, low-review breakouts, 1688-to-retail price gaps &amp; patent/return traps in 1 AI prompt — skip $200–$300/mo seller dashboards.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannylydst.github.io/sorftime-seller-agent/">
 <meta property="og:image" content="https://dannylydst.github.io/sorftime-seller-agent/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Sorftime Seller Agent — 147 Live MCP Tools">
-<meta name="twitter:description" content="Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre & Reddit/Quora MCP toolkit for AI agents.">
+<meta name="twitter:title" content="Sorftime Seller Agent — See How Winning Sellers Make Money">
+<meta name="twitter:description" content="Expose rival SP ads, hidden-margin niches, 1688 price gaps &amp; patent/return traps in 1 AI prompt — before you're too late. MIT open source · 500 free credits (7d).">
 <meta name="twitter:image" content="https://dannylydst.github.io/sorftime-seller-agent/og-card.png">
 <!-- X conversion tracking base code -->
 <script>
@@ -38,7 +38,7 @@ twq('config','ronno');
       "license": "https://opensource.org/licenses/MIT",
       "url": "https://dannylydst.github.io/sorftime-seller-agent/",
       "codeRepository": "https://github.com/DannylydST/sorftime-seller-agent",
-      "description": "Open-source MCP server skill exposing 147 live marketplace intelligence tools across 8 domain-scoped endpoints: Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.",
+      "description": "Open-source MIT-licensed seller intelligence toolkit for AI agents. Shows how winning sellers make money by exposing rival SP ad playbooks, Hidden Profit Index niches, cross-platform & 1688 price gaps, design-patent screening, and 1–3 star shopper return reasons across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -48,7 +48,7 @@ twq('config','ronno');
     },
     {
       "@type": "HowTo",
-      "name": "Connect Claude Code, Cursor, or Codex to Sorftime MCP",
+      "name": "See How Winning Sellers Make Money — Run Live Margin, Price-Gap & Patent Checks in 1 AI Prompt",
       "step": [
         { "@type": "HowToStep", "name": "Get Account-SK", "text": "Open https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_pages_mcp and click Sign up if redirected to sign-in to claim 500 free credits for 7 days." },
         { "@type": "HowToStep", "name": "Install or Connect HTTP MCP", "text": "Clone https://github.com/DannylydST/sorftime-seller-agent and run python3 scripts/install.py, or add https://mcp.sorftime.com/amazon?key=<ACCOUNT_SK> directly in your MCP client config." },
@@ -102,7 +102,13 @@ twq('config','ronno');
   .note{font-size:13px;color:var(--muted);margin:6px 0 0}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-  .stat{font-size:28px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+  .outcome-title{font-size:18px;font-weight:700;color:var(--navy);margin:0 0 6px}
+  .outcome-desc{font-size:14px;color:var(--ink2);line-height:1.5;margin:0}
+  .prompt-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .prompt-card h3{margin:0 0 8px;font-size:16px;color:var(--ink)}
+  .prompt-q{background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:14px;color:var(--ink);font-style:italic;margin:0 0 8px}
+  .prompt-out{font-size:13.5px;color:var(--ink2);margin:0}
+  .prompt-out strong{color:var(--navy)}
   h2{margin:34px 0 12px;font-size:22px;color:var(--ink)}
   pre{background:#0F172A;color:#E2E8F0;padding:16px;border-radius:10px;overflow-x:auto;font-size:13px}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -118,9 +124,9 @@ twq('config','ronno');
 <body>
 <div class="wrap">
   <section class="hero">
-    <span class="badge">OPEN SOURCE · MIT · v5.2.20</span>
-    <h1>Sorftime Seller Agent</h1>
-    <p class="lead"><strong>147 live MCP tools</strong> across <strong>8 domain-scoped marketplace &amp; social endpoints</strong> for Claude Code, Cursor, Codex, OpenClaw, and Antigravity.</p>
+    <span class="badge">RIVAL PROFIT &amp; RISK INTELLIGENCE · MIT OPEN SOURCE</span>
+    <h1>See How Winning Sellers Make Money — Before You're Too Late.</h1>
+    <p class="lead">Uncover the exact niches, rival SP ad playbooks, 1688-to-retail price gaps, and patent or return traps other sellers keep quiet — in <strong>1 AI prompt</strong> instead of <strong>$200–$300/mo of dashboard hopping</strong>.</p>
     <div class="btns">
       <a class="btn primary" href="https://open-intl.sorftime.com/?tag=REFOTllWSVA~&amp;utm_source=github_pages_mcp">Claim 500 Free Credits (7 Days)</a>
       <a class="btn" href="https://github.com/DannylydST/sorftime-seller-agent">GitHub Repo</a>
@@ -131,10 +137,27 @@ twq('config','ronno');
   </section>
 
   <div class="grid">
-    <div class="card"><div class="stat">147</div><div>Live MCP Tools</div></div>
-    <div class="card"><div class="stat">8</div><div>Domain-Scoped Endpoints</div></div>
-    <div class="card"><div class="stat">167</div><div>Companion CLI Endpoints</div></div>
-    <div class="card"><div class="stat">MIT</div><div>Open-Source License</div></div>
+    <div class="card"><div class="outcome-title">Rival Profit Secrets</div><p class="outcome-desc">Spot Hidden Profit Index niches, low-review breakouts, and competitor SP ad keywords before the niche gets crowded.</p></div>
+    <div class="card"><div class="outcome-title">Price-Gap Arbitrage</div><p class="outcome-desc">Compare 1688 factory quotes against Amazon, Walmart, TikTok Shop &amp; TEMU retail pricing to catch real landed spreads.</p></div>
+    <div class="card"><div class="outcome-title">Kill Patent &amp; Return Traps</div><p class="outcome-desc">Run image &amp; keyword design-patent screens and mine 1–3★ shopper return reasons before wiring a factory deposit.</p></div>
+    <div class="card"><div class="outcome-title">One Prompt Edge</div><p class="outcome-desc">Replace $200–$300/mo multi-tab seller tools. Start with 500 free credits (7d) + code DANNYVIP (+20% monthly / +10% annual).</p></div>
+  </div>
+
+  <h2>What Sellers Ask in 1 Prompt</h2>
+  <div class="prompt-card">
+    <h3>1. Decode How Top Rivals Quietly Make Money</h3>
+    <p class="prompt-q">&ldquo;Find Amazon US niches with high Hidden Profit Index and strong monthly sales under 4.0★, then pull the top rival's Sponsored Products ad keywords and weak listing gaps.&rdquo;</p>
+    <p class="prompt-out"><strong>Live Output:</strong> Ranked Hidden Profit Index candidates (<code>potential_product</code>), rival SP campaign/keyword playbook (<code>product_sp_ad_structure</code>), and shopper-feature gaps (<code>product_content</code>).</p>
+  </div>
+  <div class="prompt-card">
+    <h3>2. Spot Cross-Platform &amp; 1688 Price Gaps Early</h3>
+    <p class="prompt-q">&ldquo;Compare Walmart vs Amazon US retail prices on this niche, match the exact item on 1688 for factory quotes and carton specs, and calculate real FBA landed margin.&rdquo;</p>
+    <p class="prompt-out"><strong>Live Output:</strong> Live cross-platform retail spread, 1688 factory unit quote &amp; image match, and landed fee / breakeven math (<code>product_financial_analysis</code>).</p>
+  </div>
+  <div class="prompt-card">
+    <h3>3. Catch Patent &amp; Return Traps Before Wiring Deposits</h3>
+    <p class="prompt-q">&ldquo;Screen this product image and keyword for active US/EU design patents, then summarize the top 1–3★ shopper complaints and return reasons over the last 6 months.&rdquo;</p>
+    <p class="prompt-out"><strong>Live Output:</strong> Active US/EU/CN design patent filings (<code>patent_search_from_image</code> / <code>patent_search_from_keyword</code>) plus 6-month return-reason clusters (<code>unmet_demand_return_reasons</code> / <code>product_reviews</code>).</p>
   </div>
 
   <h2>Quick Install (No <code>npx</code> Package Required)</h2>
@@ -155,7 +178,7 @@ python3 scripts/install.py
       <tr><td><code>/shopee</code></td><td>20</td><td>8 sites — category reports, shop search, pricing bands</td></tr>
       <tr><td><code>/temu</code></td><td>12</td><td>US &amp; EU — category trends, product search</td></tr>
       <tr><td><code>/1688</code></td><td>7</td><td>China factory sourcing, unit quotes, image matching</td></tr>
-      <tr><td><code>/social</code></td><td>7</td><td>Reddit &amp; Quora buyer pain-point mining</td></tr>
+      <tr><td><code>/social</code></td><td>7</td><td>Reddit &amp; Quora shopper pain-point mining</td></tr>
       <tr><td><code>/mercado</code></td><td>2</td><td>Brazil (<code>site=401</code>)</td></tr>
     </tbody>
   </table>
