@@ -9,7 +9,7 @@
   <img src="assets/platform-logos.png" alt="Amazon · Walmart · TikTok Shop · Shopee · TEMU · 1688" width="100%">
 </p>
 
-> **Uncover Zero-PPC Hidden Profit Index niches, rival Sponsored Products ad playbooks, 1688-to-retail price gaps, and pre-deposit design-patent or shopper return traps — in 1 AI prompt instead of $200–$300/mo of dashboard hopping.**
+> **Built by active cross-border sellers running our own global stores on this exact stack daily.** Uncover Zero-PPC Hidden Profit Index niches, rival Sponsored Products ad playbooks, 1688-to-retail price gaps, and pre-deposit design-patent or shopper return traps — in 1 AI prompt instead of $200–$300/mo of dashboard hopping.
 >
 > Open source (MIT). Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible AI agent across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.
 
