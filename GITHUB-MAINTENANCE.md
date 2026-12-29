@@ -1,6 +1,7 @@
-# GitHub Maintenance Checklist
+# GitHub Maintenance & Shift-Left Release Checklist
 
-> Run through this every time new features, methodology, or content is shipped.
+> Run through this checklist before every release or public doc edit.
+> Automated enforcement runs in CI via `python scripts/lint_public_surfaces.py` and `python tests/full_gate.py --skip-live --skip-e2e`.
 
 ---
 
@@ -8,164 +9,74 @@
 
 | Artifact | Command | Rule |
 |----------|---------|------|
-| Root package (SkillHub / OSS `sorftime-mcp.zip`) | `python build/build_root_package.py` | Flat zip, `SKILL.md` at root, **zero binaries** (SkillHub upload gate rejects any binary — a hand-built zip once re-introduced 2 orphan flowchart PNGs and broke uploads for 6 releases) |
-| 8 platform packages + manifest | `python build/build_packages.py` | Same zero-binary rule, enforced fail-closed by `assert_no_binaries()` |
+| Root package (SkillHub / OSS `sorftime-mcp.zip`) | `python build/build_root_package.py` | Flat zip, `SKILL.md` at root, **zero binaries** |
+| Platform packages + manifest | `python build/build_packages.py` | Same zero-binary rule, enforced fail-closed by `assert_no_binaries()` |
 | Platform zips `sorftime-<platform>-<ver>.zip` | zip each `build/dist/sorftime-<platform>/` dir | Flat structure, same rule |
 
-Never hand-pack the skill directory: the whitelist + zero-binary assertion live in the builders, not in ad-hoc zip commands.
+Never hand-pack the skill directory: the whitelist and zero-binary assertion live in the builders.
 
 ---
 
-## 0. Branch Sync Targets (every release — run `scripts/sync_github.sh`)
+## 0. Four-Target Branch Sync (every release — run `scripts/sync_github.sh`)
 
 | Target | Rule |
 |--------|------|
-| `origin/channel` | The release branch — every commit lands here first |
-| `origin/main` | Default branch = public-facing mirror of channel. Keep fast-forwarded: `git push origin channel:main` |
+| `origin/channel` | Release branch — every release commit lands here first |
+| `origin/main` | Default public mirror of `channel` (keep identical SHA) |
 | `cn/channel` | China mirror repo (`sorftime-seller-agent-cn`) — same commits |
-| `cn/main` | Default branch of the cn repo — mirror of channel |
+| `cn/main` | Default branch of the China mirror — same commits |
 
-One command after each release: `bash scripts/sync_github.sh` (pushes all 4 targets, prints remote tips — all four must point at the same commit).
-
-If `origin/main` rejects the push (protected branch, non-fast-forward): lift protection → push → restore the exact rules.
-
-```bash
-gh api -X DELETE repos/DannylydST/sorftime-seller-agent/branches/main/protection
-git push origin channel:main --force-with-lease
-gh api -X PUT repos/DannylydST/sorftime-seller-agent/branches/main/protection --input - <<'EOF'
-{
-  "required_pull_request_reviews": {
-    "dismiss_stale_reviews": true,
-    "require_code_owner_reviews": true,
-    "required_approving_review_count": 1
-  },
-  "required_status_checks": null,
-  "restrictions": null,
-  "enforce_admins": false,
-  "allow_force_pushes": false,
-  "allow_deletions": false,
-  "required_linear_history": false,
-  "required_conversation_resolution": false,
-  "lock_branch": false,
-  "block_creations": false,
-  "allow_fork_syncing": false
-}
-EOF
-```
-
-Known failure mode (2026-10-27): a release pushed only `origin/channel`; `origin/main` stayed 44 commits behind showing an August README, and the cn repo missed 4 commits — marketplace and GitHub diverged silently. The 4-target script closes this gap.
+Verify after push that all four remote tips point to the exact same commit SHA via `bash scripts/sync_github.sh` (or `git ls-remote`).
 
 ---
 
-## 1. README.md
+## 1. Shift-Left Positioning & Public Surface Gate
 
-| Check | Detail |
-|-------|--------|
-| ☐ What's New updated | Top section, dated. Link to Wiki pages if relevant |
-| ☐ Use Case table | New exclusive features → add a row in "What You Can Do" |
-| ☐ Example Conversations | New methodology → add a realistic dialog example |
-| ☐ Comparison table | `160+ dimensions + 20 proprietary indices` line — update count if needed |
-| ☐ Language audit | `python3 -c "import re; ..."` scan for CJK chars. Wiki + README are **pure English** |
+Run `python scripts/lint_public_surfaces.py` before pushing `README.md`, `llms.txt`, `GITHUB-MAINTENANCE.md`, or `gh-pages/index.html`.
 
-## 2. Repo Metadata (GitHub settings)
+| Rule | Requirement |
+|------|-------------|
+| **Outcome-First (No Tool-Count Vanity)** | Never put tool counts in titles, H1/H2, About descriptions, badges, or above-the-fold Hero blocks. Lead with seller pain points, real-store proof (**10 years** of top-seller playbooks), multi-platform coverage, 160+ data dimensions, and 22 proprietary methodologies. Keep tool counts strictly inside collapsed `<details>` or technical reference tables. |
+| **Seller Identity** | Our customers are **sellers** (and seller engineers). Never call our customer a "buyer"; use **shoppers** for end-consumers in review/return examples. |
+| **Honest PPC Nuance** | Never claim blanket "Zero-PPC". State clearly that most launches still run **low, controlled PPC** on organic-heavy niches, while true near-zero/zero-PPC occurs only in select long-tail pockets. |
+| **Neutral Context-Window Footnote** | Note calmly that mounting per-platform endpoints keeps AI context windows clean. Avoid overly self-deprecating wording. |
+| **10-Year Experience** | Keep active operator experience at **10 years** (never leave stale `9 years` references). |
+| **Confidentiality Red-Line** | Zero internal store names, private seller IDs, internal IPs, database table IDs, private ASINs, internal SOP paths, or fabricated revenue figures in any public file. |
+| **Periodic Multi-Platform Probe** | Before each release, run `scripts/probe_endpoints.py` to verify live supported marketplaces (do not assume a static list). |
+| **Pure English Public Surfaces** | `README.md`, `llms.txt`, and Wiki pages remain pure English (except functional 1688 certification labels where needed). |
 
-| Check | Detail |
-|-------|--------|
-| ☐ Description | Max **350 chars**. Must mention key differentiators. Update via `gh repo edit` |
-| ☐ Counts in description | Tool/endpoint counts must match the current release (e.g. `147 MCP tools · 8 platform endpoints`) |
-| ☐ Topics/Tags | Max **20**. When adding a new tag, remove one. Evaluate overlap (e.g. `product-research` vs `amazon-product-research`); avoid forbidden overseas jargon |
-| ☐ Website/Homepage | Should point to `https://open-intl.sorftime.com` |
-| ☐ `llms.txt` & Weekly Audit | Root `llms.txt` mirrors README summary; Mac `accountops-weekly-skill-repos-audit` runs live `probe_endpoints.py` + `audit_static_schemas.py` + Wiki/metadata parity every Monday `10:00` |
+---
 
-## 3. Wiki
+## 2. Repo Metadata, Funnel & Attribution (`gh-pages`)
 
-### New feature/methodology → create page + cross-link to ALL of:
+| Check | Rule |
+|-------|------|
+| Description | Max **350 chars**. Lead with 10-year active seller playbooks, rival SP ads, price gaps, and patent/return risk screening. Never lead with tool counts. |
+| Topics / Tags | Max **20**. Keep seller/AI-agent discovery keywords crisp and non-overlapping. |
+| Homepage URL | Point to `https://dannylydst.github.io/sorftime-seller-agent/?utm_source=github_mcp_about` (with X Pixel `ronno`, `Lead` event, and UTM passthrough). Do **not** point Homepage directly to `open-intl.sorftime.com`. |
+| Referral Attribution Tag | Always preserve the exact literal trailing tilde: `tag=REFOTllWSVA~` (never URL-encode to `%7E` and never strip `~`). |
+| `llms.txt` Parity | Keep root `llms.txt` and `gh-pages/llms.txt` aligned with `README.md` positioning (no tool-count vanity in the opening summary). |
 
-| File | Action |
-|------|--------|
-| ☐ `_Sidebar.md` | Add new page link under the right section |
-| ☐ `Home.md` | Add to Quick Links |
-| ☐ `Glossary.md` | Add term + ⭐ marker if exclusive |
-| ☐ `Exclusive-Methodology.md` | Add section if it's a proprietary feature |
-| ☐ `Methodology-Overview.md` | Add card entry if it's a new methodology card |
-| ☐ Platform page (Amazon/Shopee/etc.) | Add tool reference if it maps to an MCP tool |
-| ☐ Related pages | Add "Related Pages" cross-link at bottom |
+---
 
-### Language rules:
+## 3. Visual QA Gate (Light VI + Dual-Stage Live-Host Audit)
 
-| Scope | Language | Exception |
-|-------|---------|-----------|
-| Wiki pages | **Pure English** | 1688 certification names (`实力商家`) — keep as functional reference |
-| Methodology cards | **Pure English** | — |
-| README.md | **Pure English** | — |
-| SKILL.md | Bilingual (supports both) | Gotchas + code comments OK in either language |
-| test-scenarios.md | Chinese (internal QA) | — |
+| Stage | Requirement |
+|-------|-------------|
+| **Brand Polarity (Light VI)** | All banners, OG cards (`og-card.png`), posters, and `gh-pages/index.html` use Sorftime's light-background VI (`#F5F7FA` / `#FFFFFF` base, `#2E5A8C` / `#3E97D4` brand blue, original color logo). Dark canvases require explicit written approval (`BRAND-VI-DARK-APPROVED(...)`). |
+| **Stage 1 — Local Render Check** | Verify rendered PNG polarity (`border_luma >= 195`, `bright_ratio >= 0.40`) and text alignment before uploading. |
+| **Stage 2 — Live-Host Check** | After publishing to X, GitHub Pages, or directories, reload the live `https://` page and inspect desktop + mobile viewports plus a 1:1 crop checking all four edges (`top`, `bottom`, `left`, `right`) for zero clipping or avatar overlap. |
 
-### Language audit commands:
+---
 
-```bash
-# Scan Wiki for CJK (expect only 1688 terms)
-python3 -c "
-import os, re
-p = re.compile(r'[一-鿿]')
-for r,d,f in os.walk('/tmp/sorftime-seller-agent.wiki'):
-    if '.git' in r: continue
-    for fn in f:
-        if fn.endswith('.md'):
-            for i,l in enumerate(open(os.path.join(r,fn))):
-                if p.search(l): print(f'{fn}:{i}: {l.strip()[:120]}')
-"
+## 4. README.md Structure & Pre-Push Verification
 
-# Same for README + methodology cards
-grep -rn '独家\|隐赚\|低价\|中文' README.md references/methodology-cards/
-```
-
-## 4. SKILL.md
-
-| Check | Detail |
-|-------|--------|
-| ☐ Routing table | New trigger phrases → add row |
-| ☐ trigger field | Add new trigger keywords |
-| ☐ Gotchas section | New tools/params → add note |
-| ☐ CLI examples | New `--one-shot` examples if new tool |
-| ☐ Parameter traps | New parameter mismatches → add to table |
-
-## 5. Pre-Push Sanity
+- Keep the **above-the-fold hero** focused on winning-seller curiosity hooks, active store proof, and clear outcomes — place dated changelog / What's New **below** the core value proposition (fold older releases in `<details>`).
+- Cross-link new methodologies across Wiki (`_Sidebar.md`, `Home.md`, `Glossary.md`, `Exclusive-Methodology.md`, `Methodology-Overview.md`).
+- Run before every push:
 
 ```bash
-# 1. Git status — no unintended files
+python scripts/lint_public_surfaces.py
+python tests/full_gate.py --skip-live --skip-e2e
 git status
-
-# 2. Verify no Chinese in English surfaces
-<run language audit from section 3>
-
-# 3. Verify cross-links aren't dead
-grep -rn '\[.*\](.*\.md)' --include="*.md" wiki/ | while read line; do
-  # check each link target exists
-done
-
-# 4. Commit with descriptive message
-git commit -m "<area>: <what changed>"
 ```
-
-## 6. Post-Push
-
-| Check | Detail |
-|-------|--------|
-| ☐ Wiki renders correctly | Open a few pages in browser, check sidebar |
-| ☐ Repo description visible | Check github.com repo card |
-| ☐ Tags updated | Check repo topics section |
-| ☐ What's New dates correct | Don't ship with stale dates |
-
----
-
-## Common Mistakes (from this session)
-
-| Mistake | Prevention |
-|---------|-----------|
-| Chinese leaked into README comparison table | Language audit before commit |
-| Forgot to update What's New | Add to checklist, not optional |
-| Forgot to cross-link Wiki pages | Sidebar + Home + Glossary + Exclusive-Methodology all need updates |
-| Repo description over 350 chars | Count before `gh repo edit` |
-| Changed wrong skill (seller-agent vs CLI) | Confirm target repo before editing |
-| Used Chinese in Gotchas while rest is English | Match the existing language of the section |

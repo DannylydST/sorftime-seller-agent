@@ -57,6 +57,14 @@ def gate_static():
         m = re.search(r"name:\s*([a-z0-9_]+)", first)
         if m and m.group(1) in RETIRED:
             fails.append(f"L1 fixture targets retired tool: {fx.name}")
+    # 4. Shift-Left public surface linter (positioning, confidentiality, funnel, Light VI, pure English)
+    linter = ROOT / "scripts" / "lint_public_surfaces.py"
+    if linter.is_file():
+        lp = subprocess.run([sys.executable, str(linter), "--root", str(ROOT)], capture_output=True, text=True, timeout=30)
+        if lp.returncode != 0:
+            for line in (lp.stdout + lp.stderr).splitlines():
+                if line.strip():
+                    fails.append(f"L1 public-lint: {line.strip()}")
     return fails
 
 # ---------- L2 version matrix ----------
