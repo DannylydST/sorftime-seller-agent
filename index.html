@@ -10,9 +10,21 @@
 <meta property="og:description" content="Connect Claude Code, Cursor, Codex, OpenClaw, and Antigravity to live multi-marketplace data via domain-scoped HTTP MCP endpoints. MIT open source.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dannylydst.github.io/sorftime-seller-agent/">
+<meta property="og:image" content="https://dannylydst.github.io/sorftime-seller-agent/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sorftime Seller Agent — 147 Live MCP Tools">
 <meta name="twitter:description" content="Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre & Reddit/Quora MCP toolkit for AI agents.">
+<meta name="twitter:image" content="https://dannylydst.github.io/sorftime-seller-agent/og-card.png">
+<!-- X conversion tracking base code -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','ronno');
+</script>
+<!-- End X conversion tracking base code -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -165,5 +177,49 @@ python3 scripts/install.py
     Machine-readable indexes: <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> · <a href="sitemap.xml">sitemap.xml</a> · MIT © Sorftime Data Technology
   </footer>
 </div>
+<script>
+(function(){
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    var src = qs.get('utm_source');
+    var med = qs.get('utm_medium');
+    var camp = qs.get('utm_campaign');
+    var cont = qs.get('utm_content');
+    var links = document.querySelectorAll('a[href*="open-intl.sorftime.com"]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      if (src) {
+        var raw = a.getAttribute('href') || '';
+        var hashIdx = raw.indexOf('#');
+        var hash = hashIdx >= 0 ? raw.slice(hashIdx) : '';
+        var base = hashIdx >= 0 ? raw.slice(0, hashIdx) : raw;
+        var qIdx = base.indexOf('?');
+        var path = qIdx >= 0 ? base.slice(0, qIdx) : base;
+        var params = new URLSearchParams(qIdx >= 0 ? base.slice(qIdx + 1) : '');
+        // Preserve exact trailing "~" in tag parameter
+        var tagVal = params.get('tag');
+        params.delete('tag');
+        params.set('utm_source', src);
+        if (med) params.set('utm_medium', med);
+        if (camp) params.set('utm_campaign', camp);
+        if (cont) params.set('utm_content', cont);
+        var parts = [];
+        if (tagVal) parts.push('tag=' + tagVal);
+        params.forEach(function(v, k) {
+          parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+        });
+        a.setAttribute('href', path + '?' + parts.join('&') + hash);
+      }
+      a.addEventListener('click', function() {
+        try {
+          if (typeof window.twq === 'function') {
+            window.twq('track', 'Lead', { content_name: 'claim_500_credits_cta' });
+          }
+        } catch (_) {}
+      });
+    }
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>
