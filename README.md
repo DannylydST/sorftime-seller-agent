@@ -43,14 +43,15 @@
 
 ---
 
-## Why Multi-Platform Data & 22 Analysis Methodologies Beat Tool-Count Hype
+## Built on Multi-Platform Data, 160+ Dimensions & 22 Analysis Methodologies
 
-More MCP tools is **not** a feature — cramming an entire marketplace suite into one server bloats your AI agent's context window and hurts accuracy. What actually moves seller profit:
+What powers daily seller decisions:
 
 1. **Continuously Expanding Multi-Platform Coverage**: Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora — new platforms and endpoints are added regularly. Run `python scripts/probe_endpoints.py` to check live availability anytime.
 2. **9 Years of Data · 160+ Dimensions**: Sales history, organic-vs-ad traffic share, Sponsored Products ad structures, 1–3★ shopper reviews, return-reason clusters, design patents, and 1688 factory quotes in one unified stack.
 3. **22 Multi-Dimensional Seller Methodologies**: Full-set index ranking (`references/methodology-cards/`) with zero hard-threshold cliff effects — e.g. Hidden Profit Index, Low-Review Winner, Cross-Platform Price-Gap, and Pre-Deposit Risk Screening.
-4. **Domain-Scoped Endpoints to Protect Context Window**: Connect only the platform endpoint you need (`/amazon`, `/walmart`, `/tiktok`, `/shopee`, `/temu`, `/1688`, `/social`, `/mercado`) so your agent stays fast, focused, and accurate.
+
+> **Note on platform-scoped endpoints**: Loading the full multi-platform toolset uses more model context window. Connect to a platform-scoped endpoint (`/amazon`, `/walmart`, `/tiktok`, `/shopee`, `/temu`, `/1688`, `/social`, `/mercado`) when working on a single marketplace.
 
 ---
 
