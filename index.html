@@ -71,12 +71,12 @@ twq('config','ronno');
         {
           "@type": "Question",
           "name": "How do domain-scoped MCP endpoints prevent context bloat?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Instead of loading all 147 tools from the root endpoint, connect to /amazon (67 tools), /walmart (21), /tiktok (21), /shopee (20), /temu (12), /1688 (7), /social (7), or /mercado (2)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Loading an entire multi-marketplace stack into one MCP server bloats your AI agent's context window. Connect only the platform-scoped endpoint you need (/amazon, /walmart, /tiktok, /shopee, /temu, /1688, /social, or /mercado) to keep prompts lean and accurate. Platform support expands continuously — run scripts/probe_endpoints.py to verify live availability." }
         },
         {
           "@type": "Question",
           "name": "What is the difference between sorftime-seller-agent and sorftime-data-cli?",
-          "acceptedAnswer": { "@type": "Answer", "text": "sorftime-seller-agent provides 147 curated MCP tools for conversational AI agents; sorftime-data-cli provides 167 deterministic raw-JSON endpoints via npm for cron jobs, ETL pipelines, and batch shell scripts." }
+          "acceptedAnswer": { "@type": "Answer", "text": "sorftime-seller-agent pairs live multi-marketplace data (160+ dimensions) with 22 multi-dimensional seller analysis methodologies inside AI agents; sorftime-data-cli delivers full-field deterministic raw JSON via npm for cron jobs, ETL pipelines, and batch scripts." }
         },
         {
           "@type": "Question",
@@ -126,7 +126,7 @@ twq('config','ronno');
   <section class="hero">
     <span class="badge">BUILT BY ACTIVE CROSS-BORDER SELLERS · MIT OPEN SOURCE</span>
     <h1>See How Winning Sellers Make Money — Before You're Too Late.</h1>
-    <p class="lead">Built by active cross-border sellers running our own global stores on this exact MCP stack daily. Uncover low-PPC Hidden Profit Index niches (most launches still run low, controlled PPC; true zero-PPC only happens in select long-tail pockets), rival SP ad playbooks, 1688-to-retail price gaps, and patent or return traps — in <strong>1 AI prompt</strong> instead of <strong>$200–$300/mo of dashboard hopping</strong>.</p>
+    <p class="lead">Built by active cross-border sellers running our own global stores on this exact MCP stack daily. Powered by <strong>multi-platform live data (160+ dimensions)</strong> and <strong>22 multi-dimensional seller analysis methodologies</strong> across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre &amp; Reddit/Quora — uncover low-PPC Hidden Profit Index niches (most launches still run low, controlled PPC; true zero-PPC only happens in select long-tail pockets), rival SP ad playbooks, 1688-to-retail spreads, and patent or return traps in <strong>1 AI prompt</strong> instead of <strong>$200–$300/mo of dashboard hopping</strong>.</p>
     <div class="btns">
       <a class="btn primary" href="https://open-intl.sorftime.com/?tag=REFOTllWSVA~&amp;utm_source=github_pages_mcp">Claim 500 Free Credits (7 Days)</a>
       <a class="btn" href="https://github.com/DannylydST/sorftime-seller-agent">GitHub Repo</a>
@@ -169,23 +169,24 @@ python3 scripts/install.py
 # https://mcp.sorftime.com/amazon?key=&lt;YOUR_ACCOUNT_SK&gt;</pre>
 
   <h2>Domain-Scoped MCP Endpoints</h2>
+  <p class="note" style="margin:0 0 12px">Loading every marketplace into one MCP server bloats your AI agent's context window. Connect only the platform endpoint you need to keep prompts lean and accurate. Platform support expands continuously — run <code>scripts/probe_endpoints.py</code> to verify live availability.</p>
   <table>
-    <thead><tr><th>Endpoint</th><th>Tools</th><th>Coverage</th></tr></thead>
+    <thead><tr><th>Endpoint</th><th>Multi-Dimensional Coverage</th></tr></thead>
     <tbody>
-      <tr><td><code>/amazon</code></td><td>67</td><td>14 sites — ASIN, demand, keywords, reviews, patents, Hidden Profit Index</td></tr>
-      <tr><td><code>/walmart</code></td><td>21</td><td>US — category reports, Rollback, Amazon price-gap checks</td></tr>
-      <tr><td><code>/tiktok</code></td><td>21</td><td>8 sites — top products, creators, video velocity, shop search</td></tr>
-      <tr><td><code>/shopee</code></td><td>20</td><td>8 sites — category reports, shop search, pricing bands</td></tr>
-      <tr><td><code>/temu</code></td><td>12</td><td>US &amp; EU — category trends, product search</td></tr>
-      <tr><td><code>/1688</code></td><td>7</td><td>China factory sourcing, unit quotes, image matching</td></tr>
-      <tr><td><code>/social</code></td><td>7</td><td>Reddit &amp; Quora shopper pain-point mining</td></tr>
-      <tr><td><code>/mercado</code></td><td>2</td><td>Brazil (<code>site=401</code>)</td></tr>
+      <tr><td><code>/amazon</code></td><td>14 sites — ASIN, demand, keywords, reviews, patents, Hidden Profit Index</td></tr>
+      <tr><td><code>/walmart</code></td><td>US — category reports, Rollback, Amazon price-gap checks</td></tr>
+      <tr><td><code>/tiktok</code></td><td>8 sites — top products, creators, video velocity, shop search</td></tr>
+      <tr><td><code>/shopee</code></td><td>8 sites — category reports, shop search, pricing bands</td></tr>
+      <tr><td><code>/temu</code></td><td>US &amp; EU — category trends, product search</td></tr>
+      <tr><td><code>/1688</code></td><td>China factory sourcing, unit quotes, image matching</td></tr>
+      <tr><td><code>/social</code></td><td>Reddit &amp; Quora shopper pain-point mining</td></tr>
+      <tr><td><code>/mercado</code></td><td>Brazil (<code>site=401</code>)</td></tr>
     </tbody>
   </table>
 
   <h2>FAQ</h2>
-  <details><summary>Is there an <code>npx -y sorftime-seller-agent</code> package?</summary><p>No. Install from Git with <code>python3 scripts/install.py</code> or connect via Streamable HTTP MCP URL <code>https://mcp.sorftime.com/?key=&lt;ACCOUNT_SK&gt;</code>.</p></details>
-  <details><summary>Should I use <code>sorftime-seller-agent</code> or <code>sorftime-data-cli</code>?</summary><p>Use <strong>sorftime-seller-agent</strong> (147 MCP tools) inside AI coding agents for conversational research. Use <a href="https://dannylydst.github.io/sorftime-data-cli/">sorftime-data-cli</a> (167 raw-JSON endpoints) for cron jobs, batch loops, and ETL scripts.</p></details>
+  <details><summary>Is there an <code>npx -y sorftime-seller-agent</code> package?</summary><p>No. Install from Git with <code>python3 scripts/install.py</code> or connect via Streamable HTTP MCP URL <code>https://mcp.sorftime.com/&lt;platform&gt;?key=&lt;ACCOUNT_SK&gt;</code>.</p></details>
+  <details><summary>Should I use <code>sorftime-seller-agent</code> or <code>sorftime-data-cli</code>?</summary><p>Use <strong>sorftime-seller-agent</strong> inside AI coding agents for conversational research powered by 22 multi-dimensional seller analysis methodologies and 160+ data dimensions. Use <a href="https://dannylydst.github.io/sorftime-data-cli/">sorftime-data-cli</a> for cron jobs, batch loops, and ETL scripts requiring full-field raw JSON.</p></details>
   <details><summary>What are the top Wiki guides?</summary>
     <p class="links">
       <a href="https://github.com/DannylydST/sorftime-seller-agent/wiki/Claude-Code-Cursor-Codex-MCP-Setup">MCP Setup Guide</a> ·
