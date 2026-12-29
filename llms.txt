@@ -1,6 +1,6 @@
 # Sorftime Seller Agent
 
-> Open-source MCP server skill & agent toolkit by Sorftime Data Technology (`@DannylydST`). Exposes 147 MCP tools across 8 marketplace and social endpoints (Amazon, Walmart, Shopee, TikTok Shop, TEMU, 1688, Mercado Libre, Reddit & Quora) plus 21 proprietary analysis methodologies including the Hidden Profit Index and Global Consumer Preference Analysis.
+> See how winning sellers quietly make money — before you're too late. Open-source MIT seller intelligence skill for AI agents exposing Zero-PPC Hidden Profit Index niches, rival Sponsored Products ad playbooks, cross-platform & 1688 price gaps, design-patent screening, and 1–3 star shopper return reasons across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora. Start with 500 free credits (7d) at https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=llms_mcp (code DANNYVIP for +20% monthly).
 
 ## Official Links
 

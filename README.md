@@ -1,4 +1,4 @@
-# Sorftime Seller Agent — Free AI-Powered Amazon Product Research & Marketplace Intelligence
+# Sorftime Seller Agent — See How Winning Sellers Make Money Before You're Too Late
 
 <p align="center">
   <img src="assets/hero-extension.png" alt="Sorftime — AI-powered Amazon product research, competitor analysis, keyword research, and marketplace intelligence for 6 platforms" width="100%">
@@ -9,17 +9,15 @@
   <img src="assets/platform-logos.png" alt="Amazon · Walmart · TikTok Shop · Shopee · TEMU · 1688" width="100%">
 </p>
 
-> **AI-powered product research, competitor analysis, and keyword intelligence for Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre sellers — plus overseas social listening (Reddit/Quora).**
+> **Uncover Zero-PPC Hidden Profit Index niches, rival Sponsored Products ad playbooks, 1688-to-retail price gaps, and pre-deposit design-patent or shopper return traps — in 1 AI prompt instead of $200–$300/mo of dashboard hopping.**
 >
-> Open source. Free trial. Works with any MCP-compatible AI agent — Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and more.
->
-> **Stop clicking through dashboards. Just talk to your AI.**
+> Open source (MIT). Works with Claude Code, Codex, Cursor, Google Antigravity, OpenClaw, and any MCP-compatible AI agent across Amazon, Walmart, TikTok Shop, Shopee, TEMU, 1688, Mercado Libre, and Reddit/Quora.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/DannylydST/sorftime-seller-agent?label=Release&color=blue)](https://github.com/DannylydST/sorftime-seller-agent/releases/latest)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://python.org)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)]()
-[![MCP](https://img.shields.io/badge/MCP-147%20tools%20%C2%B7%208%20endpoints-orange)]()
+[![Live Seller Intel](https://img.shields.io/badge/Live%20Seller%20Intel-Margin%20%C2%B7%20Ads%20%C2%B7%20Patents-orange)]()
 [![Free Trial](https://img.shields.io/badge/Free%20Trial-500%20Credits%20%287d%29-brightgreen)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp)
 [![Agent-Agnostic](https://img.shields.io/badge/Agent-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20OpenClaw-purple)]()
 [![Sorftime Seller Agent MCP server](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent/badges/score.svg)](https://glama.ai/mcp/servers/DannylydST/sorftime-seller-agent)
@@ -32,6 +30,82 @@
 </p>
 
 ---
+
+## 7 Questions Global Sellers Ask Before Launching or Scaling
+
+1. **Zero-PPC New Launch Mystery (Hidden Profit Index)**: *"Find Amazon US niches with high Hidden Profit Index where new listings capture organic sales with low PPC pressure."*
+2. **3.7★ Low-Review Breakout**: *"Find high-selling Amazon items under 4.0★ with weak listings and summarize the top 2 fixable 1–3★ shopper complaints."*
+3. **Overnight APEX Design-Patent Trap**: *"Screen this product image and keyword for active US/EU design patents before I wire a factory deposit."*
+4. **Silent 6-Month Return-Rate Killer**: *"Pull the last 6 months of shopper return-reason clusters and negative review spikes for this demand niche."*
+5. **Same 1688 SKU, Cross-Platform & Fee-Cliff Spread**: *"Match this SKU on 1688 for factory quotes and carton specs, compare Amazon vs Walmart retail pricing, and check FBA landed margin."*
+6. **TikTok Shop Velocity → Amazon Spillover**: *"Find rising TikTok Shop product/video surges and check if Amazon search demand is starting to inflect."*
+7. **Reverse-Engineer Rival SP Ad Structure**: *"Pull this competitor ASIN's Sponsored Products keyword, ad-group, and campaign map."*
+
+---
+
+## 📦 Install (3 steps)
+
+**1. Put the skill folder into your AI tool's skills directory** (keep the folder intact):
+
+| Tool | Directory |
+|---|---|
+| Claude Code | `~/.claude/skills/` (Windows: `C:\Users\<you>\.claude\skills\`) |
+| ZCode | `~/.zcode/skills/` |
+| OpenClaw | your active workspace's skills directory |
+| Other Agent-Skills-compatible tools | that tool's skills directory |
+
+**2. Get your Account-SK** — international developers register at [open-intl.sorftime.com (500-credit referral link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (opens the sign-in screen — click **Sign up** with email or Google; activate **500 credits / 7 days**, `2.5×` default `200`, via Stripe or PayPal on Quick Start; existing accounts enter code `DANNYVIP` on Purchase Points for `+5,000/mo` `+20%` on `$29.9/mo` or `+10%` on 1-year packs `$29.9+`). Mainland China users can register at [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY). Then open Quick Start or the **MCP Service** page → copy your **Account-SK**. One subscription covers all platforms; usage is billed in credits across all channels (`1` Request = `5` credits on former Request-metered endpoints).
+
+**3. Tell your AI**: *"Configure Sorftime for me, my key is <paste Account-SK>"* — it installs, verifies, and runs your first query. Manual alternative: `python scripts/install.py --key <KEY>` (Windows: use `python`, not `python3`).
+
+Prefer the official one-click path? The **MCP Service** page generates a copy-paste instruction for your AI (single- or multi-platform), configuring native MCP servers named `sorftime-<platform>` — this skill then automatically serves as the knowledge layer for data queries (no extra key setup needed; batch scripts still want a one-time local key via install.py).
+
+**Skill family**: this repo is the **all-platform master skill**; the official download slot `oss.sorftime.com/download/skill/sorftime-mcp.zip` is being updated to this build (it currently serves an older v3.x). Platform-specific editions (`sorftime-amazon`, `sorftime-walmart`, `sorftime-shopee`, `sorftime-tiktok`, `sorftime-temu`, `sorftime-ali1688`, `sorftime-mercado`, `sorftime-social`) are built from the same source — same Account-SK works everywhere.
+
+---
+
+## 🔑 Configure `SORFTIME_MCP_KEY` (Claude Code, Cursor & Antigravity)
+
+`SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (international, Email/Google sign-up with **500 credits / 7 days** via this referral link — activate via Stripe or PayPal; existing users enter `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
+
+> **Install & portal note**: International users should register on [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (click **Sign up** if redirected to the sign-in screen). There is **no** `npx -y sorftime-seller-agent` npm package — install from Git (`python3 scripts/install.py`) or connect directly via Streamable HTTP MCP (`https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>`). Full walkthrough: [Claude Code / Cursor / Codex MCP Setup Wiki](https://github.com/DannylydST/sorftime-seller-agent/wiki/Claude-Code-Cursor-Codex-MCP-Setup) · [Full AI Reference (`llms-full.txt`)](llms-full.txt).
+
+### 1. Persist `SORFTIME_MCP_KEY` locally (`~/.sorftime/env`)
+
+```bash
+# Unattended installer — saves SORFTIME_MCP_KEY to ~/.sorftime/env and registers MCP config
+python3 scripts/install.py --unattended --key <YOUR_ACCOUNT_SK>
+
+# Or set in your current shell session (macOS / Linux):
+export SORFTIME_MCP_KEY="<YOUR_ACCOUNT_SK>"
+
+# Windows PowerShell:
+$env:SORFTIME_MCP_KEY = "<YOUR_ACCOUNT_SK>"
+```
+
+### 2. Streamable HTTP MCP config for Claude Code, Cursor & Google Antigravity
+
+Add `sorftime` to `.mcp.json` (Claude Code), `~/.cursor/mcp.json` (Cursor), or `~/.gemini/antigravity/mcp_config.json` (Google Antigravity):
+
+```json
+{
+  "mcpServers": {
+    "sorftime": {
+      "type": "streamable-http",
+      "url": "https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>"
+    }
+  }
+}
+```
+
+For lower tool-selection noise, replace the root URL with any platform-scoped endpoint: `https://mcp.sorftime.com/amazon`, `/walmart`, `/shopee`, `/tiktok`, `/temu`, `/1688`, `/mercado`, or `/social` (appending `?key=<YOUR_ACCOUNT_SK>`).
+
+---
+
+
+
+<details>
+<summary>Release History (v4.0.0 – v5.2.20)</summary>
 
 ## 🆕 What's New (December 18, 2026) — v5.2.20: Consumer & Unmet Demand, Related Exposure, Shop Search (15 New Tools)
 
@@ -46,7 +120,7 @@
 
 ## 🆕 What's New (December 14, 2026) — v5.2.18: 11-Site Global Launch Planner & Amazon Review Filtering
 
-- **🌍 11-Site Global Launch Planner (`multisite_launch_global`)**: New Amazon & root-endpoint analysis framework comparing product forms, price bands, and buyer demand across 11 sites (Amazon `US / GB / DE / FR / JP / CA / SA / BR` + Shopee `MY / ID / TH`) paired with 1688 supplier verification (root 132 → **133 tools**, amazon 55 → **56**).
+- **🌍 11-Site Global Launch Planner (`multisite_launch_global`)**: New Amazon & root-endpoint analysis framework comparing product forms, price bands, and shopper demand across 11 sites (Amazon `US / GB / DE / FR / JP / CA / SA / BR` + Shopee `MY / ID / TH`) paired with 1688 supplier verification (root 132 → **133 tools**, amazon 55 → **56**).
 - **⭐ Amazon Review Filtering (`product_reviews`)**: Added optional `star` (`1–5`, `10`=1–3 stars negative, `11`=4–5 stars positive, comma-separated e.g. `1,2,3`) and `query_startdt` (`yyyy-MM-dd`) parameters for targeted review mining. **[Full changelog →](CHANGELOG.md)**
 
 ---
@@ -146,66 +220,11 @@
 - **📦 Platform packages via a single-source builder**: `build/build_packages.py` generates 8 self-contained skill packages (`sorftime-amazon`, `sorftime-walmart`, `sorftime-shopee`, `sorftime-tiktok`, `sorftime-temu`, `sorftime-ali1688`, `sorftime-mercado`, `sorftime-social`) from this repo — each with a platform-tailored hot layer, its own platform knowledge page, and a pre-wired endpoint. Fix once, rebuild all.
 - **🧠 Knowledge restructured for progressive disclosure**: SKILL.md shrinks 58KB → 7KB; onboarding scripts, per-platform tool tables, gotchas, content QA and script guides move into `references/` (8 new `references/platforms/*.md` pages). The model reads what it needs, when it needs it.
 - **🎵 TikTok suite fully renamed server-side (breaking)**: the old 7 tools are retired; 18 new tools ship under the `*_request` / `*_search_from_name` convention — now with product search (30+ filters) plus five new search families: **shops, authors, brands, videos, hashtags**. Same-args renames are auto-remapped; behavior-changed tools fail cleanly instead of mis-calling.
-- **✨ New Amazon capabilities (verified live)**: `common_usage_query` (quota balance, zero-arg, every endpoint; briefly named `usage_query` early on), `category_low_price_search` (Amazon Haul low-price-mall category intelligence), `product_content` (listing bullets/A+ content/buyer-focus teardown), `seller_search` + `seller_search_from_name` (40+ seller filters), and the Quora intel trio. `seller_search`/`quora_*` are live but still backfilling data coverage (verified no-data across 3 valid param sets each — reported honestly).
+- **✨ New Amazon capabilities (verified live)**: `common_usage_query` (quota balance, zero-arg, every endpoint; briefly named `usage_query` early on), `category_low_price_search` (Amazon Haul low-price-mall category intelligence), `product_content` (listing bullets/A+ content/shopper-focus teardown), `seller_search` + `seller_search_from_name` (40+ seller filters), and the Quora intel trio. `seller_search`/`quora_*` are live but still backfilling data coverage (verified no-data across 3 valid param sets each — reported honestly).
 - **🔧 New ops tooling**: `scripts/probe_endpoints.py` — one-command health check across all 9 endpoints with tool counts and credit balance, `--matrix` regenerates the tool matrix grouped by endpoint. `healthcheck.py` is now endpoint-aware (works on any platform endpoint, detects rotated keys via pseudo-tools, shows remaining credits).
 - **[Full changelog →](CHANGELOG.md)**
 
-## 📦 Install (3 steps)
-
-**1. Put the skill folder into your AI tool's skills directory** (keep the folder intact):
-
-| Tool | Directory |
-|---|---|
-| Claude Code | `~/.claude/skills/` (Windows: `C:\Users\<you>\.claude\skills\`) |
-| ZCode | `~/.zcode/skills/` |
-| OpenClaw | your active workspace's skills directory |
-| Other Agent-Skills-compatible tools | that tool's skills directory |
-
-**2. Get your Account-SK** — international developers register at [open-intl.sorftime.com (500-credit referral link)](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (opens the sign-in screen — click **Sign up** with email or Google; activate **500 credits / 7 days**, `2.5×` default `200`, via Stripe or PayPal on Quick Start; existing accounts enter code `DANNYVIP` on Purchase Points for `+5,000/mo` `+20%` on `$29.9/mo` or `+10%` on 1-year packs `$29.9+`). Mainland China users can register at [open.sorftime.com](https://open.sorftime.com) (phone/WeChat, CNY). Then open Quick Start or the **MCP Service** page → copy your **Account-SK**. One subscription covers all platforms; usage is billed in credits across all channels (`1` Request = `5` credits on former Request-metered endpoints).
-
-**3. Tell your AI**: *"Configure Sorftime for me, my key is <paste Account-SK>"* — it installs, verifies, and runs your first query. Manual alternative: `python scripts/install.py --key <KEY>` (Windows: use `python`, not `python3`).
-
-Prefer the official one-click path? The **MCP Service** page generates a copy-paste instruction for your AI (single- or multi-platform), configuring native MCP servers named `sorftime-<platform>` — this skill then automatically serves as the knowledge layer for data queries (no extra key setup needed; batch scripts still want a one-time local key via install.py).
-
-**Skill family**: this repo is the **all-platform master skill**; the official download slot `oss.sorftime.com/download/skill/sorftime-mcp.zip` is being updated to this build (it currently serves an older v3.x). Platform-specific editions (`sorftime-amazon`, `sorftime-walmart`, `sorftime-shopee`, `sorftime-tiktok`, `sorftime-temu`, `sorftime-ali1688`, `sorftime-mercado`, `sorftime-social`) are built from the same source — same Account-SK works everywhere.
-
----
-
-## 🔑 Configure `SORFTIME_MCP_KEY` (Claude Code, Cursor & Antigravity)
-
-`SORFTIME_MCP_KEY` holds your Account-SK credential provisioned from [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (international, Email/Google sign-up with **500 credits / 7 days** via this referral link — activate via Stripe or PayPal; existing users enter `DANNYVIP` for `+20%` monthly / `+10%` 1-year packs) or [open.sorftime.com](https://open.sorftime.com) (Mainland China).
-
-> **Install & portal note**: International users should register on [open-intl.sorftime.com](https://open-intl.sorftime.com/?tag=REFOTllWSVA~&utm_source=github_mcp) (click **Sign up** if redirected to the sign-in screen). There is **no** `npx -y sorftime-seller-agent` npm package — install from Git (`python3 scripts/install.py`) or connect directly via Streamable HTTP MCP (`https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>`). Full walkthrough: [Claude Code / Cursor / Codex MCP Setup Wiki](https://github.com/DannylydST/sorftime-seller-agent/wiki/Claude-Code-Cursor-Codex-MCP-Setup) · [Full AI Reference (`llms-full.txt`)](llms-full.txt).
-
-### 1. Persist `SORFTIME_MCP_KEY` locally (`~/.sorftime/env`)
-
-```bash
-# Unattended installer — saves SORFTIME_MCP_KEY to ~/.sorftime/env and registers MCP config
-python3 scripts/install.py --unattended --key <YOUR_ACCOUNT_SK>
-
-# Or set in your current shell session (macOS / Linux):
-export SORFTIME_MCP_KEY="<YOUR_ACCOUNT_SK>"
-
-# Windows PowerShell:
-$env:SORFTIME_MCP_KEY = "<YOUR_ACCOUNT_SK>"
-```
-
-### 2. Streamable HTTP MCP config for Claude Code, Cursor & Google Antigravity
-
-Add `sorftime` to `.mcp.json` (Claude Code), `~/.cursor/mcp.json` (Cursor), or `~/.gemini/antigravity/mcp_config.json` (Google Antigravity):
-
-```json
-{
-  "mcpServers": {
-    "sorftime": {
-      "type": "streamable-http",
-      "url": "https://mcp.sorftime.com/?key=<YOUR_ACCOUNT_SK>"
-    }
-  }
-}
-```
-
-For lower tool-selection noise, replace the root URL with any platform-scoped endpoint: `https://mcp.sorftime.com/amazon`, `/walmart`, `/shopee`, `/tiktok`, `/temu`, `/1688`, `/mercado`, or `/social` (appending `?key=<YOUR_ACCOUNT_SK>`).
+</details>
 
 ---
 
