@@ -14,6 +14,7 @@ Checks:
   - OG-06: Generic internal-leak guard (private RFC1918 IPs, internal workspace paths/files)
   - OG-07: Funnel integrity (`twq('config','ronno')`, `Lead`, exact trailing `~` in `REFOTllWSVA~`,
            no stale direct `open-intl.sorftime.com` Homepage instruction in GITHUB-MAINTENANCE.md)
+  - OG-09: Official ecosystem platform logos required on `index.html` when mentioning supported platforms
   - VI-01: Sorftime Light-Background VI check on `index.html` (and optional `og-card.png` luminance)
   - LANG-01: Pure-English check on `README.md` and `llms.txt` (zero unexpected CJK chars)
 
@@ -97,6 +98,18 @@ OVERSEAS_HINT_RE = re.compile(r"(?:dannylydst\.github\.io|open-intl\.sorftime\.c
 VI_DARK_OPT_IN_RE = re.compile(r"BRAND-VI-DARK-APPROVED\s*\([^)]+\)")
 VI_DARK_CANVAS_RE = re.compile(r"(?:#080f1d|#070d1a|#0b1426|#060b16|#0c172c|#10203d)", re.IGNORECASE)
 
+OG09_PLATFORM_MENTION_RE = re.compile(
+    r"\b(?:Amazon|Walmart|TikTok|TEMU|Shopee|1688|Mercado|Reddit|Quora|Claude|Cursor|Codex|MCP)\b",
+    re.IGNORECASE,
+)
+OG09_LOGO_EVIDENCE_RE = re.compile(
+    r"(?:platform-logos?|plat-logo|assets/logos/|data:image/svg\+xml|logo-strip)",
+    re.IGNORECASE,
+)
+OG09_NA_EXEMPT_RE = re.compile(r"PLATFORM-LOGO-NA\s*\([^)]+\)")
+SCRIPT_TAG_RE = re.compile(r"<script\b[\s\S]*?</script>", re.IGNORECASE)
+STYLE_TAG_RE = re.compile(r"<style\b[\s\S]*?</style>", re.IGNORECASE)
+
 TARGET_FILES = ("README.md", "llms.txt", "GITHUB-MAINTENANCE.md", "index.html")
 
 
@@ -137,6 +150,10 @@ def lint_text(text: str, rel: str, name_lower: str) -> list[str]:
         if not VI_DARK_OPT_IN_RE.search(text) and VI_DARK_CANVAS_RE.search(text):
             m = VI_DARK_CANVAS_RE.search(text)
             add("VI-01", _line_of(text, m.start()), f"dark canvas color {m.group(0)!r} violates Sorftime Light VI")
+        if not OG09_NA_EXEMPT_RE.search(text):
+            visible = STYLE_TAG_RE.sub("", SCRIPT_TAG_RE.sub("", _mask_block(HTML_COMMENT_RE, text)))
+            if OG09_PLATFORM_MENTION_RE.search(visible) and not OG09_LOGO_EVIDENCE_RE.search(text):
+                add("OG-09", 1, "index.html mentions supported platforms without official platform logos (add assets/logos/* or PLATFORM-LOGO-NA(<reason>))")
 
     if name_lower == "github-maintenance.md":
         for i, lt in enumerate(lines, 1):
